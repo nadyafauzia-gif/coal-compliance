@@ -6,7 +6,8 @@ Dashboard edukatif dan alat bantu kontrol internal untuk kepatuhan perizinan usa
 - kelengkapan dokumen RKAB tahap operasi produksi per matrik dan aspek evaluasi (Kepmen ESDM 341.K/2025);
 - timeline pengurusan dari tanggal mulai pengajuan, berdasarkan batas waktu layanan (SLA) dalam regulasi, termasuk jalur kritis dan jendela pengajuan RKAB;
 - peta keterkaitan antar izin dan simulasi dampak bila satu izin belum terpenuhi;
-- kalender kepatuhan tahunan dan peta status regulasi.
+- kalender kepatuhan tahunan (tenggat, jendela pengajuan, laporan berkala & khusus, jangka waktu sanksi) dan peta status regulasi;
+- **matriks kepatuhan Permen ESDM 17/2025**: 43 ketentuan Pasal 2–35 dipetakan ke aspek kelengkapan, timeline, checklist izin, kalender, dan sanksi, dengan penilaian mandiri per ketentuan.
 
 > **Disclaimer.** Bahan edukasi, bukan nasihat hukum. Isi disarikan dari regulasi per **21 Oktober 2026** dan dapat berubah. Selalu verifikasi ke JDIH Kementerian ESDM dan instansi penerbit sebelum mengambil keputusan.
 
@@ -20,17 +21,19 @@ Dashboard edukatif dan alat bantu kontrol internal untuk kepatuhan perizinan usa
 ├── app.js              # Logika dashboard
 ├── dash-shim.js        # Runtime ringan: memuat data/*.json, menyimpan pilihan di browser
 ├── data/               # Seluruh konten dashboard (JSON)
-│   ├── izin.json           # 37 izin/dokumen: tahap, kondisi pemicu, dasar hukum, dokumen, SLA, sanksi
+│   ├── izin.json           # 42 izin/dokumen/laporan: tahap, kondisi pemicu, dasar hukum, dokumen, SLA, sanksi
 │   ├── relasi.json         # Keterkaitan antar izin (prasyarat, mengikat, gerbang, turunan)
 │   ├── tahap.json          # 7 tahap kegiatan
-│   ├── kondisi.json        # Pertanyaan karakteristik kegiatan + dasar hukum tiap pilihan
-│   ├── dokumen_rkab.json   # 26 dokumen RKAB OP per matrik (Kepmen 341.K/2025)
+│   ├── kondisi.json        # 10 pertanyaan karakteristik kegiatan + dasar hukum tiap pilihan
+│   ├── dokumen_rkab.json   # Dokumen RKAB Eksplorasi & OP per matrik (Kepmen 341.K/2025)
 │   ├── aspek_rkab.json     # 8 aspek evaluasi RKAB OP
-│   ├── syarat_rkab.json    # 8 syarat Pasal 5 Permen ESDM 17/2025
+│   ├── syarat_rkab.json    # Syarat Pasal 5 Permen ESDM 17/2025 (Eksplorasi & OP)
 │   ├── sanksi.json         # Konsekuensi hukum (pidana & administratif)
 │   ├── eskalasi.json       # Tangga sanksi administratif
 │   ├── kalender.json       # Tenggat tahunan, tenggat sejak peristiwa, tata waktu evaluasi RKAB
-│   └── regulasi.json       # Daftar regulasi beserta statusnya
+│   ├── regulasi.json       # Daftar regulasi beserta statusnya
+│   ├── permen17.json       # Matriks ketentuan Permen ESDM 17/2025 (pasal, aspek, izin, tenggat, sanksi)
+│   └── skenario_rkab.json  # Skenario lama evaluasi RKAB (Pasal 6, 7, 13)
 ├── tools/gen_data.py   # Skrip sumber yang menghasilkan file data/*.json
 └── .nojekyll           # Agar GitHub Pages menyajikan file apa adanya
 ```
@@ -77,7 +80,7 @@ Lalu buka `http://localhost:8000`.
 3. **Isi tanggal mulai pengajuan** untuk menghitung timeline.
 4. Tandai **status** tiap izin (Belum dicek, Lengkap, Proses, Belum ada, Tidak berlaku) dan centang **dokumen RKAB** yang siap. Ringkasan, timeline, dan risiko hukum ikut diperbarui.
 
-Pilihan profil, status izin, centang dokumen, dan durasi yang diubah **tersimpan di localStorage browser** pengguna masing-masing. Data ini tidak dibagikan antar pengguna atau antar perangkat. Tombol **Hapus data tersimpan** ada di bagian bawah halaman.
+Pilihan profil, status izin, centang dokumen dan butir laporan, penilaian Permen 17, dan durasi yang diubah **tersimpan di localStorage browser** pengguna masing-masing. Data ini tidak dibagikan antar pengguna atau antar perangkat. Tombol **Hapus data tersimpan** ada di bagian bawah halaman.
 
 ---
 
@@ -111,7 +114,9 @@ Perintah ini menulis ulang **semua** file di `data/`, jadi pilih salah satu cara
 - **Durasi timeline** adalah batas waktu layanan pemerintah sejak dokumen dinyatakan lengkap. Waktu penyusunan dokumen oleh perusahaan **tidak termasuk**, kecuali item yang ditandai pihak "Perusahaan".
 - Durasi bertanda **Estimasi** dipakai untuk izin yang SLA-nya tidak ditemukan dalam regulasi yang ditelusuri: studi kelayakan, IUP OP, KTT, pertek/SLO, bahan peledak, Tersus, SDA, Andalalin, IUJP, dan pencampuran batubara. Angkanya bisa diubah di tab Timeline.
 - **Hari kerja** dihitung Senin–Jumat, belum memperhitungkan libur nasional dan cuti bersama.
-- Aturan **jendela RKAB** mengikuti Permen ESDM 17/2025 Pasal 4: pengajuan 1 Oktober–15 November untuk tahun berikutnya, atau paling lambat 30 hari sejak IUP terbit.
+- Aturan **jendela RKAB** mengikuti Permen ESDM 17/2025 Pasal 4: pengajuan 1 Oktober–15 November untuk tahun berikutnya; paling lambat 30 hari sejak IUP/perpanjangan terbit; bila izin terbit setelah 15 November, sebelum akhir tahun dan berlaku tahun berikutnya.
+- **Skenario evaluasi RKAB** (13, 20, 29, atau 58 hari kerja) adalah interpretasi Pasal 6, 7 dan 13. Pasal 6 menyebut batas per tahap, bukan total; total per skenario adalah perhitungan dashboard ini.
+- **Skor kepatuhan Permen 17** adalah penilaian mandiri pengguna, bukan hasil audit.
 - Pemetaan izin kondisional dan sanksi adalah ringkasan. Beberapa butir perlu diverifikasi ke teks resmi: ketentuan DMO tahunan, ancaman pidana lingkungan/kehutanan, dan ketentuan teknis pencampuran batubara yang menunggu Kepmen pelaksana.
 
 ---

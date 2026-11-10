@@ -4,10 +4,11 @@
   "urut": 1,
   "matrik": "Matrik 1 · Legalitas",
   "dokumen": "Identitas & legalitas izin",
-  "isi": "Identitas perusahaan, NPWP, nomor SK IUP, kode WIUP, golongan, dan jangka waktu izin; data harus sama dengan OSS dan MODI/MinerbaOne.",
+  "isi": "Identitas perusahaan, NPWP, nomor SK IUP, kode WIUP, golongan, dan jangka waktu izin; data harus sama dengan OSS dan MODI/MinerbaOne. Data administratif ditarik melalui pertukaran data dengan OSS (Permen 17/2025 Pasal 5 ayat (2)).",
   "izin": "I01,I02,I04",
   "aspek": "A1",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D02",
@@ -17,7 +18,8 @@
   "isi": "Nomor dan tanggal surat pengesahan KTT (atau KTT Sementara/PjS KTT) yang masih berlaku.",
   "izin": "I07",
   "aspek": "A6",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D03",
@@ -27,7 +29,8 @@
   "isi": "Nomor persetujuan lingkungan beserta kapasitas produksi tertinggi yang tercantum.",
   "izin": "I16",
   "aspek": "A3",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D04",
@@ -37,7 +40,8 @@
   "isi": "Nomor persetujuan studi kelayakan beserta kapasitas produksi tertinggi tambang.",
   "izin": "I06",
   "aspek": "A2",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D05",
@@ -47,7 +51,8 @@
   "isi": "Luas WIUP pada hutan konservasi, hutan lindung, hutan produksi, dan bukan kawasan hutan.",
   "izin": "I02",
   "aspek": "A2",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D06",
@@ -57,7 +62,8 @@
   "isi": "Nomor PPKH dan status pelaksanaan di kawasan hutan; bila masih diurus, nomor surat korespondensi dengan Kementerian Kehutanan.",
   "izin": "I21",
   "aspek": "A2",
-  "kondisi_key": "hutan"
+  "kondisi_key": "hutan",
+  "jenis": "OP"
  },
  {
   "id": "D07",
@@ -67,7 +73,8 @@
   "isi": "Pengembangan sumber daya (di luar area tambang) dan verifikasi cadangan (di dalam area tambang): pengeboran, sumur/parit uji, analisis conto, geoteknik, geofisika, hidrologi & hidrogeologi.",
   "izin": "I05",
   "aspek": "A2",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D08",
@@ -77,7 +84,8 @@
   "isi": "Sumber daya tereka/tertunjuk/terukur dan cadangan terkira/terbukti per seam, dengan kualitas (CV, FC, TM, IM, TS, abu, VM, HGI, RD, CSN).",
   "izin": "I05",
   "aspek": "A2",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D09",
@@ -87,7 +95,8 @@
   "isi": "Sisa cadangan = cadangan − realisasi produksi kumulatif; nama Competent Person dan laporan estimasinya.",
   "izin": "I05",
   "aspek": "A2",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D10",
@@ -97,7 +106,8 @@
   "isi": "Lokasi in-pit/out-pit dan volume (LCM) yang tercantum dalam studi kelayakan dan/atau dokumen lingkungan.",
   "izin": "I06,I16",
   "aspek": "A4",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D11",
@@ -107,7 +117,8 @@
   "isi": "Overlay batas penimbunan final, WIUP, kawasan hutan, dan PPKH; skala 1:10.000, berlegenda, format PDF.",
   "izin": "I10",
   "aspek": "A4",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D12",
@@ -117,7 +128,8 @@
   "isi": "Produksi batubara (ton), overburden (BCM), dan stripping ratio: rencana & realisasi N-1 serta rencana N.",
   "izin": "I06,I30",
   "aspek": "A3",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D13",
@@ -127,7 +139,8 @@
   "isi": "Peta realisasi & rencana eksplorasi lanjutan, penambangan, dan bukaan lahan (Permen 17/2025 Pasal 5).",
   "izin": "I10",
   "aspek": "A3",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D14",
@@ -137,7 +150,8 @@
   "isi": "Volume penjualan domestik dan ekspor; perkiraan produksi sesuai kebutuhan pasar nasional.",
   "izin": "I33",
   "aspek": "A3",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D15",
@@ -147,7 +161,8 @@
   "isi": "Rencana DMO per jenis industri tujuan (kelistrikan umum, semen, pupuk, smelter, dll.).",
   "izin": "I33",
   "aspek": "A3",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D16",
@@ -157,7 +172,8 @@
   "isi": "Parameter peledakan OB & batubara per semester; bahan ramuan, bahan peledak, aksesoris, dan detonator.",
   "izin": "I13",
   "aspek": "A6",
-  "kondisi_key": "peledakan"
+  "kondisi_key": "peledakan",
+  "jenis": "OP"
  },
  {
   "id": "D17",
@@ -167,7 +183,8 @@
   "isi": "Penjualan, harga jual, royalti/DHPB, HPP, biaya operasi, pajak, dan laba bersih; net profit margin positif.",
   "izin": "I27,I24",
   "aspek": "A8",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D18",
@@ -177,7 +194,8 @@
   "isi": "Termasuk komitmen bahan peledak dan penimbunan BBM cair bila relevan.",
   "izin": "I07,I12",
   "aspek": "A6",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D19",
@@ -187,7 +205,8 @@
   "isi": "Tidak ada piutang macet, atau sudah ada persetujuan angsuran.",
   "izin": "I24",
   "aspek": "A9",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D20",
@@ -197,7 +216,8 @@
   "isi": "Pendanaan pinjaman tidak boleh menjaminkan IUP/IUPK atau batubaranya.",
   "izin": "I04",
   "aspek": "A8",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D21",
@@ -207,7 +227,8 @@
   "isi": "Daftar kontraktor beserta IUJP-nya; afiliasi wajib persetujuan Menteri.",
   "izin": "I29,I35",
   "aspek": "A1",
-  "kondisi_key": "kontraktor"
+  "kondisi_key": "kontraktor",
+  "jenis": "OP"
  },
  {
   "id": "D22",
@@ -217,7 +238,8 @@
   "isi": "Komitmen hanya berkegiatan di areal PPKH.",
   "izin": "I21",
   "aspek": "A2",
-  "kondisi_key": "hutan"
+  "kondisi_key": "hutan",
+  "jenis": "OP"
  },
  {
   "id": "D23",
@@ -227,7 +249,8 @@
   "isi": "Rencana biaya PPM per bidang untuk ring 1, 2, dan 3.",
   "izin": "",
   "aspek": "A1",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D24",
@@ -237,7 +260,8 @@
   "isi": "Deposito berjangka sesuai rencana reklamasi yang disetujui.",
   "izin": "I25,I08",
   "aspek": "A7",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D25",
@@ -247,7 +271,8 @@
   "isi": "Iuran tetap & royalti lunas.",
   "izin": "I24",
   "aspek": "A9",
-  "kondisi_key": ""
+  "kondisi_key": "",
+  "jenis": "OP"
  },
  {
   "id": "D26",
@@ -257,6 +282,95 @@
   "isi": "Lampiran persetujuan RKAB untuk tangki BBM dan impor/re-ekspor barang.",
   "izin": "I14",
   "aspek": "A6",
-  "kondisi_key": "bbm"
+  "kondisi_key": "bbm",
+  "jenis": "OP"
+ },
+ {
+  "id": "D27",
+  "urut": 27,
+  "matrik": "Persyaratan Pasal 5",
+  "dokumen": "Perkiraan produksi sesuai kebutuhan nasional",
+  "isi": "Perkiraan jumlah produksi batubara sesuai kebutuhan industri dan pasar nasional (Permen 17/2025 Pasal 5 ayat (4)).",
+  "izin": "I33",
+  "aspek": "A3",
+  "kondisi_key": "",
+  "jenis": "OP"
+ },
+ {
+  "id": "E01",
+  "urut": 101,
+  "matrik": "RKAB Eksplorasi",
+  "dokumen": "Data administratif dari OSS",
+  "isi": "Identitas badan usaha, pengurus, dan IUP Eksplorasi yang ditarik melalui pertukaran data OSS (Pasal 5 ayat (2)).",
+  "izin": "I01,I03",
+  "aspek": "A1",
+  "kondisi_key": "",
+  "jenis": "EKS"
+ },
+ {
+  "id": "E02",
+  "urut": 102,
+  "matrik": "RKAB Eksplorasi",
+  "dokumen": "Rencana kegiatan & biaya Eksplorasi",
+  "isi": "Rencana penyelidikan umum, pemetaan, pengeboran, sumur/parit uji, analisis conto, dan biayanya untuk 1 tahun (format Kepmen 341.K/2025).",
+  "izin": "I03",
+  "aspek": "A2",
+  "kondisi_key": "",
+  "jenis": "EKS"
+ },
+ {
+  "id": "E03",
+  "urut": 103,
+  "matrik": "RKAB Eksplorasi",
+  "dokumen": "Peta digital realisasi & rencana Eksplorasi",
+  "isi": "Peta realisasi tahun berjalan dan rencana tahun berikutnya di dalam WIUP (Pasal 5 ayat (1) huruf a angka 3).",
+  "izin": "I10,I02",
+  "aspek": "A2",
+  "kondisi_key": "",
+  "jenis": "EKS"
+ },
+ {
+  "id": "E04",
+  "urut": 104,
+  "matrik": "RKAB Eksplorasi",
+  "dokumen": "Bukti pembayaran PNBP",
+  "isi": "Bukti setor iuran tetap tahap Eksplorasi tanpa tunggakan (Pasal 5 ayat (1) huruf a angka 2).",
+  "izin": "I24",
+  "aspek": "A9",
+  "kondisi_key": "",
+  "jenis": "EKS"
+ },
+ {
+  "id": "E05",
+  "urut": 105,
+  "matrik": "RKAB Eksplorasi",
+  "dokumen": "Bukti penempatan jaminan reklamasi Eksplorasi",
+  "isi": "Bukti penempatan jaminan reklamasi tahap Eksplorasi (Pasal 5 ayat (1) huruf a angka 4).",
+  "izin": "I03",
+  "aspek": "A7",
+  "kondisi_key": "",
+  "jenis": "EKS"
+ },
+ {
+  "id": "E06",
+  "urut": 106,
+  "matrik": "RKAB Eksplorasi",
+  "dokumen": "Pengesahan Kepala Teknik Tambang",
+  "isi": "Surat pengesahan KTT yang masih berlaku (Pasal 5 ayat (1) huruf a angka 5).",
+  "izin": "I07",
+  "aspek": "A6",
+  "kondisi_key": "",
+  "jenis": "EKS"
+ },
+ {
+  "id": "E07",
+  "urut": 107,
+  "matrik": "RKAB Eksplorasi",
+  "dokumen": "PPKH untuk kegiatan eksplorasi di kawasan hutan",
+  "isi": "Persetujuan penggunaan kawasan hutan bila titik eksplorasi berada di kawasan hutan.",
+  "izin": "I21",
+  "aspek": "A2",
+  "kondisi_key": "hutan",
+  "jenis": "EKS"
  }
 ]

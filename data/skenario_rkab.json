@@ -1,0 +1,34 @@
+[
+ {
+  "id": "lancar",
+  "urut": 1,
+  "label": "Lancar: disetujui pada evaluasi pertama",
+  "hk": 13,
+  "tahap_rinci": "Evaluasi 5 HK → keputusan 8 HK",
+  "catatan": "Interpretasi Pasal 6 ayat (2) & (5)."
+ },
+ {
+  "id": "satu",
+  "urut": 2,
+  "label": "Satu kali perbaikan",
+  "hk": 20,
+  "tahap_rinci": "Evaluasi 5 → perbaikan 2 → evaluasi 5 → keputusan 8 HK",
+  "catatan": "Pasal 6 ayat (2)–(5)."
+ },
+ {
+  "id": "maks",
+  "urut": 3,
+  "label": "Maksimum: tiga kali perbaikan",
+  "hk": 29,
+  "tahap_rinci": "3 × (evaluasi 5 + perbaikan 2) → keputusan 8 HK",
+  "catatan": "Pasal 6 ayat (4)–(5); batas atas tata waktu."
+ },
+ {
+  "id": "tolak",
+  "urut": 4,
+  "label": "Ditolak lalu diajukan kembali (1 kali)",
+  "hk": 58,
+  "tahap_rinci": "Proses maksimum 29 HK × 2",
+  "catatan": "Pasal 7: pengajuan kembali paling banyak 1 kali."
+ }
+]

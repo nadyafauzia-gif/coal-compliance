@@ -8,7 +8,9 @@
   "bulan": 1,
   "tanggal": 15,
   "dasar": "Permen ESDM 17/2025 Pasal 21",
-  "urut": 0
+  "urut": 0,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "K02",
@@ -19,7 +21,9 @@
   "bulan": 1,
   "tanggal": 31,
   "dasar": "Kepmen ESDM 344.K/2025",
-  "urut": 0
+  "urut": 0,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "K03",
@@ -30,7 +34,9 @@
   "bulan": 4,
   "tanggal": 15,
   "dasar": "Permen ESDM 17/2025 Pasal 21",
-  "urut": 0
+  "urut": 0,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "K04",
@@ -41,18 +47,22 @@
   "bulan": 7,
   "tanggal": 15,
   "dasar": "Permen ESDM 17/2025 Pasal 21",
-  "urut": 0
+  "urut": 0,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "K05",
   "kategori": "Siklus tahunan",
-  "kegiatan": "Batas permohonan perubahan RKAB (sekali setahun)",
+  "kegiatan": "Batas permohonan perubahan RKAB reguler (1× setahun)",
   "nilai": null,
   "satuan": "",
   "bulan": 7,
   "tanggal": 31,
   "dasar": "Permen ESDM 17/2025 Pasal 11",
-  "urut": 0
+  "urut": 0,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "K06",
@@ -63,7 +73,9 @@
   "bulan": 7,
   "tanggal": 31,
   "dasar": "Kepmen ESDM 344.K/2025",
-  "urut": 0
+  "urut": 0,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "K07",
@@ -74,7 +86,9 @@
   "bulan": 10,
   "tanggal": 1,
   "dasar": "Permen ESDM 17/2025 Pasal 4",
-  "urut": 0
+  "urut": 0,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "K08",
@@ -85,7 +99,9 @@
   "bulan": 10,
   "tanggal": 15,
   "dasar": "Permen ESDM 17/2025 Pasal 21",
-  "urut": 0
+  "urut": 0,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "K09",
@@ -96,18 +112,22 @@
   "bulan": 11,
   "tanggal": 15,
   "dasar": "Permen ESDM 17/2025 Pasal 4",
-  "urut": 0
+  "urut": 0,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "T01",
   "kategori": "Tenggat sejak peristiwa",
-  "kegiatan": "Mengajukan RKAB pertama sejak IUP terbit",
+  "kegiatan": "Mengajukan RKAB sejak IUP/perpanjangan terbit pada tahun berjalan",
   "nilai": 30,
   "satuan": "hari kalender",
   "bulan": null,
   "tanggal": null,
   "dasar": "Permen ESDM 17/2025 Pasal 4",
-  "urut": 1
+  "urut": 1,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "T02",
@@ -118,7 +138,9 @@
   "bulan": null,
   "tanggal": null,
   "dasar": "Kepmen ESDM 344.K/2025",
-  "urut": 2
+  "urut": 2,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "T03",
@@ -129,7 +151,9 @@
   "bulan": null,
   "tanggal": null,
   "dasar": "Kepmen ESDM 344.K/2025",
-  "urut": 3
+  "urut": 3,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "T04",
@@ -140,7 +164,9 @@
   "bulan": null,
   "tanggal": null,
   "dasar": "Kepmen ESDM 344.K/2025",
-  "urut": 4
+  "urut": 4,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "T05",
@@ -151,7 +177,9 @@
   "bulan": null,
   "tanggal": null,
   "dasar": "Kepmen ESDM 344.K/2025",
-  "urut": 5
+  "urut": 5,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "T06",
@@ -162,29 +190,35 @@
   "bulan": null,
   "tanggal": null,
   "dasar": "Kepmen ESDM 344.K/2025",
-  "urut": 6
+  "urut": 6,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "T07",
   "kategori": "Tenggat sejak peristiwa",
-  "kegiatan": "Menindaklanjuti tanggapan atas laporan berkala",
+  "kegiatan": "Menindaklanjuti tanggapan pemerintah atas laporan berkala",
   "nilai": 5,
   "satuan": "hari kerja",
   "bulan": null,
   "tanggal": null,
   "dasar": "Permen ESDM 17/2025 Pasal 23",
-  "urut": 7
+  "urut": 7,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "T08",
-  "kategori": "Tenggat sejak peristiwa",
-  "kegiatan": "Melaporkan kasus lingkungan",
+  "kategori": "Laporan khusus",
+  "kegiatan": "Laporan kasus lingkungan",
   "nilai": 1,
   "satuan": "× 24 jam",
   "bulan": null,
   "tanggal": null,
-  "dasar": "Permen ESDM 17/2025 Pasal 22",
-  "urut": 8
+  "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (4)",
+  "urut": 5,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "T09",
@@ -195,7 +229,9 @@
   "bulan": null,
   "tanggal": null,
   "dasar": "Kepmen ESDM 344.K/2025",
-  "urut": 9
+  "urut": 9,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "T10",
@@ -206,7 +242,9 @@
   "bulan": null,
   "tanggal": null,
   "dasar": "Kepmen ESDM 344.K/2025",
-  "urut": 10
+  "urut": 10,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "V1",
@@ -216,8 +254,10 @@
   "satuan": "hari kerja",
   "bulan": null,
   "tanggal": null,
-  "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (2)",
-  "urut": 1
+  "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (2) jo Pasal 13 (perubahan RKAB)",
+  "urut": 1,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "V2",
@@ -227,8 +267,10 @@
   "satuan": "hari kerja",
   "bulan": null,
   "tanggal": null,
-  "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (3)–(4)",
-  "urut": 2
+  "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (3)–(4) jo Pasal 13 (perubahan RKAB)",
+  "urut": 2,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "V3",
@@ -238,8 +280,10 @@
   "satuan": "hari kerja",
   "bulan": null,
   "tanggal": null,
-  "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (5)",
-  "urut": 3
+  "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (5) jo Pasal 13 (perubahan RKAB)",
+  "urut": 3,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "V4",
@@ -249,8 +293,10 @@
   "satuan": "otomatis",
   "bulan": null,
   "tanggal": null,
-  "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (6)",
-  "urut": 4
+  "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (6) jo Pasal 13 (perubahan RKAB)",
+  "urut": 4,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  },
  {
   "id": "V5",
@@ -261,6 +307,229 @@
   "bulan": null,
   "tanggal": null,
   "dasar": "Permen ESDM 17/2025 Pasal 7",
-  "urut": 5
+  "urut": 5,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "J1",
+  "kategori": "Jendela",
+  "kegiatan": "Jendela perubahan RKAB reguler (setelah laporan TW II)",
+  "nilai": null,
+  "satuan": "",
+  "bulan": 7,
+  "tanggal": 15,
+  "dasar": "Permen ESDM 17/2025 Pasal 11",
+  "urut": 1,
+  "bulan_akhir": 7,
+  "tanggal_akhir": 31
+ },
+ {
+  "id": "J2",
+  "kategori": "Jendela",
+  "kegiatan": "Jendela pengajuan RKAB tahun berikutnya",
+  "nilai": null,
+  "satuan": "",
+  "bulan": 10,
+  "tanggal": 1,
+  "dasar": "Permen ESDM 17/2025 Pasal 4 ayat (1) huruf b",
+  "urut": 2,
+  "bulan_akhir": 11,
+  "tanggal_akhir": 15
+ },
+ {
+  "id": "J3",
+  "kategori": "Jendela",
+  "kegiatan": "Batas RKAB bila izin terbit setelah 15 November",
+  "nilai": null,
+  "satuan": "",
+  "bulan": 11,
+  "tanggal": 16,
+  "dasar": "Permen ESDM 17/2025 Pasal 4 ayat (2)",
+  "urut": 3,
+  "bulan_akhir": 12,
+  "tanggal_akhir": 31
+ },
+ {
+  "id": "T11",
+  "kategori": "Tenggat sejak peristiwa",
+  "kegiatan": "Mengajukan RKAB bila IUP/perpanjangan terbit setelah 15 November",
+  "nilai": null,
+  "satuan": "sebelum akhir tahun",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 4 ayat (2)",
+  "urut": 11,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "T12",
+  "kategori": "Tenggat sejak peristiwa",
+  "kegiatan": "Mengajukan penyesuaian RKAB setelah IUP OP diperpanjang pada tahun berjalan",
+  "nilai": null,
+  "satuan": "tahun berjalan",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 10",
+  "urut": 12,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "T13",
+  "kategori": "Tenggat sejak peristiwa",
+  "kegiatan": "Mengajukan kembali RKAB yang ditolak",
+  "nilai": 1,
+  "satuan": "kali",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 7",
+  "urut": 13,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "T14",
+  "kategori": "Tenggat sejak peristiwa",
+  "kegiatan": "Boleh menyampaikan RKAB di luar sistem bila gangguan sistem/jaringan tidak pulih",
+  "nilai": 7,
+  "satuan": "hari kalender",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 32",
+  "urut": 14,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "T15",
+  "kategori": "Tenggat sejak peristiwa",
+  "kegiatan": "Mengajukan perubahan studi kelayakan bila terjadi perubahan Pasal 34 (sebelum RKAB berikutnya)",
+  "nilai": null,
+  "satuan": "sebelum RKAB",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 34",
+  "urut": 15,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "L1",
+  "kategori": "Laporan khusus",
+  "kegiatan": "Pemberitahuan awal kecelakaan tambang",
+  "nilai": null,
+  "satuan": "sesaat",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (1)",
+  "urut": 1,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "L2",
+  "kategori": "Laporan khusus",
+  "kegiatan": "Pemberitahuan awal kejadian berbahaya",
+  "nilai": null,
+  "satuan": "sesaat",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (1)",
+  "urut": 2,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "L3",
+  "kategori": "Laporan khusus",
+  "kegiatan": "Pemberitahuan awal kejadian akibat penyakit tenaga kerja",
+  "nilai": null,
+  "satuan": "sesaat",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (2)",
+  "urut": 3,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "L4",
+  "kategori": "Laporan khusus",
+  "kegiatan": "Laporan penyakit akibat kerja (setelah diagnosis)",
+  "nilai": null,
+  "satuan": "sesaat",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (3)",
+  "urut": 4,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "L6",
+  "kategori": "Laporan khusus",
+  "kegiatan": "Laporan kajian teknis pertambangan",
+  "nilai": null,
+  "satuan": "sebelum perubahan",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (5)",
+  "urut": 6,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "L7",
+  "kategori": "Laporan khusus",
+  "kegiatan": "Laporan audit eksternal SMKP",
+  "nilai": null,
+  "satuan": "sesuai jadwal audit",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (6)",
+  "urut": 7,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "S1",
+  "kategori": "Tenggat sanksi",
+  "kegiatan": "Masa setiap peringatan tertulis (maks 3 kali)",
+  "nilai": 30,
+  "satuan": "hari kalender",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 26",
+  "urut": 1,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "S2",
+  "kategori": "Tenggat sanksi",
+  "kegiatan": "Penghentian sementara sejak peringatan berakhir",
+  "nilai": 60,
+  "satuan": "hari kalender",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 27",
+  "urut": 2,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
+ },
+ {
+  "id": "S3",
+  "kategori": "Tenggat sanksi",
+  "kegiatan": "Produksi melebihi RKAB: penghentian sementara",
+  "nilai": null,
+  "satuan": "tahun berjalan",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permen ESDM 17/2025 Pasal 30",
+  "urut": 3,
+  "bulan_akhir": null,
+  "tanggal_akhir": null
  }
 ]

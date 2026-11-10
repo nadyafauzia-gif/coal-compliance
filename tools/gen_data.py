@@ -746,8 +746,257 @@ for r in regulasi:
     if r["id"]=="R09":
         r["peran"]="NIB & perizinan melalui OSS; menetapkan SLA dan fiktif positif (SKKL ≤ 93 HK, PKKPR ≤ 39 HK, PPKH ≤ 85 HK); mencabut PP 5/2021."
 
+
+# ================= Permen ESDM 17/2025: integrasi penuh =================
+P17 = "Permen ESDM 17/2025"
+byid = {r["id"]: r for r in izin}
+
+# --- laporan berkala OP (Pasal 18, 19(2), 21, 23) ---
+r = byid["I30"]
+r.update(nama="Laporan berkala triwulanan tahap Operasi Produksi", singkat="Laporan berkala OP", tahap="T4,T5,T6,T7",
+  dasar_hukum=f"{P17} Pasal 18, 19 ayat (2), 21 & 23 jo Permen ESDM 6/2026",
+  dokumen=" | ".join([
+    "a. Pelaksanaan RKAB", "b. Kualitas air limbah pertambangan", "c. Konservasi", "d. Statistik kecelakaan tambang & kejadian berbahaya",
+    "e. Statistik penyakit tenaga kerja", "f. Rencana & realisasi tenaga kerja serta biaya pelatihan", "g. Pelaksanaan reklamasi",
+    "h. Pemeliharaan & perawatan tanda batas", "i. Pengelolaan air tambang & pemantauan geoteknik", "j. Rencana & realisasi peralatan pertambangan",
+    "k. Audit internal sistem manajemen keselamatan (SMKP)", "Tambahan Permen 6/2026: pelaksanaan pencampuran batubara serta kepatuhan pajak & PNBP"]),
+  fungsi="Disampaikan setiap triwulan melalui sistem pelaporan Minerba, paling lambat tanggal 15 bulan berikutnya. Laporan sampai triwulan II menjadi prasyarat perubahan RKAB (Pasal 11). Tanggapan pemerintah wajib ditindaklanjuti dalam 5 hari kerja (Pasal 23).",
+  konsekuensi="Tidak menyusun atau terlambat menyampaikan laporan berkala melanggar Pasal 18, 19 dan 21, dikenai sanksi bertingkat Pasal 25–28.",
+  tenggat="Tanggal 15 Januari, April, Juli, Oktober (triwulan sebelumnya)")
+r["durasi"]=None; r["durasi_satuan"]="berulang"; r["durasi_jenis"]="Berulang"; r["durasi_pihak"]=""; r["durasi_dasar"]="Kewajiban triwulanan (Pasal 21)."
+
+def addI(**kw):
+    base = dict(status_awal="Belum dicek", kondisi="", kondisi_key="", tenggat="", sanksi_ids="", durasi=None,
+                durasi_satuan="berulang", durasi_jenis="Berulang", durasi_pihak="", durasi_dasar="")
+    base.update(kw); base["fase_nama"] = FASE[base["fase"]]
+    if isinstance(base["dokumen"], list): base["dokumen"] = " | ".join(base["dokumen"])
+    izin.append(base); byid[base["id"]] = base
+
+addI(id="I41", fase="F7", urut=0, nama="Laporan berkala triwulanan tahap Eksplorasi", singkat="Laporan berkala Eksplorasi",
+  instansi="Ditjen Minerba (sistem pelaporan Minerba)", dasar_hukum=f"{P17} Pasal 18, 19 ayat (1), 21 & 23", sifat="Wajib",
+  masa_berlaku="Triwulanan selama IUP Eksplorasi", syarat_rkab="Tidak langsung", tahap="T2,T3",
+  dokumen=["a. Pelaksanaan RKAB Eksplorasi", "b. Kualitas air limbah pertambangan", "c. Statistik kecelakaan tambang & kejadian berbahaya",
+           "d. Statistik penyakit tenaga kerja", "e. Rencana & realisasi tenaga kerja serta biaya pelatihan", "f. Pelaksanaan reklamasi",
+           "g. Audit internal sistem manajemen keselamatan"],
+  fungsi="Pemegang IUP Eksplorasi juga wajib melapor setiap triwulan, paling lambat tanggal 15 bulan berikutnya.",
+  konsekuensi="Pelanggaran Pasal 18, 19 dan 21 dikenai sanksi bertingkat Pasal 25–28.", sanksi_ids="S11",
+  tenggat="Tanggal 15 Januari, April, Juli, Oktober", durasi_dasar="Kewajiban triwulanan (Pasal 21).")
+addI(id="I37", fase="F2", urut=11, nama="Laporan akhir tahap Eksplorasi", singkat="Laporan akhir Eksplorasi",
+  instansi="Ditjen Minerba (sistem pelaporan Minerba)", dasar_hukum=f"{P17} Pasal 18 & 19 ayat (3)", sifat="Wajib",
+  masa_berlaku="Sekali, di akhir tahap Eksplorasi", syarat_rkab="Tidak", tahap="T3",
+  dokumen=["a. Laporan lengkap Eksplorasi", "b. Laporan Studi Kelayakan"],
+  fungsi="Menutup tahap Eksplorasi dan menjadi bahan peningkatan ke IUP Operasi Produksi.",
+  konsekuensi="Tidak menyampaikan laporan akhir melanggar Pasal 18–19 (sanksi Pasal 25) dan menghambat peningkatan tahap.", sanksi_ids="S11",
+  durasi=5, durasi_satuan="hari kerja", durasi_jenis="Estimasi", durasi_pihak="Perusahaan",
+  durasi_dasar="Penyampaian melalui sistem pelaporan setelah laporan eksplorasi & studi kelayakan selesai; tidak ada SLA di Permen 17/2025.")
+addI(id="I38", fase="F7", urut=8, nama="Laporan akhir tahap Operasi Produksi", singkat="Laporan akhir OP",
+  instansi="Ditjen Minerba (sistem pelaporan Minerba)", dasar_hukum=f"{P17} Pasal 18 & 19 ayat (4)", sifat="Wajib",
+  masa_berlaku="Sekali, di akhir tahap Operasi Produksi", syarat_rkab="Tidak", tahap="T7",
+  dokumen=["a. Laporan pelaksanaan pemasangan tanda batas", "b. Laporan akhir kegiatan Operasi Produksi"],
+  fungsi="Wajib disampaikan saat kegiatan Operasi Produksi berakhir, bersama penuntasan reklamasi dan pascatambang.",
+  konsekuensi="Pelanggaran Pasal 18–19 dikenai sanksi Pasal 25.", sanksi_ids="S11,S06",
+  durasi=20, durasi_satuan="hari kerja", durasi_jenis="Estimasi", durasi_pihak="Perusahaan",
+  durasi_dasar="Waktu penyusunan laporan akhir; tidak ada SLA di Permen 17/2025.")
+addI(id="I39", fase="F7", urut=9, nama="Laporan khusus (kecelakaan, kejadian berbahaya, PAK, kasus lingkungan, kajian teknis, audit eksternal)", singkat="Laporan khusus",
+  instansi="Ditjen Minerba (sistem pelaporan Minerba)", dasar_hukum=f"{P17} Pasal 20 & 22", sifat="Wajib",
+  masa_berlaku="Setiap kali kejadian/kondisi terjadi", syarat_rkab="Tidak", tahap="T2,T3,T4,T5,T6,T7",
+  dokumen=["a. Pemberitahuan awal kecelakaan — sesaat setelah kejadian", "b. Pemberitahuan awal kejadian berbahaya — sesaat setelah kejadian",
+           "c. Pemberitahuan awal kejadian akibat penyakit tenaga kerja — sesaat", "d. Laporan penyakit akibat kerja — sesaat setelah diagnosis",
+           "e. Laporan kasus lingkungan — paling lambat 1 × 24 jam", "f. Laporan kajian teknis pertambangan — sebelum perubahan teknis dilaksanakan",
+           "g. Laporan audit eksternal SMKP — sesuai jadwal audit"],
+  fungsi="Kewajiban yang dipicu kejadian. Siapkan prosedur internal & penanggung jawab agar bisa dilaporkan seketika.",
+  konsekuensi="Keterlambatan laporan khusus melanggar Pasal 20 & 22, dikenai sanksi Pasal 25.", sanksi_ids="S18",
+  tenggat="Sesaat setelah kejadian; kasus lingkungan ≤ 1 × 24 jam", durasi_dasar="Dipicu kejadian (Pasal 22).")
+addI(id="I40", fase="F6", urut=3, nama="Perubahan / penyesuaian RKAB tahun berjalan", singkat="Perubahan RKAB",
+  instansi="Menteri ESDM c.q. Dirjen Minerba (sistem RKAB)", dasar_hukum=f"{P17} Pasal 10, 11, 12 & 13", sifat="Kondisional",
+  kondisi="Jika merencanakan perubahan RKAB, IUP OP diperpanjang pada tahun berjalan, atau produksi nol", kondisi_key="perubahan",
+  masa_berlaku="Tahun berjalan", syarat_rkab="Gerbang", tahap="T4,T5,T6",
+  dokumen=["Laporan berkala sampai triwulan II sudah disampaikan (perubahan reguler)", "Dokumen perubahan RKAB dengan persyaratan Pasal 5 (berlaku mutatis mutandis)",
+           "Alasan perubahan: reguler 1× setahun, atau keadaan Pasal 12 ayat (1)", "Untuk produksi nol: persetujuan perubahan studi kelayakan dan/atau perizinan K/L/Pemda yang sudah selesai",
+           "Untuk perpanjangan IUP OP: penyesuaian RKAB tahun berjalan"],
+  fungsi="Perubahan reguler hanya 1 kali setahun, setelah laporan triwulan II dan paling lambat 31 Juli. Perubahan di luar jadwal hanya untuk keadaan Pasal 12. Evaluasi mengikuti tata waktu Pasal 13 (5 HK evaluasi, 2 HK perbaikan, maks 3×, 8 HK keputusan).",
+  konsekuensi="Berkegiatan tidak sesuai RKAB yang disetujui melanggar Pasal 9 ayat (3) (sanksi Pasal 25); produksi melebihi RKAB dikenai Pasal 30.", sanksi_ids="S11,S10",
+  tenggat="Paling lambat 31 Juli (perubahan reguler)", durasi_dasar="Dipicu kebutuhan perubahan (Pasal 11–13).")
+
+relasi += [
+ R("I03","I41","turunan","IUP Eksplorasi wajib laporan berkala triwulanan (Pasal 19 ayat (1))."),
+ R("I05","I37","prasyarat","Laporan akhir Eksplorasi memuat laporan lengkap eksplorasi."),
+ R("I06","I37","prasyarat","Laporan akhir Eksplorasi memuat laporan Studi Kelayakan (Pasal 19 ayat (3))."),
+ R("I37","I04","prasyarat","Laporan akhir Eksplorasi menutup tahap eksplorasi sebelum IUP OP."),
+ R("I11","I38","prasyarat","Laporan akhir OP memuat pelaksanaan pemasangan tanda batas (Pasal 19 ayat (4))."),
+ R("I30","I40","prasyarat","Perubahan reguler diajukan setelah laporan berkala sampai triwulan II (Pasal 11 ayat (2))."),
+ R("I28","I40","prasyarat","Perubahan hanya atas RKAB yang sudah disetujui."),
+ R("GO","I39","turunan","Kegiatan menimbulkan kewajiban laporan khusus bila terjadi kejadian (Pasal 20)."),
+]
+for rr in relasi:
+    rr["id"] = f'{rr["dari"]}-{rr["ke"]}'
+
+for iid, ids in {"I28":"S09,S10,S11","I36":"S09,S11","I06":"S11"}.items():
+    byid[iid]["sanksi_ids"] = ids
+byid["I06"]["dokumen"] += " | Perubahan studi kelayakan wajib diajukan bila: area cadangan berubah/bertambah, karakteristik komoditas berubah, rona akhir berubah, cadangan habis diproduksi, metode penambangan berubah, kapasitas maksimal naik, atau skema komersial batubara berubah (Pasal 34)"
+byid["I28"]["dokumen"] = " | ".join(["Dokumen RKAB sesuai format Kepmen 341.K/2025", "Pemenuhan 8 syarat Pasal 5 ayat (1) huruf b",
+   "Perkiraan produksi sesuai kebutuhan industri & pasar batubara nasional (Pasal 5 ayat (4))", "Surat persetujuan RKAB beserta lampiran",
+   "Disampaikan melalui sistem informasi RKAB (Pasal 2 & 4)"])
+byid["I28"]["dasar_hukum"] = f"UU 4/2009 jo UU 3/2020 jo UU 2/2025; {P17} Pasal 2–9, 14, 16–17 jo Permen ESDM 6/2026; Kepmen ESDM 341.K/MB.01/MEM.B/2025"
+byid["I28"]["tenggat"] = "1 Okt–15 Nov untuk tahun berikutnya; ≤ 30 hari sejak IUP/perpanjangan terbit; bila izin terbit setelah 15 Nov, sebelum akhir tahun (Pasal 4)"
+byid["I36"]["tenggat"] = byid["I28"]["tenggat"]
+byid["I36"]["dasar_hukum"] = f"{P17} Pasal 2–8, 14 & 16; Kepmen ESDM 341.K/MB.01/MEM.B/2025"
+# RKAB durations: skenario handled in UI, default = maksimum
+for iid in ("I28","I36"):
+    byid[iid]["durasi_dasar"] = "Pasal 6: evaluasi ≤ 5 HK, perbaikan ≤ 2 HK per kesempatan (maks 3×), keputusan ≤ 8 HK; persetujuan otomatis bila lengkap dan lewat tenggat. Ditolak: boleh diajukan kembali 1 kali (Pasal 7). Durasi mengikuti skenario evaluasi yang Anda pilih."
+for sid, d in {"S11": f"{P17} Pasal 25–28 jo Pasal 2(1), 4(1)–(2), 9(3), 16(1), 18(1), 19, 20, 21, 22, 23(2)",
+               "S18": f"{P17} Pasal 20, 22 & 25", "S09": f"{P17} Pasal 14 & 29", "S10": f"{P17} Pasal 17 & 30"}.items():
+    for x in sanksi:
+        if x["id"] == sid: x["dasar_hukum"] = d
+
+# --- kondisi: perubahan RKAB ---
+G("perubahan",10,"Perubahan RKAB tahun berjalan",[
+ ("tidak","Tidak direncanakan","","","",""),
+ ("reguler","Perubahan reguler (1× setahun)","perubahan",f"{P17} Pasal 11 & 13","Perubahan RKAB",
+  "Diajukan setelah laporan berkala triwulan II, paling lambat 31 Juli."),
+ ("khusus","Karena keadaan tertentu (kebijakan produksi nasional, kebutuhan dalam negeri, keadaan menghalangi, daya dukung lingkungan, kahar)","perubahan",f"{P17} Pasal 12 ayat (1)","Perubahan RKAB",
+  "Dapat diajukan di luar jadwal reguler."),
+ ("perpanjangan","IUP OP diperpanjang pada tahun berjalan","perubahan",f"{P17} Pasal 10","Penyesuaian RKAB",
+  "Kegiatan tetap berjalan dengan RKAB tahun berjalan selama penyesuaian diproses."),
+ ("nol","Produksi nol, menunggu perubahan studi kelayakan/perizinan","perubahan",f"{P17} Pasal 12 ayat (2) & 34","Perubahan RKAB sewaktu-waktu",
+  "Boleh diajukan sewaktu-waktu setelah perubahan studi kelayakan disetujui dan/atau perizinan K/L/Pemda selesai."),
+])
+
+# --- syarat RKAB: Eksplorasi + Pasal 5(4) ---
+for k, x in enumerate(syarat):
+    x["id"] = f"OP{x['no']}"; x["jenis"] = "OP"
+syarat.append(dict(no=9, id="OP9", jenis="OP", syarat="Perkiraan jumlah produksi sesuai kebutuhan industri & pasar batubara nasional", pasal="Pasal 5 ayat (4)", izin="I28,I33",
+                   cek="Rencana produksi selaras dengan kebutuhan nasional & DMO."))
+for no,(t,ps,iz,c) in enumerate([
+  ("Persyaratan administratif (ditarik dari OSS)","Pasal 5 ayat (1) huruf a angka 1 & ayat (2)","I01,I03","Data badan usaha & IUP Eksplorasi di OSS mutakhir."),
+  ("Bukti pembayaran PNBP sumber daya alam batubara","Pasal 5 ayat (1) huruf a angka 2","I24","Iuran tetap tahap eksplorasi lunas."),
+  ("Peta digital realisasi & rencana kegiatan Eksplorasi","Pasal 5 ayat (1) huruf a angka 3","I10,I02","Titik bor, parit/sumur uji, dan area kerja berada di dalam WIUP."),
+  ("Bukti penempatan jaminan reklamasi tahap Eksplorasi","Pasal 5 ayat (1) huruf a angka 4","I03","Jaminan reklamasi eksplorasi sudah ditempatkan."),
+  ("Memiliki Kepala Teknik Tambang","Pasal 5 ayat (1) huruf a angka 5","I07","KTT disahkan dan masih menjabat."),
+], start=1):
+    syarat.append(dict(no=no, id=f"EX{no}", jenis="EKS", syarat=t, pasal=ps, izin=iz, cek=c))
+
+# --- dokumen RKAB: jenis + Eksplorasi + Pasal 5(4) ---
+for d in dokumen_rkab: d["jenis"] = "OP"
+for d in dokumen_rkab:
+    if d["id"] == "D01": d["isi"] += " Data administratif ditarik melalui pertukaran data dengan OSS (Permen 17/2025 Pasal 5 ayat (2))."
+dokumen_rkab.append(DR("D27",27,"Persyaratan Pasal 5","Perkiraan produksi sesuai kebutuhan nasional","Perkiraan jumlah produksi batubara sesuai kebutuhan industri dan pasar nasional (Permen 17/2025 Pasal 5 ayat (4)).","I33","A3"))
+dokumen_rkab[-1]["jenis"]="OP"
+for k,(dok,isi,iz,asp) in enumerate([
+  ("Data administratif dari OSS","Identitas badan usaha, pengurus, dan IUP Eksplorasi yang ditarik melalui pertukaran data OSS (Pasal 5 ayat (2)).","I01,I03","A1"),
+  ("Rencana kegiatan & biaya Eksplorasi","Rencana penyelidikan umum, pemetaan, pengeboran, sumur/parit uji, analisis conto, dan biayanya untuk 1 tahun (format Kepmen 341.K/2025).","I03","A2"),
+  ("Peta digital realisasi & rencana Eksplorasi","Peta realisasi tahun berjalan dan rencana tahun berikutnya di dalam WIUP (Pasal 5 ayat (1) huruf a angka 3).","I10,I02","A2"),
+  ("Bukti pembayaran PNBP","Bukti setor iuran tetap tahap Eksplorasi tanpa tunggakan (Pasal 5 ayat (1) huruf a angka 2).","I24","A9"),
+  ("Bukti penempatan jaminan reklamasi Eksplorasi","Bukti penempatan jaminan reklamasi tahap Eksplorasi (Pasal 5 ayat (1) huruf a angka 4).","I03","A7"),
+  ("Pengesahan Kepala Teknik Tambang","Surat pengesahan KTT yang masih berlaku (Pasal 5 ayat (1) huruf a angka 5).","I07","A6"),
+  ("PPKH untuk kegiatan eksplorasi di kawasan hutan","Persetujuan penggunaan kawasan hutan bila titik eksplorasi berada di kawasan hutan.","I21","A2"),
+], start=1):
+    dd = DR(f"E{k:02d}",100+k,"RKAB Eksplorasi",dok,isi,iz,asp,"hutan" if k==7 else ""); dd["jenis"]="EKS"; dokumen_rkab.append(dd)
+
+# --- kalender: Permen 17 lengkap ---
+for x in kalender:
+    if x["id"]=="K05": x["kegiatan"]="Batas permohonan perubahan RKAB reguler (1× setahun)"; x["dasar"]=f"{P17} Pasal 11"
+    if x["id"]=="T01": x["kegiatan"]="Mengajukan RKAB sejak IUP/perpanjangan terbit pada tahun berjalan"
+    if x["id"]=="T07": x["kegiatan"]="Menindaklanjuti tanggapan pemerintah atas laporan berkala"
+    if x["id"]=="T08": x["kategori"]="Laporan khusus"; x["kegiatan"]="Laporan kasus lingkungan"; x["dasar"]=f"{P17} Pasal 22 ayat (4)"; x["urut"]=5
+    if x["id"] in ("V1","V2","V3","V4"): x["dasar"]=x["dasar"]+" jo Pasal 13 (perubahan RKAB)"
+def KJ(id, keg, b1,t1,b2,t2,dasar,urut):
+    k = K(id,"Jendela",keg,None,"",b1,t1,dasar,urut); k["bulan_akhir"]=b2; k["tanggal_akhir"]=t2; return k
+kalender += [
+ KJ("J1","Jendela perubahan RKAB reguler (setelah laporan TW II)",7,15,7,31,f"{P17} Pasal 11",1),
+ KJ("J2","Jendela pengajuan RKAB tahun berikutnya",10,1,11,15,f"{P17} Pasal 4 ayat (1) huruf b",2),
+ KJ("J3","Batas RKAB bila izin terbit setelah 15 November",11,16,12,31,f"{P17} Pasal 4 ayat (2)",3),
+ K("T11","Tenggat sejak peristiwa","Mengajukan RKAB bila IUP/perpanjangan terbit setelah 15 November",None,"sebelum akhir tahun",None,None,f"{P17} Pasal 4 ayat (2)",11),
+ K("T12","Tenggat sejak peristiwa","Mengajukan penyesuaian RKAB setelah IUP OP diperpanjang pada tahun berjalan",None,"tahun berjalan",None,None,f"{P17} Pasal 10",12),
+ K("T13","Tenggat sejak peristiwa","Mengajukan kembali RKAB yang ditolak",1,"kali",None,None,f"{P17} Pasal 7",13),
+ K("T14","Tenggat sejak peristiwa","Boleh menyampaikan RKAB di luar sistem bila gangguan sistem/jaringan tidak pulih",7,"hari kalender",None,None,f"{P17} Pasal 32",14),
+ K("T15","Tenggat sejak peristiwa","Mengajukan perubahan studi kelayakan bila terjadi perubahan Pasal 34 (sebelum RKAB berikutnya)",None,"sebelum RKAB",None,None,f"{P17} Pasal 34",15),
+ K("L1","Laporan khusus","Pemberitahuan awal kecelakaan tambang",None,"sesaat",None,None,f"{P17} Pasal 22 ayat (1)",1),
+ K("L2","Laporan khusus","Pemberitahuan awal kejadian berbahaya",None,"sesaat",None,None,f"{P17} Pasal 22 ayat (1)",2),
+ K("L3","Laporan khusus","Pemberitahuan awal kejadian akibat penyakit tenaga kerja",None,"sesaat",None,None,f"{P17} Pasal 22 ayat (2)",3),
+ K("L4","Laporan khusus","Laporan penyakit akibat kerja (setelah diagnosis)",None,"sesaat",None,None,f"{P17} Pasal 22 ayat (3)",4),
+ K("L6","Laporan khusus","Laporan kajian teknis pertambangan",None,"sebelum perubahan",None,None,f"{P17} Pasal 22 ayat (5)",6),
+ K("L7","Laporan khusus","Laporan audit eksternal SMKP",None,"sesuai jadwal audit",None,None,f"{P17} Pasal 22 ayat (6)",7),
+ K("S1","Tenggat sanksi","Masa setiap peringatan tertulis (maks 3 kali)",30,"hari kalender",None,None,f"{P17} Pasal 26",1),
+ K("S2","Tenggat sanksi","Penghentian sementara sejak peringatan berakhir",60,"hari kalender",None,None,f"{P17} Pasal 27",2),
+ K("S3","Tenggat sanksi","Produksi melebihi RKAB: penghentian sementara",None,"tahun berjalan",None,None,f"{P17} Pasal 30",3),
+]
+for x in kalender:
+    x.setdefault("bulan_akhir", None); x.setdefault("tanggal_akhir", None)
+
+# --- skenario evaluasi RKAB (Pasal 6, 7, 13) ---
+skenario_rkab = [
+ dict(id="lancar", urut=1, label="Lancar: disetujui pada evaluasi pertama", hk=13,
+      tahap_rinci="Evaluasi 5 HK → keputusan 8 HK", catatan="Interpretasi Pasal 6 ayat (2) & (5)."),
+ dict(id="satu", urut=2, label="Satu kali perbaikan", hk=20,
+      tahap_rinci="Evaluasi 5 → perbaikan 2 → evaluasi 5 → keputusan 8 HK", catatan="Pasal 6 ayat (2)–(5)."),
+ dict(id="maks", urut=3, label="Maksimum: tiga kali perbaikan", hk=29,
+      tahap_rinci="3 × (evaluasi 5 + perbaikan 2) → keputusan 8 HK", catatan="Pasal 6 ayat (4)–(5); batas atas tata waktu."),
+ dict(id="tolak", urut=4, label="Ditolak lalu diajukan kembali (1 kali)", hk=58,
+      tahap_rinci="Proses maksimum 29 HK × 2", catatan="Pasal 7: pengajuan kembali paling banyak 1 kali."),
+]
+
+# --- matriks Permen 17/2025 ---
+M = lambda id,pasal,ket,jenis,aspek,tahap,izin_="",kal="",sank="",tab="": dict(id=id,pasal=pasal,ketentuan=ket,jenis=jenis,aspek=aspek,tahap=tahap,izin=izin_,kalender=kal,sanksi=sank,tab=tab)
+ALL="T2,T3,T4,T5,T6,T7"; OP="T4,T5,T6,T7"; EX="T2,T3"
+permen17 = [
+ M("P02","Pasal 2","Wajib menyampaikan RKAB kepada Menteri/Gubernur melalui sistem informasi RKAB, baik tahap Eksplorasi maupun Operasi Produksi.","Kewajiban","Kelengkapan",ALL,"I28,I36","","S11","rkab"),
+ M("P03","Pasal 3","RKAB memuat rencana 1 tahun dan menjadi pedoman pelaksanaan kegiatan usaha.","Ketentuan","Kelengkapan",ALL,"I28,I36","","","rkab"),
+ M("P05A","Pasal 5 ayat (1) huruf a","Lima syarat RKAB Eksplorasi: administratif, bukti PNBP, peta digital eksplorasi, jaminan reklamasi eksplorasi, KTT.","Kewajiban","Kelengkapan",EX,"I36,I01,I24,I07,I10","","","rkab"),
+ M("P05B","Pasal 5 ayat (1) huruf b","Delapan syarat RKAB Operasi Produksi: administratif, laporan CP, PNBP, peta digital, KTT, jaminan reklamasi, produksi & lokasi ≤ studi kelayakan dan izin lingkungan.","Kewajiban","Kelengkapan",OP,"I28,I01,I05,I24,I10,I07,I25,I06,I16","","","rkab"),
+ M("P05C","Pasal 5 ayat (2)","Data administratif ditarik dari pertukaran data OSS, sehingga data OSS wajib mutakhir.","Kewajiban","Kelengkapan",ALL,"I01","","","checklist"),
+ M("P05D","Pasal 5 ayat (4)","Pemegang IUP OP batubara menyampaikan perkiraan produksi sesuai kebutuhan industri dan pasar nasional.","Kewajiban","Kelengkapan","T4,T5,T6","I28,I33","","","rkab"),
+ M("P14","Pasal 14","Pemegang izin bertanggung jawab hukum atas kebenaran data RKAB dan atas penyalahgunaan dokumen persetujuan RKAB.","Kewajiban","Kelengkapan",ALL,"I28,I36,I05","","S09,S02","rkab"),
+ M("P15","Pasal 15","Pedoman penyusunan, evaluasi, dan persetujuan RKAB ditetapkan dengan Kepmen (kini Kepmen 341.K/2025).","Ketentuan","Kelengkapan",ALL,"I28,I36","","","rkab"),
+ M("P04A","Pasal 4 ayat (1) huruf a","RKAB disampaikan paling lambat 30 hari kalender sejak IUP/perpanjangan terbit pada tahun berjalan.","Tenggat","Timeline","T2,T3,T4,T5","I28,I36","T01","S11","timeline"),
+ M("P04B","Pasal 4 ayat (1) huruf b","RKAB tahun berikutnya disampaikan 1 Oktober–15 November.","Tenggat","Timeline",ALL,"I28,I36","J2,K07,K09","S11","timeline"),
+ M("P04C","Pasal 4 ayat (2)","Bila izin terbit setelah 15 November, RKAB disampaikan sebelum akhir tahun berjalan.","Tenggat","Timeline",ALL,"I28,I36","J3,T11","S11","timeline"),
+ M("P06","Pasal 6","Evaluasi ≤ 5 HK, perbaikan ≤ 2 HK per kesempatan (maks 3×), keputusan ≤ 8 HK; persetujuan otomatis bila lengkap dan lewat tenggat.","Prosedur","Timeline",ALL,"I28,I36","V1,V2,V3,V4","","timeline"),
+ M("P07","Pasal 7","RKAB yang ditolak dapat diajukan kembali paling banyak 1 kali.","Hak","Timeline",ALL,"I28,I36","T13,V5","","timeline"),
+ M("P08","Pasal 8","Menteri/Gubernur menetapkan pejabat pelaksana evaluasi RKAB.","Ketentuan","Timeline",ALL,"I28,I36","","",""),
+ M("P10","Pasal 10","IUP OP yang diperpanjang pada tahun berjalan wajib mengajukan penyesuaian RKAB; kegiatan tetap berjalan selama proses.","Kewajiban","Timeline",OP,"I40","T12","","timeline"),
+ M("P11","Pasal 11","Perubahan RKAB reguler 1 kali setahun, setelah laporan berkala triwulan II, paling lambat 31 Juli.","Tenggat","Kalender",OP,"I40,I30","J1,K05","","kalender"),
+ M("P12A","Pasal 12 ayat (1)","Perubahan di luar jadwal hanya karena kebijakan produksi nasional, produksi/kebutuhan nasional tidak terpenuhi, keadaan menghalangi, daya dukung lingkungan, atau kahar.","Hak","Timeline",OP,"I40","","","timeline"),
+ M("P12B","Pasal 12 ayat (2)","Pemegang IUP OP berproduksi nol dapat mengubah RKAB sewaktu-waktu setelah perubahan studi kelayakan disetujui dan/atau perizinan K/L/Pemda selesai.","Hak","Timeline",OP,"I40,I06","","","timeline"),
+ M("P12C","Pasal 12 ayat (3)","Lampiran persetujuan (bahan peledak, peledakan tidur, BBM, fasilitas impor) dapat diubah sewaktu-waktu tanpa mengubah RKAB.","Hak","Checklist izin",OP,"I13,I14","","","checklist"),
+ M("P13","Pasal 13","Evaluasi perubahan RKAB mengikuti tata waktu yang sama (5/2/3×/8 HK, persetujuan otomatis).","Prosedur","Timeline",OP,"I40","V1,V2,V3,V4","","timeline"),
+ M("P09A","Pasal 9 ayat (1) & 16 ayat (1) huruf d","RKAB yang disetujui tetap wajib PPKH, penyelesaian hak atas tanah, dan/atau persetujuan ruang laut sebelum kegiatan fisik.","Larangan","Checklist izin","T4,T5,T6","I21,I22,I23","","S11,S12","checklist"),
+ M("P09B","Pasal 9 ayat (2)–(3)","Kegiatan hanya di wilayah yang disetujui RKAB dan wajib sesuai RKAB yang disetujui.","Kewajiban","Checklist izin",OP,"I28,I10","","S11","checklist"),
+ M("P16A","Pasal 16 ayat (1) huruf a–c","Dilarang berkegiatan bila RKAB tidak disampaikan, belum disetujui, atau ditolak.","Larangan","Checklist izin",ALL,"I28,I36","","S09,S11","checklist"),
+ M("P16B","Pasal 16 ayat (2)","Kegiatan terlarang: eksplorasi (penyelidikan umum, eksplorasi); OP (konstruksi, penambangan, pengangkutan & penjualan, eksplorasi lanjutan). Pemeliharaan & pengelolaan lingkungan tetap boleh.","Larangan","Checklist izin",ALL,"I28,I36","","S09,S11","checklist"),
+ M("P17","Pasal 17","Dilarang memproduksi batubara melebihi rencana produksi dalam persetujuan RKAB.","Larangan","Checklist izin","T5,T6","I28","S3","S10","checklist"),
+ M("P34","Pasal 34","Wajib mengajukan perubahan studi kelayakan bila area cadangan, karakteristik komoditas, rona akhir, metode penambangan, kapasitas maksimal, atau skema komersial batubara berubah, atau cadangan habis.","Kewajiban","Checklist izin",OP,"I06","T15","","checklist"),
+ M("P18","Pasal 18","Wajib menyusun laporan berkala, laporan akhir, dan laporan khusus melalui sistem pelaporan Minerba (termasuk pemegang IUJP).","Kewajiban","Kalender",ALL,"I30,I41,I37,I38,I39,I29","","S11","kalender"),
+ M("P19A","Pasal 19 ayat (1)","Isi laporan berkala Eksplorasi: 7 butir (RKAB, air limbah, kecelakaan, PAK, tenaga kerja, reklamasi, audit SMKP).","Kewajiban","Kalender",EX,"I41","","S11","kalender"),
+ M("P19B","Pasal 19 ayat (2)","Isi laporan berkala OP: 11 butir umum (ditambah butir l–m untuk IUPK kelanjutan) serta tambahan Permen 6/2026.","Kewajiban","Kalender",OP,"I30","","S11","kalender"),
+ M("P19C","Pasal 19 ayat (3)","Laporan akhir Eksplorasi: laporan lengkap Eksplorasi dan laporan Studi Kelayakan.","Kewajiban","Checklist izin","T3","I37","","S11","checklist"),
+ M("P19D","Pasal 19 ayat (4)","Laporan akhir OP: pelaksanaan pemasangan tanda batas dan laporan akhir kegiatan OP.","Kewajiban","Checklist izin","T7","I38,I11","","S11","checklist"),
+ M("P19E","Pasal 19 ayat (8)","Pemegang IUJP wajib laporan berkala triwulanan pelaksanaan jasa pertambangan.","Kewajiban","Kalender",OP,"I29","","S11","kalender"),
+ M("P20","Pasal 20","Tujuh jenis laporan khusus: awal kecelakaan, awal kejadian berbahaya, awal kejadian penyakit, penyakit akibat kerja, kasus lingkungan, kajian teknis, audit eksternal SMKP.","Kewajiban","Kalender",ALL,"I39","L1,L2,L3,L4,T08,L6,L7","S18","kalender"),
+ M("P21","Pasal 21","Laporan berkala paling lambat tanggal 15 bulan berikutnya setelah setiap triwulan.","Tenggat","Kalender",ALL,"I30,I41","K01,K03,K04,K08","S11","kalender"),
+ M("P22","Pasal 22","Tenggat laporan khusus: sesaat setelah kejadian; kasus lingkungan ≤ 1 × 24 jam; kajian teknis sebelum perubahan; audit eksternal sesuai jadwal.","Tenggat","Kalender",ALL,"I39","L1,L2,L3,L4,T08,L6,L7","S18","kalender"),
+ M("P23","Pasal 23","Tanggapan pemerintah atas laporan berkala wajib ditindaklanjuti paling lama 5 hari kerja.","Tenggat","Kalender",ALL,"I30,I41","T07","S11","kalender"),
+ M("P25","Pasal 25–28","Sanksi bertingkat: peringatan tertulis 3 × 30 hari → penghentian sementara ≤ 60 hari → pencabutan, atas pelanggaran Pasal 2, 4, 9(3), 16, 17, 18–23.","Sanksi","Sanksi",ALL,"","S1,S2","S11","ringkasan"),
+ M("P29","Pasal 29","Pencabutan langsung bila dokumen RKAB tidak sah, menambang/menjual tanpa RKAB, atau menyalahgunakan persetujuan RKAB.","Sanksi","Sanksi",ALL,"I28,I36","","S09","ringkasan"),
+ M("P30","Pasal 30","Produksi melebihi RKAB: penghentian selama tahun berjalan, rencana produksi berikutnya dipotong sebesar kelebihan, royalti tetap wajib.","Sanksi","Sanksi","T5,T6","I28","S3","S10","ringkasan"),
+ M("P31","Pasal 31","Ketentuan Pasal 2–30 berlaku mutatis mutandis bagi KK dan PKP2B.","Ketentuan","Lainnya",ALL,"","","",""),
+ M("P32","Pasal 32","RKAB dapat disampaikan di luar sistem bila gangguan sistem/jaringan tidak pulih dalam 7 hari kalender, keadaan menghalangi, atau kahar.","Hak","Kalender",ALL,"I28,I36","T14","","kalender"),
+ M("P33","Pasal 33","Kesalahan administratif atau evaluasi dalam persetujuan RKAB dapat diperbaiki Menteri/Gubernur.","Ketentuan","Lainnya",ALL,"I28,I36","","",""),
+ M("P35","Pasal 35","Peralihan: RKAB 2026/2027 lama wajib disesuaikan; RKAB 2026 lama hanya berlaku sampai 31 Maret 2026 (sudah lewat).","Peralihan","Lainnya",OP,"I28","","","regulasi"),
+]
+izin_ids = {x["id"] for x in izin}
+kal_ids = {x["id"] for x in kalender}
+sank_ids = {x["id"] for x in sanksi}
+for row in permen17:
+    for f, pool in (("izin", izin_ids), ("kalender", kal_ids), ("sanksi", sank_ids)):
+        for v in filter(None, row[f].split(",")):
+            assert v in pool, (row["id"], f, v)
+TAHAP_MAP["I41"]="T2,T3"
+for x in izin:
+    x.setdefault("kondisi_key", "")
+
 for name, data in [("izin",izin),("relasi",relasi),("sanksi",sanksi),("eskalasi",eskalasi),
-                   ("kalender",kalender),("syarat_rkab",syarat),("regulasi",regulasi),("tahap",tahap),("kondisi",kondisi),("dokumen_rkab",dokumen_rkab),("aspek_rkab",aspek_rkab)]:
+                   ("kalender",kalender),("syarat_rkab",syarat),("regulasi",regulasi),("tahap",tahap),("kondisi",kondisi),("dokumen_rkab",dokumen_rkab),("aspek_rkab",aspek_rkab),("permen17",permen17),("skenario_rkab",skenario_rkab)]:
     with open(os.path.join(OUT, f"{name}.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     print(name, len(data))

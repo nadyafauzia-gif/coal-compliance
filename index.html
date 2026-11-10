@@ -487,6 +487,66 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
 .cx-g-bar{border-radius:6px;}
 .cx-foot{border-color:var(--cx-line);}
 @media (max-width:640px){.cx-tab span{display:none;}.cx-tab{padding:8px 11px;}.cx-tab[aria-selected="true"] span{display:inline;}}
+
+/* ===== Permen 17 additions ===== */
+.cx-g-bar.seg{display:flex;overflow:hidden;}
+.cx-g-bar.seg .sg{height:100%;display:block;border-right:1px solid color-mix(in srgb,var(--color-panel) 70%,transparent);}
+.cx-g-bar.seg .sg:last-child{border-right:0;}
+.cx-g-bar.seg .sg.f{background:color-mix(in srgb,var(--color-warn) 70%,transparent);}
+.cx-g-bar.seg .sg.d{background:color-mix(in srgb,var(--color-fg) 25%,transparent);}
+.cx-g-bar.seg .sg.x{background:var(--color-bad);}
+.cx-g-dl{position:absolute;top:8px;bottom:8px;width:2px;margin-left:-1px;background:var(--color-bad);border-radius:1px;}
+.cx-post{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));}
+.cx-post-i{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-radius:var(--cx-r-sm);background:var(--cx-soft);border:1px solid var(--cx-line);}
+.cx-post-i.hl{background:var(--cx-warn-bg);}
+.cx-post-i .dt{display:grid;text-align:center;border-radius:8px;background:var(--color-panel);padding:6px 4px;border:1px solid var(--cx-line);}
+.cx-post-i .dt b{font-size:13px;font-weight:650;}
+.cx-post-i .dt span{font-size:10.5px;color:var(--color-fg-muted);}
+.cx-post-i .h{font-size:13.5px;font-weight:550;line-height:1.4;}
+.cx-post-i .d{font-size:12px;color:var(--color-fg-muted);margin-top:2px;}
+.cx-lapgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:8px 18px;}
+.cx-skgrid{display:grid;gap:var(--cds-gap-sm);grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));}
+.cx-sk{appearance:none;font:inherit;color:inherit;text-align:left;display:grid;gap:4px;align-content:start;padding:14px;border-radius:var(--cx-r-sm);border:1px solid var(--cx-line);background:var(--cx-soft);cursor:pointer;}
+.cx-sk:hover{background:var(--cx-soft2);}
+.cx-sk.on{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg);}
+.cx-sk .v{font-size:1.5rem;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.cx-sk .v small{font-size:12px;font-weight:500;opacity:.7;}
+.cx-sk .t{font-weight:600;font-size:13.5px;}
+.cx-sk .d{font-size:11.5px;opacity:.72;line-height:1.45;}
+.cx-chip-btn{appearance:none;font:inherit;font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--cx-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer;}
+.cx-chip-btn:hover{background:var(--cx-soft);}
+.cx-stdot{width:7px;height:7px;border-radius:50%;background:var(--cx-soft2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-fg) 25%,transparent);}
+.cx-chip-btn[data-st="Lengkap"] .cx-stdot,.cx-chip-btn[data-st="Tidak berlaku"] .cx-stdot{background:var(--color-ok);box-shadow:none;}
+.cx-chip-btn[data-st="Proses"] .cx-stdot{background:var(--color-warn);box-shadow:none;}
+.cx-chip-btn[data-st="Belum ada"] .cx-stdot{background:var(--color-bad);box-shadow:none;}
+.cx-dl-row .v .w{font-family:var(--font-anthropic-sans);font-size:13px;font-weight:600;line-height:1.25;display:block;}
+.cx-p17-score{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:var(--cds-pad-md);}
+.cx-p17-score .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-fg-muted);font-weight:600;}
+.cx-p17-score .v{font-size:2.4rem;font-weight:650;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;}
+.cx-p17-score .s{font-size:12.5px;color:var(--color-fg-muted);line-height:1.5;}
+.cx-p17bars{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));}
+.cx-p17bar{appearance:none;font:inherit;color:inherit;text-align:left;display:grid;gap:6px;padding:12px;border-radius:var(--cx-r-sm);border:1px solid var(--cx-line);background:var(--cx-soft);cursor:pointer;}
+.cx-p17bar:hover{background:var(--cx-soft2);}
+.cx-p17bar.on{border-color:var(--color-fg);box-shadow:inset 0 0 0 1px var(--color-fg);}
+.cx-p17bar .h{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;}
+.cx-p17bar .bar{height:6px;border-radius:3px;background:var(--cx-soft2);overflow:hidden;}
+.cx-p17bar .bar i{display:block;height:100%;border-radius:3px;background:var(--color-ok);}
+.cx-p17bar .x{font-size:11px;color:var(--color-fg-muted);}
+.cx-p17-row{display:grid;grid-template-columns:minmax(8.5rem,11rem) minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-top:1px solid var(--cx-line);align-items:start;}
+.cx-p17-row .l{display:grid;gap:6px;justify-items:start;}
+.cx-p17-row .pasal{font-size:12.5px;font-weight:650;}
+.cx-p17-row .t{font-size:13.5px;line-height:1.5;}
+.cx-p17-row .m{font-size:12px;color:var(--color-fg-muted);line-height:1.5;margin-top:4px;}
+.cx-p17-row .m.bad{color:var(--color-bad);}
+.cx-p17-row .a{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.cx-p17-row.compact{grid-template-columns:minmax(7rem,9rem) minmax(0,1fr) auto;padding:10px 0;}
+.cx-p17-row.compact .t{font-size:12.5px;}
+@media (max-width:700px){.cx-p17-row{grid-template-columns:1fr;}.cx-p17-row .r{justify-self:start;}}
+.cx-p17-mini{display:grid;gap:var(--cds-gap-md);grid-template-columns:minmax(8rem,10rem) minmax(0,1fr);align-items:center;}
+@media (max-width:700px){.cx-p17-mini{grid-template-columns:1fr;}}
+.cx-p17-mini .big{display:grid;gap:2px;}
+.cx-p17-mini .big b{font-size:2.2rem;font-weight:650;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;}
+.cx-p17-mini .big span{font-size:12px;color:var(--color-fg-muted);}
 </style>
 
 <div class="cx">
@@ -535,6 +595,7 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
       <button class="cx-tab" role="tab" id="tab-peta" data-page="peta" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8.5M16 7.5l-3 8.5M8.5 6h7"/></svg><span>Keterkaitan</span></button>
       <button class="cx-tab" role="tab" id="tab-rkab" data-page="rkab" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>Dokumen RKAB</span></button>
       <button class="cx-tab" role="tab" id="tab-kalender" data-page="kalender" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Kalender</span></button>
+      <button class="cx-tab" role="tab" id="tab-permen17" data-page="permen17" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Permen 17</span></button>
       <button class="cx-tab" role="tab" id="tab-regulasi" data-page="regulasi" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14M5 8l-2.5 6a3 3 0 005 0zM19 8l-2.5 6a3 3 0 005 0zM8 21h8"/></svg><span>Regulasi</span></button>
     </nav>
     <div class="cx-statusbar" id="statusbar" data-source="izin tahap"></div>
@@ -547,6 +608,10 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
     <article class="cx-card" id="card-next">
       <header><h2 class="cx-sec-title">Langkah berikutnya</h2><p class="cx-sec-note">Izin yang sudah bisa diurus sekarang karena prasyaratnya terpenuhi, diurutkan dari yang paling menentukan jadwal.</p></header>
       <div class="cx-next" id="next" data-source="izin relasi"></div>
+    </article>
+    <article class="cx-card" id="card-p17sum">
+      <header><h2 class="cx-sec-title">Kepatuhan Permen ESDM 17/2025</h2><p class="cx-sec-note">Penilaian mandiri atas ketentuan RKAB dan pelaporan yang berlaku untuk tahap Anda, per aspek. Klik aspek untuk membuka matriksnya.</p></header>
+      <div id="p17-sum" data-source="permen17"></div>
     </article>
     <div class="cx-split">
       <article class="cx-card" id="card-need">
@@ -617,6 +682,7 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
         <select class="cx-select" id="tl-open" aria-label="Tampilkan">
           <option value="">Tampilkan semua izin</option><option value="open">Hanya yang belum lengkap</option>
         </select>
+        <select class="cx-select" id="tl-skenario" aria-label="Skenario evaluasi RKAB"></select>
         <button class="cx-btn" id="tl-reset" type="button">Kembalikan durasi bawaan</button>
       </div>
       <div class="cx-gbox" id="gantt" data-source="izin relasi" style="min-height:20rem"></div>
@@ -627,10 +693,12 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
         <span><i class="cx-sw" style="border:1.5px dashed var(--color-ok)"></i>Sudah lengkap</span>
         <span><i class="cx-sw" style="background:repeating-linear-gradient(90deg,var(--color-warn) 0 4px,transparent 4px 8px);height:2px"></i>Menunggu jendela RKAB</span>
         <span><i class="cx-sw" style="background:color-mix(in srgb,var(--color-warn) 25%,transparent)"></i>Jendela pengajuan RKAB (1 Okt–15 Nov)</span>
+        <span><i class="cx-sw" style="background:linear-gradient(90deg,var(--color-fg) 0 40%,color-mix(in srgb,var(--color-warn) 70%,transparent) 40% 60%,var(--color-fg) 60%)"></i>Evaluasi / perbaikan / keputusan RKAB</span>
+        <span><i class="cx-sw" style="width:2px;height:12px;background:var(--color-bad)"></i>Batas pengajuan RKAB (Pasal 4)</span>
       </div>
     </article>
     <article class="cx-card" id="card-rec">
-      <header><h2 class="cx-sec-title">Kewajiban berulang setelah mulai</h2><p class="cx-sec-note">Tidak punya durasi pengurusan, tetapi wajib dijalankan terus selama tahap berlangsung.</p></header>
+      <header><h2 class="cx-sec-title">Kewajiban Permen 17/2025 setelah siap</h2><p class="cx-sec-note">Dihitung dari tanggal estimasi siap: laporan berkala triwulanan (Pasal 21), pengajuan RKAB tahun berikutnya (Pasal 4), dan perubahan RKAB (Pasal 10–13) sesuai profil Anda.</p></header>
       <div class="cx-gates" id="recurring" data-source="izin kalender"></div>
     </article>
   </section>
@@ -655,7 +723,7 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
   <!-- RKAB -->
   <section class="cx-page" id="rkab" role="tabpanel" aria-labelledby="tab-rkab" hidden>
     <article class="cx-card" id="card-rkdoc">
-      <header><h2 class="cx-sec-title">Kelengkapan dokumen RKAB tahap operasi produksi</h2><p class="cx-sec-note">Isi pengajuan RKAB OP batubara menurut format Lampiran II dan aspek evaluasi Lampiran III Kepmen ESDM 341.K/MB.01/MEM.B/2025, disesuaikan dengan karakteristik kegiatan Anda. Centang dokumen yang sudah siap; status izin sumbernya bisa diubah langsung.</p></header>
+      <header><h2 class="cx-sec-title" id="rk-title">Kelengkapan dokumen RKAB</h2><p class="cx-sec-note" id="rk-note">Isi pengajuan RKAB OP batubara menurut format Lampiran II dan aspek evaluasi Lampiran III Kepmen ESDM 341.K/MB.01/MEM.B/2025, disesuaikan dengan karakteristik kegiatan Anda. Centang dokumen yang sudah siap; status izin sumbernya bisa diubah langsung.</p></header>
       <div id="rk-prog" data-source="dokumen_rkab"></div>
       <h3 class="cx-sub">Kesiapan per aspek evaluasi</h3>
       <div class="cx-aspek" id="rk-aspek" data-source="aspek_rkab dokumen_rkab"></div>
@@ -667,11 +735,13 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
       <div class="cx-rkdocs" id="rk-docs" data-source="dokumen_rkab izin"></div>
     </article>
     <article class="cx-card" id="card-syarat">
-      <header><h2 class="cx-sec-title">Delapan syarat RKAB tahap operasi produksi</h2><p class="cx-sec-note">Permen ESDM 17/2025 Pasal 5 ayat (1) huruf b; format dan aspek evaluasinya dalam Kepmen ESDM 341.K/MB.01/MEM.B/2025. Klik nama izin untuk membuka checklist-nya.</p></header>
+      <header><h2 class="cx-sec-title" id="sy-title">Syarat RKAB</h2><p class="cx-sec-note" id="sy-note">Permen ESDM 17/2025 Pasal 5 ayat (1) huruf b; format dan aspek evaluasinya dalam Kepmen ESDM 341.K/MB.01/MEM.B/2025. Klik nama izin untuk membuka checklist-nya.</p></header>
       <div class="cx-syarat" id="syarat" data-source="syarat_rkab izin"></div>
     </article>
     <article class="cx-card" id="card-eval">
-      <header><h2 class="cx-sec-title">Alur evaluasi di e-RKAB</h2><p class="cx-sec-note">Setiap pengajuan RKAB tahunan (1 Oktober–15 November) diproses dengan tata waktu berikut.</p></header>
+      <header><h2 class="cx-sec-title">Tata waktu evaluasi RKAB</h2><p class="cx-sec-note">Permen ESDM 17/2025 Pasal 6, 7 dan 13: berlaku untuk pengajuan maupun perubahan RKAB. Pilih skenario untuk dipakai di Timeline.</p></header>
+      <div class="cx-skgrid" id="skenario" data-source="skenario_rkab"></div>
+      <h3 class="cx-sub">Tahapan</h3>
       <div class="cx-steps" id="evalflow" data-source="kalender" style="min-height:8rem"></div>
     </article>
     <article class="cx-card" id="card-after">
@@ -683,12 +753,42 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
   <!-- KALENDER -->
   <section class="cx-page" id="kalender" role="tabpanel" aria-labelledby="tab-kalender" hidden>
     <article class="cx-card" id="card-year">
-      <header><h2 class="cx-sec-title">Siklus kepatuhan tahunan</h2><p class="cx-sec-note">Tenggat yang berulang setiap tahun bagi pemegang IUP OP batubara.</p></header>
+      <header><h2 class="cx-sec-title">Siklus kepatuhan tahunan</h2><p class="cx-sec-note">Tenggat yang berulang setiap tahun (titik) dan jendela waktu pengajuan (pita) menurut Permen ESDM 17/2025.</p></header>
       <div class="cx-year" id="year" data-source="kalender" style="min-height:9rem"></div>
     </article>
     <article class="cx-card" id="card-dl">
       <header><h2 class="cx-sec-title">Tenggat yang dihitung sejak suatu peristiwa</h2><p class="cx-sec-note">Mulai berjalan saat izin terbit, dokumen disetujui, atau kejadian terjadi.</p></header>
       <div class="cx-dl" id="dl" data-source="kalender"></div>
+    </article>
+    <article class="cx-card" id="card-lap">
+      <header><h2 class="cx-sec-title" id="lap-title">Isi laporan berkala triwulanan</h2><p class="cx-sec-note" id="lap-note"></p></header>
+      <div id="lap-isi" data-source="izin"></div>
+    </article>
+    <div class="cx-grid">
+      <article class="cx-card" id="card-khusus">
+        <header><h2 class="cx-sec-title">Laporan khusus</h2><p class="cx-sec-note">Permen ESDM 17/2025 Pasal 20 dan 22: dipicu kejadian, disampaikan melalui sistem pelaporan Minerba.</p></header>
+        <div class="cx-dl" id="dl-khusus" data-source="kalender"></div>
+      </article>
+      <article class="cx-card" id="card-sanksi-dl">
+        <header><h2 class="cx-sec-title">Jangka waktu sanksi administratif</h2><p class="cx-sec-note">Permen ESDM 17/2025 Pasal 25–30. Dokumen tidak sah atau menambang/menjual tanpa RKAB dapat langsung dicabut (Pasal 29).</p></header>
+        <div class="cx-dl" id="dl-sanksi" data-source="kalender"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PERMEN 17 -->
+  <section class="cx-page" id="permen17" role="tabpanel" aria-labelledby="tab-permen17" hidden>
+    <article class="cx-card" id="card-p17">
+      <header><h2 class="cx-sec-title">Matriks kepatuhan Permen ESDM 17/2025</h2><p class="cx-sec-note">Setiap ketentuan pasal tentang RKAB dan pelaporan, dipetakan ke aspek dashboard, izin terkait, tenggat, dan sanksinya. Nilai kepatuhan perusahaan per ketentuan; skor dihitung untuk tahap kegiatan yang Anda pilih.</p></header>
+      <div id="p17-head" data-source="permen17"></div>
+      <div id="p17-aspek" data-source="permen17"></div>
+      <div class="cx-tools" style="margin-top:var(--cds-pad-md)">
+        <select class="cx-select" id="p17-aspek-f" aria-label="Aspek"><option value="">Semua aspek</option></select>
+        <select class="cx-select" id="p17-jenis-f" aria-label="Jenis ketentuan"><option value="">Semua jenis ketentuan</option></select>
+        <select class="cx-select" id="p17-st-f" aria-label="Penilaian"><option value="">Semua penilaian</option></select>
+        <select class="cx-select" id="p17-scope" aria-label="Cakupan"><option value="">Berlaku untuk tahap terpilih</option><option value="all">Semua ketentuan</option></select>
+      </div>
+      <div class="cx-rkdocs" id="p17-list" data-source="permen17 izin"></div>
     </article>
   </section>
 
@@ -712,7 +812,7 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
     </article>
   </section>
 
-  <p class="cx-foot">Bahan edukasi dan alat bantu kontrol internal, bukan nasihat hukum. Ketentuan disarikan dari UU Minerba, PP 96/2021 beserta perubahannya, PP 28/2025, Permen ESDM 17/2025 jo 6/2026, Kepmen ESDM 341.K/2025, 344.K/2025 dan 365.K/2026, serta regulasi lingkungan, kehutanan, dan tata ruang terkait. Durasi timeline adalah batas waktu layanan pemerintah sejak dokumen lengkap, belum termasuk waktu penyusunan dokumen oleh perusahaan kecuali yang ditandai "Perusahaan". Selalu verifikasi ke JDIH dan instansi penerbit. Status, centang dokumen, dan durasi yang Anda ubah tersimpan di browser ini saja. <button class="cx-btn" type="button" id="cx-reset-saved" style="margin-left:6px">Hapus data tersimpan</button></p>
+  <p class="cx-foot">Bahan edukasi dan alat bantu kontrol internal, bukan nasihat hukum. Ketentuan disarikan dari UU Minerba, PP 96/2021 beserta perubahannya, PP 28/2025, Permen ESDM 17/2025 jo 6/2026 (seluruh Pasal 2–35 dipetakan di tab Permen 17), Kepmen ESDM 341.K/2025, 344.K/2025 dan 365.K/2026, serta regulasi lingkungan, kehutanan, dan tata ruang terkait. Durasi timeline adalah batas waktu layanan pemerintah sejak dokumen lengkap, belum termasuk waktu penyusunan dokumen oleh perusahaan kecuali yang ditandai "Perusahaan". Selalu verifikasi ke JDIH dan instansi penerbit. Status, centang dokumen, dan durasi yang Anda ubah tersimpan di browser ini saja. <button class="cx-btn" type="button" id="cx-reset-saved" style="margin-left:6px">Hapus data tersimpan</button></p>
 </div>
 
 

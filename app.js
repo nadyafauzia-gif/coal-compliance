@@ -82,7 +82,7 @@
     const p = dash.params() || {};
     const flags = new Set();
     condChoice().forEach((c) => String(c.sel.flags || '').split(',').filter(Boolean).forEach((f) => flags.add(f)));
-    return { tahap: p.tahap || 'T5', flags, mulai: p.mulai || isoDay(new Date(todayUTC())) };
+    return { tahap: p.tahap || 'T5', flags, mulai: p.mulai || isoDay(new Date(todayUTC())), skenario: p.skenario || 'maks' };
   };
   const inProfile = (r, P = prof()) => {
     if (!r || r.sifat === 'Tujuan') return false;
@@ -105,7 +105,25 @@
   };
   const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   const fmtD = (t) => { const d = new Date(t); return `${d.getUTCDate()} ${BLN[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
-  const durOf = (r) => (state.dur.has(r.id) ? state.dur.get(r.id) : r.durasi);
+  const RKAB_IDS = ['I28', 'I36'];
+  const skenarioRow = () => { const id = prof().skenario; return rows('skenario_rkab').find((s) => s.id === id) || rows('skenario_rkab').find((s) => s.id === 'maks'); };
+  const durOf = (r) => {
+    if (state.dur.has(r.id)) return state.dur.get(r.id);
+    if (RKAB_IDS.includes(r.id)) { const s = skenarioRow(); if (s) return s.hk; }
+    return r.durasi;
+  };
+  // segments of an RKAB evaluation per scenario (Pasal 6, 7)
+  const rkabSegs = (r) => {
+    const s = skenarioRow();
+    if (!RKAB_IDS.includes(r.id) || state.dur.has(r.id) || !s) return null;
+    const E = { t: 'Evaluasi', hk: 5, k: 'e' }, F = { t: 'Perbaikan', hk: 2, k: 'f' }, D = { t: 'Keputusan', hk: 8, k: 'd' };
+    const one = (n) => { const out = []; for (let i = 0; i < n; i++) out.push(E, F); out.push(E); return out; };
+    if (s.id === 'lancar') return [E, D];
+    if (s.id === 'satu') return [E, F, E, D];
+    if (s.id === 'maks') return [E, F, E, F, E, F, D];
+    if (s.id === 'tolak') return [E, F, E, F, E, F, { t: 'Ditolak', hk: 8, k: 'x' }, E, F, E, F, E, F, D];
+    return null;
+  };
 
   /* schedule: items in profile with a processing duration, sequenced by prerequisites */
   const schedule = () => {
@@ -136,8 +154,13 @@
         const iupId = id === 'I28' ? 'I04' : 'I03';
         const iup = inc.has(iupId) && !isDone(m.byId.get(iupId)) ? calc(iupId) : null;
         if (iup) {
-          const deadline = iup.end + 30 * DAY;
-          if (o.start > deadline) warns.push(`${r.singkat} baru siap diajukan ${fmtD(o.start)}, melewati batas 30 hari sejak ${m.byId.get(iupId).singkat} terbit (${fmtD(deadline)}). Ajukan rencana reklamasi bersamaan dengan permohonan IUP agar persetujuan dan jaminannya tidak menunda RKAB.`);
+          const iy = new Date(iup.end).getUTCFullYear();
+          const late = iup.end > Date.UTC(iy, 10, 15);
+          const deadline = late ? Date.UTC(iy, 11, 31) : iup.end + 30 * DAY;
+          o.deadline = deadline; o.rule = late ? 'Pasal 4 ayat (2)' : 'Pasal 4 ayat (1) huruf a';
+          if (late) o.validFrom = Date.UTC(iy + 1, 0, 1);
+          if (late && o.start <= deadline) warns.push(`${m.byId.get(iupId).singkat} diperkirakan terbit setelah 15 November (${fmtD(iup.end)}), sehingga ${r.singkat} wajib diajukan sebelum akhir tahun (Pasal 4 ayat (2)) dan berlaku untuk tahun ${iy + 1}.`);
+          if (o.start > deadline) warns.push(late ? `${r.singkat} baru siap diajukan ${fmtD(o.start)}, melewati batas akhir tahun ${iy} (Pasal 4 ayat (2)). Siapkan syaratnya paralel dengan pengurusan IUP.` : `${r.singkat} baru siap diajukan ${fmtD(o.start)}, melewati batas 30 hari sejak ${m.byId.get(iupId).singkat} terbit (${fmtD(deadline)}). Ajukan rencana reklamasi bersamaan dengan permohonan IUP agar persetujuan dan jaminannya tidak menunda RKAB (Pasal 4 ayat (1) huruf a).`);
         } else {
           const y = new Date(o.start).getUTCFullYear();
           const w0 = Date.UTC(y, 9, 1), w1 = Date.UTC(y, 10, 15);
@@ -145,7 +168,7 @@
           if (o.start < w0) s2 = w0; else if (o.start > w1) s2 = Date.UTC(y + 1, 9, 1);
           if (s2 !== o.start) {
             o.wait = { from: o.start, to: s2 };
-            warns.push(`${r.singkat}: syarat lengkap ${fmtD(o.start)}, tetapi pengajuan RKAB tahunan hanya dibuka 1 Okt–15 Nov, sehingga baru bisa diajukan ${fmtD(s2)}.`);
+            warns.push(`${r.singkat}: syarat lengkap ${fmtD(o.start)}, tetapi pengajuan RKAB tahunan hanya dibuka 1 Okt–15 Nov (Pasal 4 ayat (1) huruf b), sehingga baru bisa diajukan ${fmtD(s2)}.`);
             o.start = nextWork(s2);
             o.end = addDur(o.start, Number(durOf(r)) || 0, r.durasi_satuan);
           }
@@ -163,7 +186,8 @@
     const crit = new Set(); let cur = last;
     while (cur && res.has(cur) && !res.get(cur).done) { crit.add(cur); cur = res.get(cur).drv; }
     const rkab = res.get('I28') || res.get('I36');
-    if (rkab && rkab.validFrom && rkab.validFrom >= ready) warns.push(`RKAB yang disetujui berlaku untuk tahun berikutnya, sehingga kegiatan fisik baru dapat dimulai ${fmtD(rkab.validFrom)}.`);
+    if (rkab && rkab.validFrom && rkab.validFrom >= ready) warns.push(`RKAB yang disetujui berlaku untuk tahun berikutnya (Pasal 3: RKAB berlaku 1 tahun), sehingga kegiatan fisik baru dapat dimulai ${fmtD(rkab.validFrom)}.`);
+    if (rkab && !rkab.done) { const s = skenarioRow(); if (s && !state.dur.has(rkab.r.id)) warns.push(`Evaluasi ${rkab.r.singkat} memakai skenario "${s.label}" (${s.hk} hari kerja). Ubah skenario di atas untuk melihat dampaknya.`); }
     return { P, t0, res, ready, crit, warns, last };
   };
 
@@ -300,7 +324,7 @@
     const ring = sv('svg', { width: 118, height: 118, viewBox: '0 0 118 118' });
     ring.append(sv('circle', { cx: 59, cy: 59, r: R, fill: 'none', 'stroke-width': 10, style: 'stroke:color-mix(in srgb,var(--color-bg) 18%,transparent)' }));
     ring.append(sv('circle', { cx: 59, cy: 59, r: R, fill: 'none', 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-dasharray': `${Math.max(0.001, pctDone * C)} ${C}`, style: `stroke:${pctDone === 1 ? 'var(--color-ok)' : 'var(--color-bg)'}` }));
-    const rk = physical(P.tahap) ? rkDocStats() : null;
+    const rk = P.tahap !== 'T1' && P.tahap !== 'T7' ? rkDocStats() : null;
     const stat = (l, v, x, cls) => el('div', { class: `cx-stat ${cls || ''}` }, el('span', { class: 'l', text: l }), el('span', { class: 'v', text: v }), el('span', { class: 'x', text: x }));
     kp.replaceChildren(
       el('div', { class: 'cx-hero-main' },
@@ -639,6 +663,10 @@
         r.durasi != null ? el('dd', null, el('span', { 'data-source': 'izin', 'data-field': 'durasi', 'data-where': w, text: fmtInt(r.durasi) }), ` ${r.durasi_satuan} · ${r.durasi_jenis} · ${r.durasi_pihak}`, el('div', { class: 'cx-muted', text: r.durasi_dasar })) : null,
         r.tenggat ? el('dt', { text: 'Tenggat' }) : null, r.tenggat ? el('dd', null, f('tenggat')) : null),
       el('div', null, el('h4', { text: 'Kenapa penting' }), f('fungsi', 'p')),
+      (() => { const ps = allOk('permen17') ? p17For(r.id) : []; if (!ps.length) return null;
+        const b = el('button', { class: 'cx-btn', type: 'button', style: 'margin-top:8px', text: 'Buka matriks Permen 17 →' }); b.addEventListener('click', () => showPage('permen17', { scroll: true }));
+        return el('div', { 'data-source': 'permen17' }, el('h4', { text: `Ketentuan Permen ESDM 17/2025 (${ps.length})` }),
+          el('ul', { class: 'cx-docs' }, ...ps.map((p) => el('li', null, el('span', { class: 'cx-chip', style: 'flex:none', text: p.pasal.replace(/ ayat.*$/, '').replace(/ huruf.*$/, '') }), el('span', { text: p.ketentuan })))), b); })(),
       rkBox,
       el('div', null, el('h4', { style: 'display:flex;gap:8px;align-items:center' }, 'Dokumen yang harus dimiliki', docCount), ul),
       el('div', { 'data-source': 'relasi izin' }, el('h4', { text: 'Butuh lebih dulu' }), relButtons(ups, pick)),
@@ -651,6 +679,14 @@
   /* ---------- timeline ---------- */
   $('#tl-open').addEventListener('change', (ev) => { state.tlOpen = ev.target.value === 'open'; drawTimeline(); });
   $('#tl-reset').addEventListener('click', () => { state.dur.clear(); renderAll(); });
+  const skSel = $('#tl-skenario');
+  skSel.addEventListener('change', () => dash.setParams({ skenario: skSel.value }));
+  const drawSkenarioSel = () => {
+    if (!allOk('skenario_rkab')) return;
+    const ss = rows('skenario_rkab').slice().sort((x, y) => x.urut - y.urut);
+    if (skSel.options.length !== ss.length) skSel.replaceChildren(...ss.map((s) => el('option', { value: s.id, text: `Evaluasi RKAB: ${s.label} (${s.hk} HK)` })));
+    skSel.value = prof().skenario;
+  };
 
   const drawTimelineSummary = (sc) => {
     const box = $('#tl-sum');
@@ -721,14 +757,23 @@
           ? el('div', { class: 'm' }, el('span', { class: 'cx-chip ok', text: stOf(r) }), 'tidak menambah waktu')
           : el('div', { class: 'm' }, inp, r.durasi_satuan, el('span', { class: `cx-chip ${r.durasi_jenis === 'Regulasi' ? 'ok' : 'kond'}`, text: r.durasi_jenis }))));
       const row = el('div', { class: 'cx-g-row' });
+      if (o.deadline && !o.done) row.append(el('div', { class: 'cx-g-dl', style: `left:${pct(o.deadline)}%`, title: `Batas pengajuan RKAB ${fmtD(o.deadline)} (${o.rule})` }));
       if (o.wait) row.append(el('div', { class: 'cx-g-wait', style: `left:${pct(o.wait.from)}%;width:${pct(o.wait.to) - pct(o.wait.from)}%` }));
       const bar = el('div', { class: `cx-g-bar ${r.durasi_jenis === 'Estimasi' ? 'est' : ''} ${sc.crit.has(r.id) ? 'crit' : ''} ${o.done ? 'done' : ''}`, style: `left:${pct(o.start)}%;width:${Math.max(0.4, pct(o.end) - pct(o.start))}%;background-color:${c}` });
       bar.addEventListener('mousemove', (ev) => showTip(tip, box, ev, [
         el('div', { class: 's', text: o.done ? 'Sudah dimiliki' : `${fmtD(o.start)} – ${fmtD(o.end)}` }),
         el('div', { text: r.nama }),
         el('div', { class: 's', text: o.done ? '' : `${durOf(r)} ${r.durasi_satuan} · ${r.durasi_pihak}` }),
-        el('div', { class: 's', text: r.durasi_dasar })]));
+        el('div', { class: 's', text: r.durasi_dasar }),
+        rkabSegs(r) && !o.done ? el('div', { class: 's', text: 'Tahap: ' + rkabSegs(r).map((s) => `${s.t} ${s.hk}`).join(' → ') + ' HK' }) : null,
+        o.deadline ? el('div', { class: 's', text: `Batas pengajuan ${fmtD(o.deadline)} (${o.rule})` }) : null].filter(Boolean)));
       bar.addEventListener('mouseleave', () => hideTip(tip));
+      const segs = !o.done && rkabSegs(r);
+      if (segs) {
+        const tot = segs.reduce((x, s) => x + s.hk, 0);
+        bar.classList.add('seg');
+        segs.forEach((s) => bar.append(el('i', { class: `sg ${s.k}`, style: `width:${(s.hk / tot) * 100}%`, title: `${s.t} ${s.hk} HK` })));
+      }
       row.append(bar);
       const lbl = o.done ? 'sudah ada' : `${fmtD(o.start)} – ${fmtD(o.end)}`;
       row.append(pct(o.end) < 72
@@ -744,17 +789,55 @@
     box.replaceChildren(el('div', { class: 'cx-gantt' }, left, el('div', null, axis, body)), tip);
   };
 
+  /* obligations after readiness, computed from Permen 17/2025 */
+  const nextQuarterReport = (t) => {
+    const d = new Date(t); const y = d.getUTCFullYear(); const q = Math.floor(d.getUTCMonth() / 3);
+    const endQ = Date.UTC(y, q * 3 + 3, 0);
+    return { due: Date.UTC(y, q * 3 + 3, 15), tw: q + 1, y, endQ };
+  };
   const drawRecurring = () => {
     const box = $('#recurring');
-    if (!prep(box, ['izin', 'kalender'])) return;
-    const P = prof();
-    const list = getModel().izin.filter((r) => inProfile(r, P) && r.durasi == null);
-    box.replaceChildren(...(list.length ? list.map((r, i) => {
-      const title = el('button', { class: 'cx-link', type: 'button', text: r.nama });
-      title.addEventListener('click', () => openIzin(r.id));
-      return el('div', { class: 'cx-gate' }, el('span', { class: 'cx-gate-ico', style: 'background:color-mix(in srgb,var(--color-fg) 8%,transparent);color:var(--color-fg)', text: '↻' }),
-        el('div', null, el('h4', null, title), el('p', { text: r.tenggat || r.masa_berlaku }), el('p', { text: r.fungsi })));
-    }) : [el('p', { class: 'cx-muted cx-small', text: 'Tidak ada kewajiban berulang khusus untuk tahap ini; lihat tab Kalender kepatuhan.' })]));
+    if (!prep(box, ['izin', 'kalender', 'relasi', 'tahap'])) return;
+    const P = prof(); const sc = schedule(); const m = getModel();
+    const base = Math.max(sc.ready, sc.t0);
+    const ex = ['T2', 'T3'].includes(P.tahap);
+    const items = [];
+    if (P.tahap !== 'T1') {
+      // next 4 quarterly reports
+      let t = base;
+      for (let k = 0; k < 4; k++) {
+        const nq = nextQuarterReport(t);
+        items.push({ t: nq.due, h: `Laporan berkala ${ex ? 'Eksplorasi' : 'OP'} triwulan ${nq.tw} ${nq.y}`, d: 'Pasal 21 · paling lambat tanggal 15 bulan berikutnya', id: ex ? 'I41' : 'I30' });
+        t = nq.due + DAY;
+      }
+      // next RKAB window
+      let y = new Date(base).getUTCFullYear();
+      let w0 = Date.UTC(y, 9, 1), w1 = Date.UTC(y, 10, 15);
+      if (base > w1) { y += 1; w0 = Date.UTC(y, 9, 1); w1 = Date.UTC(y, 10, 15); }
+      items.push({ t: w0, t2: w1, h: `Pengajuan RKAB ${ex ? 'Eksplorasi' : 'OP'} tahun ${y + 1}`, d: 'Pasal 4 ayat (1) huruf b · 1 Okt–15 Nov', id: ex ? 'I36' : 'I28' });
+      if (!ex && P.tahap !== 'T7') {
+        let yy = new Date(base).getUTCFullYear();
+        let p1 = Date.UTC(yy, 6, 31); if (base > p1) { yy += 1; p1 = Date.UTC(yy, 6, 31); }
+        const ch = condChoice().find((c) => c.grup === 'perubahan');
+        const sel = ch ? ch.sel.id : '';
+        const txt = sel === 'perubahan:khusus' ? 'Perubahan karena keadaan Pasal 12(1) dapat diajukan sewaktu-waktu'
+          : sel === 'perubahan:perpanjangan' ? 'Penyesuaian RKAB wajib diajukan pada tahun perpanjangan (Pasal 10)'
+          : sel === 'perubahan:nol' ? 'Perubahan dapat diajukan sewaktu-waktu setelah perubahan studi kelayakan/perizinan selesai (Pasal 12(2))'
+          : `Batas perubahan RKAB reguler ${yy} (setelah laporan triwulan II)`;
+        items.push({ t: p1, h: txt, d: 'Pasal 11–13 · evaluasi mengikuti tata waktu Pasal 13', id: 'I40', hl: sel && sel !== 'perubahan:tidak' });
+      }
+    }
+    items.sort((x, y) => x.t - y.t);
+    const rec = m.izin.filter((r) => inProfile(r, P) && r.durasi == null);
+    const mk = (r, txt, tt) => { const b = el('button', { class: 'cx-link', type: 'button', text: txt }); b.addEventListener('click', () => openIzin(r)); return b; };
+    box.replaceChildren(
+      items.length ? el('div', { class: 'cx-post' }, ...items.map((it) => el('div', { class: `cx-post-i ${it.hl ? 'hl' : ''}` },
+        el('div', { class: 'dt' }, el('b', { text: fmtD(it.t).replace(/ \d{4}$/, '') }), el('span', { text: String(new Date(it.t).getUTCFullYear()) })),
+        el('div', null, el('div', { class: 'h' }, getModel().byId.has(it.id) ? mk(it.id, it.h) : it.h, it.t2 ? ` – s.d. ${fmtD(it.t2)}` : ''), el('div', { class: 'd', text: it.d }))))) : null,
+      el('h3', { class: 'cx-sub', text: 'Kewajiban yang dipicu kejadian & berulang' }),
+      ...(rec.length ? rec.map((r) => el('div', { class: 'cx-gate' }, el('span', { class: 'cx-gate-ico', style: 'background:color-mix(in srgb,var(--color-fg) 8%,transparent);color:var(--color-fg)', text: '↻' }),
+        el('div', null, el('h4', null, mk(r.id, r.nama)), el('p', { text: r.tenggat || r.masa_berlaku }), el('p', { text: r.fungsi }))))
+        : [el('p', { class: 'cx-muted cx-small', text: 'Tidak ada kewajiban berulang khusus untuk tahap ini.' })]));
   };
 
   /* ---------- graph ---------- */
@@ -926,24 +1009,43 @@
     const box = $('#syarat');
     if (!prep(box, ['syarat_rkab', 'izin'])) return;
     const m = getModel();
-    box.replaceChildren(...rows('syarat_rkab').slice().sort((a, b) => a.no - b.no).map((s) => {
+    const jenis = rkJenis();
+    $('#sy-title').textContent = jenis === 'EKS' ? 'Lima syarat RKAB tahap Eksplorasi' : 'Syarat RKAB tahap Operasi Produksi';
+    $('#sy-note').textContent = jenis === 'EKS'
+      ? 'Permen ESDM 17/2025 Pasal 5 ayat (1) huruf a dan ayat (2). Klik nama izin untuk membuka checklist-nya.'
+      : 'Permen ESDM 17/2025 Pasal 5 ayat (1) huruf b, ayat (2) dan ayat (4); format dan aspek evaluasinya dalam Kepmen ESDM 341.K/MB.01/MEM.B/2025.';
+    box.replaceChildren(...rows('syarat_rkab').filter((s) => (s.jenis || 'OP') === jenis).slice().sort((a, b) => a.no - b.no).map((s) => {
       const ids = String(s.izin).split(',').map((x) => x.trim()).filter((x) => m.byId.has(x));
       const chips = el('div', { class: 'cx-rel' }, ...ids.map((id) => {
         const r = m.byId.get(id); const st = stOf(r);
-        const b = el('button', { class: 'cx-st', type: 'button', 'data-st': st }, r.singkat);
+        const b = el('button', { class: 'cx-chip-btn', type: 'button', 'data-st': st }, el('i', { class: 'cx-stdot' }), r.singkat);
         b.addEventListener('click', () => openIzin(id));
         return b;
       }));
       return el('div', { class: 'cx-sy' },
-        el('span', { class: 'no', 'data-source': 'syarat_rkab', 'data-field': 'no', 'data-where': `no=${s.no}`, text: String(s.no) }),
-        el('span', { class: 't', 'data-source': 'syarat_rkab', 'data-field': 'syarat', 'data-where': `no=${s.no}`, text: s.syarat }),
+        el('span', { class: 'no', 'data-source': 'syarat_rkab', 'data-field': 'no', 'data-where': `id=${s.id}`, text: String(s.no) }),
+        el('span', { class: 't', 'data-source': 'syarat_rkab', 'data-field': 'syarat', 'data-where': `id=${s.id}`, text: s.syarat }),
         el('span', { class: 'p', text: s.pasal }),
         el('span', { class: 'c', text: 'Yang dicek: ' + s.cek }),
         chips);
     }));
   };
 
+  const drawSkenario = () => {
+    const box = $('#skenario');
+    if (!prep(box, ['skenario_rkab'])) return;
+    const cur = prof().skenario;
+    box.replaceChildren(...rows('skenario_rkab').slice().sort((a, b) => a.urut - b.urut).map((s) => {
+      const b = el('button', { type: 'button', class: `cx-sk ${s.id === cur ? 'on' : ''}`, 'aria-pressed': String(s.id === cur) },
+        el('span', { class: 'v' }, el('span', { 'data-source': 'skenario_rkab', 'data-field': 'hk', 'data-where': `id=${s.id}`, text: fmtInt(s.hk) }), el('small', { text: ' HK' })),
+        el('span', { class: 't', text: s.label }), el('span', { class: 'd', text: s.tahap_rinci }), el('span', { class: 'd', text: s.catatan }));
+      b.addEventListener('click', () => dash.setParams({ skenario: s.id }));
+      return b;
+    }));
+  };
+
   const drawEval = () => {
+    drawSkenario();
     const box = $('#evalflow');
     if (!prep(box, ['kalender'])) return;
     const data = rows('kalender').filter((r) => r.kategori === 'Evaluasi RKAB').sort((a, b) => a.urut - b.urut);
@@ -961,7 +1063,8 @@
     rows('izin').filter((r) => r.syarat_rkab === 'Ya' || r.syarat_rkab === 'Gerbang').forEach((r) => s.add(r.id));
     return s;
   };
-  const docRelevant = (d, P = prof()) => !d.kondisi_key || String(d.kondisi_key).split(',').some((f) => P.flags.has(f));
+  const rkJenis = () => (['T2', 'T3'].includes(prof().tahap) ? 'EKS' : 'OP');
+  const docRelevant = (d, P = prof()) => (d.jenis || 'OP') === rkJenis() && (!d.kondisi_key || String(d.kondisi_key).split(',').some((f) => P.flags.has(f)));
   const docSources = (d) => String(d.izin).split(',').filter(Boolean).map((x) => getModel().byId.get(x)).filter(Boolean);
   const rkDocStats = () => {
     const docs = rows('dokumen_rkab').filter((d) => docRelevant(d));
@@ -976,8 +1079,12 @@
   const drawRkDocs = () => {
     const pb = $('#rk-prog'), ab = $('#rk-aspek'), db = $('#rk-docs');
     if (!prep(db, ['dokumen_rkab', 'aspek_rkab', 'izin', 'relasi'])) { pb.replaceChildren(); ab.replaceChildren(); return; }
-    const P = prof(); const st = rkDocStats();
-    const asp = rows('aspek_rkab').slice().sort((a, b) => a.urut - b.urut);
+    const P = prof(); const st = rkDocStats(); const jenis = rkJenis();
+    const asp = rows('aspek_rkab').slice().sort((a, b) => a.urut - b.urut).filter((a) => st.docs.some((d) => d.aspek === a.id));
+    $('#rk-title').textContent = jenis === 'EKS' ? 'Kelengkapan dokumen RKAB tahap Eksplorasi' : 'Kelengkapan dokumen RKAB tahap Operasi Produksi';
+    $('#rk-note').textContent = jenis === 'EKS'
+      ? 'Persyaratan Permen ESDM 17/2025 Pasal 5 ayat (1) huruf a dan format RKAB Eksplorasi Kepmen 341.K/2025, disesuaikan dengan karakteristik kegiatan Anda. Centang dokumen yang sudah siap.'
+      : 'Persyaratan Permen ESDM 17/2025 Pasal 5 ayat (1) huruf b, (2) dan (4) serta format Lampiran II dan aspek evaluasi Lampiran III Kepmen 341.K/2025, disesuaikan dengan karakteristik kegiatan Anda. Centang dokumen yang sudah siap.';
     // progress
     const n = st.total || 1;
     pb.replaceChildren(el('div', { class: 'cx-prog' },
@@ -986,7 +1093,7 @@
         el('span', null, el('b', { class: 'n', text: `${st.ready}/${st.total}` }), ' dokumen siap'),
         el('span', { style: st.blocked ? 'color:var(--color-bad)' : null, text: `${st.blocked} dokumen bersumber dari izin yang belum lengkap` }),
         el('span', { text: `${rows('dokumen_rkab').length - st.total} tidak berlaku untuk profil Anda` })),
-      physical(P.tahap) ? null : el('div', { class: 'cx-ready', text: 'RKAB tahap operasi produksi diperlukan mulai tahap konstruksi. Untuk tahap yang Anda pilih, bagian ini menjadi persiapan.' })));
+      P.tahap === 'T1' ? el('div', { class: 'cx-ready', text: 'Tahap pendirian belum memerlukan RKAB. Bagian ini menampilkan persiapan RKAB Operasi Produksi.' }) : null));
     // aspects
     ab.replaceChildren(...asp.map((a) => {
       const ds = st.docs.filter((d) => d.aspek === a.id);
@@ -1026,6 +1133,118 @@
       }))));
   };
 
+  /* ---------- Permen ESDM 17/2025: matriks kepatuhan ---------- */
+  state.p17 = window.persistMap('p17'); state.p17Aspek = ''; state.p17Jenis = ''; state.p17St = ''; state.p17All = false;
+  const P17_ST = ['Belum dinilai', 'Patuh', 'Sebagian', 'Belum patuh', 'Tidak berlaku'];
+  const P17_ASPEK = ['Kelengkapan', 'Timeline', 'Checklist izin', 'Kalender', 'Sanksi', 'Lainnya'];
+  const TAB_LABEL = { rkab: 'Dokumen RKAB', timeline: 'Timeline', checklist: 'Checklist izin', kalender: 'Kalender', ringkasan: 'Ringkasan', regulasi: 'Regulasi' };
+  const p17St = (row) => state.p17.get(row.id) || 'Belum dinilai';
+  const p17InScope = (row, P = prof()) => state.p17All || String(row.tahap || '').split(',').includes(P.tahap);
+  const p17Rows = () => rows('permen17').filter((r) => p17InScope(r));
+  const p17Score = (list) => {
+    const rel = list.filter((r) => p17St(r) !== 'Tidak berlaku');
+    const pts = rel.reduce((s, r) => s + (p17St(r) === 'Patuh' ? 1 : p17St(r) === 'Sebagian' ? 0.5 : 0), 0);
+    const nilai = rel.filter((r) => p17St(r) !== 'Belum dinilai').length;
+    return { n: rel.length, pct: rel.length ? pts / rel.length : 0, nilai, bad: rel.filter((r) => p17St(r) === 'Belum patuh').length };
+  };
+  const p17Select = (row, onChange) => {
+    const s = el('select', { class: 'cx-st', 'data-st': { Patuh: 'Lengkap', Sebagian: 'Proses', 'Belum patuh': 'Belum ada', 'Tidak berlaku': 'Tidak berlaku' }[p17St(row)] || 'Belum dicek', 'aria-label': `Penilaian ${row.pasal}` },
+      ...P17_ST.map((x) => el('option', { value: x, text: x })));
+    s.value = p17St(row);
+    s.addEventListener('change', () => { state.p17.set(row.id, s.value); (onChange || renderAll)(); });
+    return s;
+  };
+
+  ['#p17-aspek-f', '#p17-jenis-f', '#p17-st-f', '#p17-scope'].forEach((sel) => {
+    const e = $(sel); if (!e) return;
+    e.addEventListener('change', () => {
+      state.p17Aspek = $('#p17-aspek-f').value; state.p17Jenis = $('#p17-jenis-f').value; state.p17St = $('#p17-st-f').value; state.p17All = $('#p17-scope').value === 'all';
+      drawP17(); drawP17Sum();
+    });
+  });
+
+  const aspekBars = (list, onPick) => el('div', { class: 'cx-p17bars' }, ...P17_ASPEK.map((a) => {
+    const ls = list.filter((r) => r.aspek === a);
+    if (!ls.length) return null;
+    const sc = p17Score(ls);
+    const b = el('button', { type: 'button', class: `cx-p17bar ${state.p17Aspek === a ? 'on' : ''}` },
+      el('span', { class: 'h' }, el('span', { text: a }), el('b', { text: `${Math.round(sc.pct * 100)}%` })),
+      el('span', { class: 'bar' }, el('i', { style: `width:${sc.pct * 100}%` })),
+      el('span', { class: 'x', text: `${ls.length} ketentuan · ${sc.nilai} dinilai${sc.bad ? ` · ${sc.bad} belum patuh` : ''}` }));
+    b.addEventListener('click', () => onPick(a));
+    return b;
+  }).filter(Boolean));
+
+  const drawP17 = () => {
+    const box = $('#p17-list');
+    if (!box) return;
+    if (!prep(box, ['permen17', 'izin', 'kalender', 'tahap'])) { $('#p17-aspek').replaceChildren(); return; }
+    const P = prof(); const t = tahapRow(P.tahap); const m = getModel();
+    const scope = p17Rows();
+    const sc = p17Score(scope);
+    $('#p17-head').replaceChildren(
+      el('div', { class: 'cx-p17-score' },
+        el('div', null, el('div', { class: 'k', text: 'Skor kepatuhan (penilaian mandiri)' }), el('div', { class: 'v', text: `${Math.round(sc.pct * 100)}%` }),
+          el('div', { class: 's', text: `${scope.length} ketentuan berlaku untuk tahap ${t ? t.nama.toLowerCase() : ''} · ${sc.nilai} sudah dinilai` })),
+        el('div', { class: 's', style: 'max-width:46ch', text: 'Patuh = 1, Sebagian = 0,5, Belum patuh/Belum dinilai = 0. Ketentuan "Tidak berlaku" dikeluarkan dari perhitungan.' })));
+    $('#p17-aspek').replaceChildren(aspekBars(scope, (a) => { state.p17Aspek = state.p17Aspek === a ? '' : a; $('#p17-aspek-f').value = state.p17Aspek; drawP17(); }));
+    const fa = $('#p17-aspek-f');
+    if (fa.options.length <= 1) fa.replaceChildren(el('option', { value: '', text: 'Semua aspek' }), ...P17_ASPEK.map((a) => el('option', { value: a, text: a })));
+    fa.value = state.p17Aspek;
+    const fj = $('#p17-jenis-f');
+    const jenisList = Array.from(new Set(rows('permen17').map((r) => r.jenis)));
+    if (fj.options.length <= 1) fj.replaceChildren(el('option', { value: '', text: 'Semua jenis ketentuan' }), ...jenisList.map((a) => el('option', { value: a, text: a })));
+    fj.value = state.p17Jenis;
+    const fs = $('#p17-st-f');
+    if (fs.options.length <= 1) fs.replaceChildren(el('option', { value: '', text: 'Semua penilaian' }), ...P17_ST.map((a) => el('option', { value: a, text: a })));
+    fs.value = state.p17St;
+    $('#p17-scope').value = state.p17All ? 'all' : '';
+
+    const list = scope.filter((r) => (!state.p17Aspek || r.aspek === state.p17Aspek) && (!state.p17Jenis || r.jenis === state.p17Jenis) && (!state.p17St || p17St(r) === state.p17St));
+    if (!list.length) { box.replaceChildren(el('p', { class: 'cx-muted cx-small', text: 'Tidak ada ketentuan yang cocok dengan filter.' })); return; }
+    const kmap = new Map(rows('kalender').map((k) => [k.id, k]));
+    const smap = new Map(rows('sanksi').map((s) => [s.id, s]));
+    box.replaceChildren(...d3.groups(list, (r) => r.aspek).sort((a, b) => P17_ASPEK.indexOf(a[0]) - P17_ASPEK.indexOf(b[0])).map(([asp, rs]) => el('div', { class: 'cx-rk-grp' },
+      el('h4', { text: `${asp} (${rs.length})` }),
+      ...rs.map((r) => {
+        const izinBtns = String(r.izin || '').split(',').filter((x) => m.byId.has(x)).map((x) => {
+          const iz = m.byId.get(x); const b = el('button', { class: 'cx-chip-btn', type: 'button', 'data-st': stOf(iz) }, el('i', { class: 'cx-stdot' }), iz.singkat);
+          b.addEventListener('click', () => openIzin(x)); return b;
+        });
+        const kal = String(r.kalender || '').split(',').filter((x) => kmap.has(x)).map((x) => kmap.get(x));
+        const sk = String(r.sanksi || '').split(',').filter((x) => smap.has(x)).map((x) => smap.get(x));
+        const go = r.tab ? (() => { const b = el('button', { class: 'cx-btn', type: 'button', text: `Lihat di ${TAB_LABEL[r.tab] || r.tab} →` }); b.addEventListener('click', () => showPage(r.tab, { scroll: true })); return b; })() : null;
+        return el('div', { class: 'cx-p17-row', 'data-key': r.id },
+          el('div', { class: 'l' }, el('span', { class: 'pasal', 'data-source': 'permen17', 'data-field': 'pasal', 'data-where': `id=${r.id}`, text: r.pasal }), el('span', { class: `cx-chip ${r.jenis === 'Larangan' || r.jenis === 'Sanksi' ? 'bad' : r.jenis === 'Tenggat' ? 'warn' : r.jenis === 'Hak' ? 'ok' : ''}`, text: r.jenis })),
+          el('div', { class: 'c' },
+            el('div', { class: 't', 'data-source': 'permen17', 'data-field': 'ketentuan', 'data-where': `id=${r.id}`, text: r.ketentuan }),
+            kal.length ? el('div', { class: 'm', text: 'Tenggat: ' + kal.map((k) => k.kegiatan + (k.nilai != null ? ` (${fmtInt(k.nilai)} ${k.satuan})` : k.bulan ? ` (${k.tanggal} ${BLN[k.bulan - 1]}${k.bulan_akhir ? `–${k.tanggal_akhir} ${BLN[k.bulan_akhir - 1]}` : ''})` : k.satuan ? ` (${k.satuan})` : '')).join(' · ') }) : null,
+            sk.length ? el('div', { class: 'm bad', text: 'Bila dilanggar: ' + sk.map((s) => `${s.singkat} — ${String(s.ancaman).split(';')[0]}`).join(' · ') }) : null,
+            el('div', { class: 'a' }, ...izinBtns, go)),
+          el('div', { class: 'r' }, p17Select(r)));
+      }))));
+  };
+
+  const drawP17Sum = () => {
+    const box = $('#p17-sum');
+    if (!box) return;
+    if (!prep(box, ['permen17', 'tahap'])) return;
+    const scope = p17Rows(); const sc = p17Score(scope);
+    const open = scope.filter((r) => ['Belum patuh', 'Belum dinilai'].includes(p17St(r)) && ['Larangan', 'Tenggat', 'Kewajiban'].includes(r.jenis)).slice(0, 4);
+    const btn = el('button', { class: 'cx-btn', type: 'button', text: 'Buka matriks Permen 17 →' });
+    btn.addEventListener('click', () => showPage('permen17', { scroll: true }));
+    box.replaceChildren(
+      el('div', { class: 'cx-p17-mini' },
+        el('div', { class: 'big' }, el('b', { text: `${Math.round(sc.pct * 100)}%` }), el('span', { text: `${sc.nilai}/${sc.n} ketentuan dinilai` })),
+        aspekBars(scope, (a) => { state.p17Aspek = a; showPage('permen17', { scroll: true }); })),
+      open.length ? el('div', { style: 'margin-top:var(--cds-pad-md)' }, el('h4', { class: 'cx-sub', style: 'margin-top:0', text: 'Perlu dinilai atau ditindaklanjuti' }),
+        ...open.map((r) => el('div', { class: 'cx-p17-row compact' }, el('div', { class: 'l' }, el('span', { class: 'pasal', text: r.pasal })), el('div', { class: 'c' }, el('div', { class: 't', text: r.ketentuan })), el('div', { class: 'r' }, p17Select(r))))) : null,
+      el('div', { style: 'margin-top:var(--cds-pad-md)' }, btn));
+  };
+
+  // ketentuan Permen 17 terkait satu izin (dipakai panel detail)
+  const p17For = (id) => rows('permen17').filter((r) => String(r.izin || '').split(',').includes(id));
+
   const tipIn = (box) => { const t = el('div', { class: 'cx-tip' }); box.append(t); return t; };
   const showTip = (tip, box, ev, nodes) => {
     tip.replaceChildren(...nodes); tip.style.opacity = '1';
@@ -1059,7 +1278,8 @@
       return { r, i, cx: x(t), s, t };
     });
     const maxStack = d3.max(pts, (p) => p.s) || 0;
-    const top = 16 + maxStack * 22, axisY = top + 18, H = axisY + 34;
+    const wins = rows('kalender').filter((r) => r.kategori === 'Jendela').sort((a, b) => a.urut - b.urut);
+    const top = 16 + maxStack * 22, axisY = top + 18, H = axisY + 34 + wins.length * 16 + 6;
     const svg = sv('svg', { width: '100%', height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Siklus tenggat tahunan' });
     svg.append(sv('line', { x1: 16, x2: W - 16, y1: axisY, y2: axisY, style: 'stroke:var(--cds-chart-axis)', 'stroke-width': 1 }));
     const step = W < 520 ? 2 : 1;
@@ -1073,6 +1293,21 @@
     svg.append(sv('line', { x1: nx, x2: nx, y1: 4, y2: axisY + 5, style: 'stroke:var(--cds-chart-reference)', 'stroke-dasharray': '3 3' }));
     const nt = sv('text', { x: Math.min(W - 40, nx + 4), y: 10, style: 'fill:var(--color-fg-muted);font-size:10.5px;font-family:var(--font-anthropic-sans)' }); nt.textContent = 'Hari ini'; svg.append(nt);
     const tip = el('div', { class: 'cx-tip' });
+    const winColor = (w) => (/perubahan/i.test(w.kegiatan) ? 'var(--color-warn)' : /setelah 15/i.test(w.kegiatan) ? 'var(--color-fg-muted)' : dash.colors[1]);
+    wins.forEach((w, i) => {
+      const a0 = x(Date.UTC(yr, w.bulan - 1, w.tanggal)), a1 = x(Date.UTC(yr, w.bulan_akhir - 1, w.tanggal_akhir));
+      svg.append(sv('rect', { x: a0, y: 0, width: Math.max(2, a1 - a0), height: axisY, style: `fill:${winColor(w)};opacity:.09` }));
+      const yy = axisY + 30 + i * 16;
+      const g = sv('g');
+      g.append(sv('rect', { x: a0, y: yy - 4, width: Math.max(4, a1 - a0), height: 8, rx: 4, style: `fill:${winColor(w)}` }));
+      const lbl = sv('text', { y: yy + 3.5, style: 'fill:var(--color-fg-muted);font-size:10.5px;font-family:var(--font-anthropic-sans)' });
+      lbl.textContent = `${w.kegiatan} (${w.tanggal} ${BULAN[w.bulan - 1]}–${w.tanggal_akhir} ${BULAN[w.bulan_akhir - 1]})`;
+      if (a1 + 6 + 300 < W) { lbl.setAttribute('x', a1 + 6); } else { lbl.setAttribute('x', a0 - 6); lbl.setAttribute('text-anchor', 'end'); }
+      g.append(lbl);
+      g.addEventListener('mousemove', (ev) => showTip(tip, box, ev, [el('div', { class: 's', text: w.dasar }), el('div', { text: w.kegiatan })]));
+      g.addEventListener('mouseleave', () => hideTip(tip));
+      svg.append(g);
+    });
     pts.forEach((p) => {
       const cy = axisY - 12 - p.s * 22;
       svg.append(sv('line', { x1: p.cx, x2: p.cx, y1: cy, y2: axisY, style: `stroke:${evColor(p.r)}`, 'stroke-width': 1 }));
@@ -1095,13 +1330,41 @@
     box.replaceChildren(...[head, el('div', { style: 'position:relative' }, svg), list, tip].filter(Boolean));
   };
 
-  const drawDeadlines = () => {
-    const box = $('#dl');
+  const dlRows = (sel, kat) => {
+    const box = $(sel);
+    if (!box) return;
     if (!prep(box, ['kalender'])) return;
-    const data = rows('kalender').filter((r) => r.kategori === 'Tenggat sejak peristiwa').sort((a, b) => a.urut - b.urut);
-    box.replaceChildren(...data.map((r) => el('div', { class: 'cx-dl-row' },
-      el('div', { class: 'v' }, el('span', { 'data-source': 'kalender', 'data-field': 'nilai', 'data-where': `id=${r.id}`, text: fmtInt(r.nilai) }), el('span', { class: 'u', text: r.satuan })),
+    const data = rows('kalender').filter((r) => r.kategori === kat).sort((a, b) => a.urut - b.urut);
+    box.replaceChildren(...data.map((r) => el('div', { class: 'cx-dl-row', 'data-key': r.id },
+      el('div', { class: 'v' }, r.nilai == null
+        ? el('span', { class: 'w', 'data-source': 'kalender', 'data-field': 'satuan', 'data-where': `id=${r.id}`, text: r.satuan.charAt(0).toUpperCase() + r.satuan.slice(1) })
+        : [el('span', { 'data-source': 'kalender', 'data-field': 'nilai', 'data-where': `id=${r.id}`, text: fmtInt(r.nilai) }), el('span', { class: 'u', text: r.satuan })]),
       el('div', null, el('div', { class: 'k', text: r.kegiatan }), el('div', { class: 'b', text: r.dasar })))));
+  };
+  const drawDeadlines = () => { dlRows('#dl', 'Tenggat sejak peristiwa'); dlRows('#dl-khusus', 'Laporan khusus'); dlRows('#dl-sanksi', 'Tenggat sanksi'); };
+
+  // isi laporan berkala sesuai tahap (Pasal 19)
+  state.lap = window.persistMap('lap');
+  const drawLapIsi = () => {
+    const box = $('#lap-isi');
+    if (!prep(box, ['izin', 'tahap'])) return;
+    const P = prof(); const ex = ['T2', 'T3'].includes(P.tahap);
+    const r = getModel().byId.get(ex ? 'I41' : 'I30');
+    $('#lap-title').textContent = `Isi laporan berkala triwulanan — tahap ${ex ? 'Eksplorasi' : 'Operasi Produksi'}`;
+    $('#lap-note').textContent = `${ex ? 'Pasal 19 ayat (1)' : 'Pasal 19 ayat (2) jo Permen ESDM 6/2026'}: disampaikan lewat sistem pelaporan Minerba paling lambat tanggal 15 Januari, April, Juli, dan Oktober (Pasal 21). Centang butir yang sudah siap untuk triwulan berjalan.`;
+    if (!r) { box.replaceChildren(); return; }
+    const docs = String(r.dokumen).split(' | ');
+    const nq = nextQuarterReport(todayUTC());
+    const key = (i) => `${r.id}:${nq.y}-${nq.tw}:${i}`;
+    const ready = docs.filter((_, i) => state.lap.get(key(i))).length;
+    box.replaceChildren(
+      el('div', { class: 'cx-ready', style: 'margin-bottom:var(--cds-pad-md)' }, el('b', { text: `Laporan triwulan ${nq.tw} ${nq.y}` }), ` jatuh tempo ${fmtD(nq.due)} · ${ready}/${docs.length} butir siap.`),
+      el('ul', { class: 'cx-docs cx-lapgrid', 'data-source': 'izin' }, ...docs.map((d, i) => {
+        const id = `lap-${r.id}-${i}`;
+        const cb = el('input', { type: 'checkbox', id, checked: state.lap.get(key(i)) ? true : null });
+        cb.addEventListener('change', () => { state.lap.set(key(i), cb.checked); drawLapIsi(); });
+        return el('li', null, cb, el('label', { for: id, text: d }));
+      })));
   };
 
   /* ---------- regulasi ---------- */
@@ -1139,7 +1402,7 @@
     syncFilterUi(); drawTable(); drawProgress(); drawDetail();
     drawRecurring();
     drawBind(); drawImpact();
-    drawRkDocs(); drawSyarat(); drawEval(); drawGates('#after', true);
+    drawRkDocs(); drawSyarat(); drawEval(); drawSkenarioSel(); drawLapIsi(); drawP17(); drawP17Sum(); drawGates('#after', true);
     drawDeadlines();
     drawRegStatus(); drawRegTable();
     drawVisible();
@@ -1148,7 +1411,7 @@
   let first = true;
   dash.onData(() => {
     renderAll();
-    if (first && allOk('izin', 'relasi', 'sanksi', 'regulasi', 'kalender', 'eskalasi', 'syarat_rkab', 'tahap', 'kondisi', 'dokumen_rkab', 'aspek_rkab')) {
+    if (first && allOk('izin', 'relasi', 'sanksi', 'regulasi', 'kalender', 'eskalasi', 'syarat_rkab', 'tahap', 'kondisi', 'dokumen_rkab', 'aspek_rkab', 'permen17', 'skenario_rkab')) {
       first = false;
       const h = location.hash.slice(1);
       if (h && $$('.cx-page').some((p) => p.id === h)) showPage(h);

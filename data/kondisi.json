@@ -274,5 +274,65 @@
   "dasar_hukum": "PP 36/2023 jo PP 8/2025 (DHE SDA); ketentuan ekspor Kemendag",
   "izin_dipicu": "Eksportir terdaftar & DHE SDA",
   "catatan": ""
+ },
+ {
+  "id": "perubahan:tidak",
+  "grup": "perubahan",
+  "urut_grup": 10,
+  "pertanyaan": "Perubahan RKAB tahun berjalan",
+  "urut": 1,
+  "label": "Tidak direncanakan",
+  "flags": "",
+  "dasar_hukum": "",
+  "izin_dipicu": "",
+  "catatan": ""
+ },
+ {
+  "id": "perubahan:reguler",
+  "grup": "perubahan",
+  "urut_grup": 10,
+  "pertanyaan": "Perubahan RKAB tahun berjalan",
+  "urut": 2,
+  "label": "Perubahan reguler (1× setahun)",
+  "flags": "perubahan",
+  "dasar_hukum": "Permen ESDM 17/2025 Pasal 11 & 13",
+  "izin_dipicu": "Perubahan RKAB",
+  "catatan": "Diajukan setelah laporan berkala triwulan II, paling lambat 31 Juli."
+ },
+ {
+  "id": "perubahan:khusus",
+  "grup": "perubahan",
+  "urut_grup": 10,
+  "pertanyaan": "Perubahan RKAB tahun berjalan",
+  "urut": 3,
+  "label": "Karena keadaan tertentu (kebijakan produksi nasional, kebutuhan dalam negeri, keadaan menghalangi, daya dukung lingkungan, kahar)",
+  "flags": "perubahan",
+  "dasar_hukum": "Permen ESDM 17/2025 Pasal 12 ayat (1)",
+  "izin_dipicu": "Perubahan RKAB",
+  "catatan": "Dapat diajukan di luar jadwal reguler."
+ },
+ {
+  "id": "perubahan:perpanjangan",
+  "grup": "perubahan",
+  "urut_grup": 10,
+  "pertanyaan": "Perubahan RKAB tahun berjalan",
+  "urut": 4,
+  "label": "IUP OP diperpanjang pada tahun berjalan",
+  "flags": "perubahan",
+  "dasar_hukum": "Permen ESDM 17/2025 Pasal 10",
+  "izin_dipicu": "Penyesuaian RKAB",
+  "catatan": "Kegiatan tetap berjalan dengan RKAB tahun berjalan selama penyesuaian diproses."
+ },
+ {
+  "id": "perubahan:nol",
+  "grup": "perubahan",
+  "urut_grup": 10,
+  "pertanyaan": "Perubahan RKAB tahun berjalan",
+  "urut": 5,
+  "label": "Produksi nol, menunggu perubahan studi kelayakan/perizinan",
+  "flags": "perubahan",
+  "dasar_hukum": "Permen ESDM 17/2025 Pasal 12 ayat (2) & 34",
+  "izin_dipicu": "Perubahan RKAB sewaktu-waktu",
+  "catatan": "Boleh diajukan sewaktu-waktu setelah perubahan studi kelayakan disetujui dan/atau perizinan K/L/Pemda selesai."
  }
 ]

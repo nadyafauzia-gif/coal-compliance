@@ -12,8 +12,8 @@
   'use strict';
 
   var DATASETS = ['izin', 'relasi', 'sanksi', 'eskalasi', 'kalender', 'syarat_rkab',
-    'regulasi', 'tahap', 'kondisi', 'dokumen_rkab', 'aspek_rkab'];
-  var DEFAULT_PARAMS = { tahap: 'T5', kondisi: [], mulai: null };
+    'regulasi', 'tahap', 'kondisi', 'dokumen_rkab', 'aspek_rkab', 'permen17', 'skenario_rkab'];
+  var DEFAULT_PARAMS = { tahap: 'T5', kondisi: [], mulai: null, skenario: 'maks' };
   var LS_PREFIX = 'cx-compliance:';
 
   var store = {}, failed = {}, calcs = {}, callbacks = [];

@@ -432,5 +432,61 @@
   "jenis": "prasyarat",
   "keterangan": "Kontraktor afiliasi baru boleh bekerja setelah disetujui Menteri.",
   "id": "I35-GO"
+ },
+ {
+  "dari": "I03",
+  "ke": "I41",
+  "jenis": "turunan",
+  "keterangan": "IUP Eksplorasi wajib laporan berkala triwulanan (Pasal 19 ayat (1)).",
+  "id": "I03-I41"
+ },
+ {
+  "dari": "I05",
+  "ke": "I37",
+  "jenis": "prasyarat",
+  "keterangan": "Laporan akhir Eksplorasi memuat laporan lengkap eksplorasi.",
+  "id": "I05-I37"
+ },
+ {
+  "dari": "I06",
+  "ke": "I37",
+  "jenis": "prasyarat",
+  "keterangan": "Laporan akhir Eksplorasi memuat laporan Studi Kelayakan (Pasal 19 ayat (3)).",
+  "id": "I06-I37"
+ },
+ {
+  "dari": "I37",
+  "ke": "I04",
+  "jenis": "prasyarat",
+  "keterangan": "Laporan akhir Eksplorasi menutup tahap eksplorasi sebelum IUP OP.",
+  "id": "I37-I04"
+ },
+ {
+  "dari": "I11",
+  "ke": "I38",
+  "jenis": "prasyarat",
+  "keterangan": "Laporan akhir OP memuat pelaksanaan pemasangan tanda batas (Pasal 19 ayat (4)).",
+  "id": "I11-I38"
+ },
+ {
+  "dari": "I30",
+  "ke": "I40",
+  "jenis": "prasyarat",
+  "keterangan": "Perubahan reguler diajukan setelah laporan berkala sampai triwulan II (Pasal 11 ayat (2)).",
+  "id": "I30-I40"
+ },
+ {
+  "dari": "I28",
+  "ke": "I40",
+  "jenis": "prasyarat",
+  "keterangan": "Perubahan hanya atas RKAB yang sudah disetujui.",
+  "id": "I28-I40"
+ },
+ {
+  "dari": "GO",
+  "ke": "I39",
+  "jenis": "turunan",
+  "keterangan": "Kegiatan menimbulkan kewajiban laporan khusus bila terjadi kejadian (Pasal 20).",
+  "id": "GO-I39"
  }
 ]
