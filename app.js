@@ -220,61 +220,151 @@
   };
   const openGraph = (id) => { state.gsel = id; showPage('peta', { scroll: true }); };
 
-  /* ---------- profile UI ---------- */
-  const stageSel = $('#stage');
-  stageSel.addEventListener('change', () => dash.setParams({ tahap: stageSel.value }));
+  /* ---------- profile UI (satu halaman + ringkasan langsung) ---------- */
+  const ICO = {
+    T1: 'M5 21V4M5 4h11l-2 4 2 4H5', T2: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4.3-4.3',
+    T3: 'M7 3h7l4 4v14H7zM14 3v4h4M9.5 14.5 12 12l2.5 2.5M12 12v6', T4: 'M3 21h18M6 21V10l6-5 6 5v11M10 21v-6h4v6',
+    T5: 'M3 20 9 10l4 6 3-4 5 8z', T6: 'M2 7h11v9H2zM13 10h4l3 3v3h-7M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+    T7: 'M5 19C5 11 11 5 20 5c0 9-6 15-14 15M5 19l7-7',
+    kawasan: 'M12 3l6 8h-4l4 6H6l4-6H6zM12 17v4', pesisir: 'M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M12 3v10M8 9h8',
+    bongkar: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6',
+    pelaksana: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M21 20c0-2.5-2-4.4-4.5-4.9',
+    air: 'M12 3c3.5 4.5 6 7.7 6 10.5A6 6 0 0 1 6 13.5C6 10.7 8.5 7.5 12 3z', hauling: 'M8 21 10 3M16 21 14 3M12 6v2M12 11v2M12 16v2',
+    penunjang: 'M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9h2a2 2 0 0 1 2 2v6a1 1 0 0 0 2 0V8l-3-3M8 7h4',
+    blending: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', pasar: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z',
+    perubahan: 'M20 11a8 8 0 0 0-14.6-4.5L3 9M3 4v5h5M4 13a8 8 0 0 0 14.6 4.5L21 15M21 20v-5h-5',
+  };
+  const TEMA = { kawasan: 'Lokasi & lahan', pesisir: 'Lokasi & lahan', bongkar: 'Operasi', pelaksana: 'Operasi', air: 'Operasi', hauling: 'Operasi', penunjang: 'Operasi', blending: 'Komersial', pasar: 'Komersial', perubahan: 'RKAB' };
+  const RKAB_JENIS = { T1: 'Belum diperlukan', T2: 'RKAB Eksplorasi', T3: 'RKAB Eksplorasi', T4: 'RKAB Operasi Produksi', T5: 'RKAB Operasi Produksi', T6: 'RKAB Operasi Produksi', T7: 'RKAB Operasi Produksi' };
+  const icon = (d, size = 20) => { const s = sv('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }); s.append(sv('path', { d })); return s; };
+  const shortLbl = (s) => String(s).split(/ \(|, /)[0];
+  // grup relevan bila salah satu pilihannya memicu izin kondisional pada tahap tsb
+  const relevantGroups = (tahap) => {
+    const kond = rows('izin').filter((r) => r.sifat === 'Kondisional' && String(r.tahap || '').split(',').includes(tahap));
+    const keys = new Set(kond.flatMap((r) => String(r.kondisi_key || '').split(',').map((x) => x.trim()).filter(Boolean)));
+    return condChoice().filter((c) => c.opsi.some((o) => String(o.flags || '').split(',').some((f) => keys.has(f))));
+  };
+  const hutanWarns = (P) => {
+    if (!relevantGroups(P.tahap).some((c) => c.grup === 'kawasan')) return [];
+    const msgs = [];
+    if (P.flags.has('konservasi')) msgs.push('Hutan konservasi tidak dapat digunakan untuk pertambangan: keluarkan area tersebut dari rencana tambang, studi kelayakan, dan peta RKAB.');
+    if (P.flags.has('hl')) msgs.push('Di hutan lindung hanya pola tambang bawah tanah yang dapat diberi PPKH; rencana tambang terbuka di area itu tidak dapat disetujui.');
+    return msgs;
+  };
+
   const drawStages = () => {
-    const desc = $('#stage-desc');
-    if (!allOk('tahap', 'izin', 'kondisi')) { desc.textContent = ''; return; }
+    const path = $('#stage-path'), desc = $('#stage-desc');
+    if (!allOk('tahap', 'izin', 'kondisi')) { path.replaceChildren(); desc.replaceChildren(); return; }
     const P = prof(); const m = getModel();
     const ts = rows('tahap').slice().sort((a, b) => a.urut - b.urut);
-    stageSel.replaceChildren(...ts.map((t) => {
+    const si = Math.max(0, ts.findIndex((x) => x.id === P.tahap));
+    const fill = el('span', { class: 'fill', style: `width:calc(${si} * 100% / 7)` });
+    path.replaceChildren(fill, ...ts.map((t, i) => {
       const n = m.izin.filter((r) => inProfile(r, { tahap: t.id, flags: P.flags })).length;
-      return el('option', { value: t.id, text: `Tahap ${t.urut} · ${t.nama} (${n} izin & dokumen)` });
+      const b = el('button', { type: 'button', role: 'radio', class: `cx-node ${i < si ? 'past' : i === si ? 'on' : ''}`, 'aria-checked': i === si ? 'true' : 'false', title: `${t.nama} — ${n} izin & dokumen` },
+        el('span', { class: 'o' }, icon(ICO[t.id] || ICO.T5)),
+        el('span', { class: 'l', text: t.nama }),
+        el('span', { class: 'n', text: `${n} izin` }));
+      b.addEventListener('click', () => { if (t.id !== prof().tahap) dash.setParams({ tahap: t.id }); });
+      return b;
     }));
-    stageSel.value = P.tahap;
-    const si = ts.findIndex((x) => x.id === P.tahap);
-    $('#stage-track').replaceChildren(
-      el('div', { class: 'cx-track' }, ...ts.map((x, i) => el('span', { class: i < si ? 'past' : i === si ? 'on' : '' }))),
-      el('div', { class: 'cx-track-lbl' }, ...ts.map((x, i) => el('span', { class: i === si ? 'on' : '', text: String(x.urut) }))));
-    const t = ts.find((x) => x.id === P.tahap) || ts[0];
-    desc.replaceChildren(el('span', { 'data-source': 'tahap', 'data-field': 'deskripsi', 'data-where': `id=${t.id}`, text: t.deskripsi }), ` Target: ${t.siap}.`);
+    $('#stage-pos').textContent = `Tahap ${ts[si].urut} dari ${ts.length}`;
+    const t = ts[si];
+    const need = m.izin.filter((r) => inProfile(r, P));
+    const stat = (k, v) => el('div', { class: 'cx-mini' }, el('span', { class: 'k', text: k }), el('span', { class: 'v', text: v }));
+    desc.replaceChildren(
+      el('div', { class: 'cx-stage-txt' }, el('b', { text: t.nama }), el('span', { 'data-source': 'tahap', 'data-field': 'deskripsi', 'data-where': `id=${t.id}`, text: t.deskripsi })),
+      el('div', { class: 'cx-minis' }, stat('Target akhir', t.siap), stat('Jenis RKAB', RKAB_JENIS[t.id] || '—'), stat('Izin wajib', fmtInt(need.filter((r) => r.sifat === 'Wajib').length))));
   };
 
   const drawConds = () => {
     const box = $('#conds');
-    if (!prep(box, ['kondisi'])) return;
-    const cc = condChoice();
-    box.replaceChildren(...cc.map((c) => {
-      const id = 'cond-' + c.grup;
-      const sel = el('select', { class: 'cx-select', id }, ...c.opsi.map((o) => el('option', { value: o.id, text: o.label })));
-      sel.value = c.sel.id;
-      sel.addEventListener('change', () => {
-        const ids = condChoice().map((x) => (x.grup === c.grup ? sel.value : x.sel.id));
-        dash.setParams({ kondisi: ids });
-      });
+    if (!prep(box, ['kondisi', 'izin'])) return;
+    const P = prof();
+    const rel = relevantGroups(P.tahap);
+    $('#cond-count').textContent = rel.length ? `${rel.length} pertanyaan untuk tahap ini` : '';
+    if (!rel.length) { box.replaceChildren(el('p', { class: 'cx-muted cx-small', style: 'margin:6px 0 0', text: 'Tahap ini tidak memiliki izin kondisional. Lanjut ke tanggal mulai pengajuan.' })); return; }
+    const warns = hutanWarns(P);
+    box.replaceChildren(...rel.map((c) => {
       const o = c.sel;
-      const help = el('div', { class: 'h' },
-        o.izin_dipicu && o.izin_dipicu !== '—' ? [el('b', { text: 'Memicu: ' }), o.izin_dipicu, '. '] : (o.flags ? '' : 'Tidak memicu izin tambahan. '),
-        o.dasar_hukum ? ['Dasar: ', el('span', { 'data-source': 'kondisi', 'data-field': 'dasar_hukum', 'data-where': `id=${o.id}`, text: o.dasar_hukum }), '. '] : '',
-        o.catatan || '');
-      return el('div', { class: `cx-q ${o.flags ? 'on' : ''}` }, el('label', { for: id, text: c.pertanyaan }), sel, help);
+      const on = !!o.flags;
+      const seg = el('div', { class: 'cx-seg', role: 'radiogroup', 'aria-label': c.pertanyaan, id: 'cond-' + c.grup },
+        ...c.opsi.map((x) => {
+          const b = el('button', { type: 'button', role: 'radio', 'aria-checked': x.id === o.id ? 'true' : 'false', title: x.label, 'data-value': x.id, text: shortLbl(x.label) });
+          b.addEventListener('click', () => {
+            const ids = condChoice().map((y) => (y.grup === c.grup ? x.id : y.sel.id));
+            dash.setParams({ kondisi: ids });
+          });
+          return b;
+        }));
+      const trig = o.izin_dipicu && o.izin_dipicu !== '—' ? o.izin_dipicu : '';
+      const note = el('div', { class: 'cx-cnote' },
+        trig ? el('span', { class: 'cx-trig', text: 'Memicu: ' + trig }) : el('span', { class: 'cx-muted', text: o.flags ? '' : 'Tidak memicu izin tambahan.' }),
+        shortLbl(o.label) !== o.label ? el('span', { class: 'cx-muted', text: o.label + '.' }) : '',
+        o.dasar_hukum ? el('span', { class: 'cx-muted' }, 'Dasar: ', el('span', { 'data-source': 'kondisi', 'data-field': 'dasar_hukum', 'data-where': `id=${o.id}`, text: o.dasar_hukum }), '.') : '',
+        o.catatan ? el('span', { class: 'cx-muted', text: o.catatan }) : '');
+      const w = c.grup === 'kawasan' && warns.length ? true : null;
+      return el('div', { class: `cx-crow ${on || w ? 'on' : ''}` },
+        el('div', { class: 'cx-crow-h' }, el('span', { class: 'ic' }, icon(ICO[c.grup] || ICO.perubahan, 18)),
+          el('span', { class: 'q' }, el('span', { class: 't', text: TEMA[c.grup] || '' }), el('span', { text: c.pertanyaan }))),
+        seg, note);
     }));
-    const act = cc.filter((c) => c.sel.flags);
-    $('#cond-sum').replaceChildren(...(act.length ? act.map((c) => el('span', { class: 'cx-chip kond', text: c.sel.label })) : [el('span', { class: 'cx-muted cx-small', text: 'Belum ada kondisi khusus — buka untuk menyesuaikan dengan lokasi Anda' })]));
-    const cb = $('#cond-box');
-    if (!cb.dataset.init) { cb.dataset.init = '1'; if (!(Array.isArray((dash.params() || {}).kondisi) && dash.params().kondisi.length)) cb.open = true; }
-    const P = prof(); const w = $('#cond-warn');
-    const msgs = [];
-    if (P.flags.has('konservasi')) msgs.push('Hutan konservasi tidak dapat digunakan untuk pertambangan: keluarkan area tersebut dari rencana tambang, studi kelayakan, dan peta RKAB.');
-    if (P.flags.has('hl')) msgs.push('Di hutan lindung hanya pola tambang bawah tanah yang dapat diberi PPKH; rencana tambang terbuka di area itu tidak dapat disetujui.');
-    w.replaceChildren(...(msgs.length ? [el('div', { class: 'cx-ready bad', style: 'margin-top:var(--cds-pad-md)' }, el('ul', { class: 'cx-warnlist' }, ...msgs.map((x) => el('li', { text: x }))))] : []));
   };
 
   const startIn = $('#start');
   const showStart = () => { startIn.value = prof().mulai; };
   startIn.addEventListener('change', () => { if (startIn.value && startIn.validity.valid) dash.setParams({ mulai: startIn.value }); });
   startIn.addEventListener('blur', showStart);
+  const drawQuick = () => {
+    const t = todayUTC(); const d = new Date(t);
+    const nextMon = (8 - d.getUTCDay()) % 7 || 7;
+    const q = [['Hari ini', t], ['Senin depan', t + nextMon * DAY],
+      ['Awal bulan depan', Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)], ['1 Januari', Date.UTC(d.getUTCFullYear() + 1, 0, 1)]];
+    const cur = prof().mulai;
+    $('#start-quick').replaceChildren(...q.map(([lbl, v]) => {
+      const iv = isoDay(new Date(v));
+      const b = el('button', { type: 'button', class: 'cx-qchip', 'aria-pressed': iv === cur ? 'true' : 'false', text: lbl });
+      b.addEventListener('click', () => dash.setParams({ mulai: iv }));
+      return b;
+    }));
+  };
+
+  const drawLive = () => {
+    const box = $('#live-sum');
+    if (!prep(box, ['izin', 'relasi', 'tahap', 'kondisi', 'skenario_rkab'])) return;
+    const P = prof(); const m = getModel(); const t = tahapRow(P.tahap);
+    const need = m.izin.filter((r) => inProfile(r, P));
+    const wajib = need.filter((r) => r.sifat === 'Wajib'), kond = need.filter((r) => r.sifat === 'Kondisional');
+    const done = need.filter(isDone).length;
+    const sc = schedule();
+    const open = need.length - done;
+    const months = Math.max(0, (sc.ready - sc.t0) / (DAY * 30.44));
+    const siap = t ? (/^[A-Z]{2}/.test(t.siap) ? t.siap : t.siap.charAt(0).toLowerCase() + t.siap.slice(1)) : 'siap';
+    const pct = (n) => (need.length ? (n / need.length) * 100 : 0);
+    const warns = hutanWarns(P);
+    const nJadwal = sc.warns.filter((w) => !/^Evaluasi /.test(w)).length;
+    const toPage = (p, txt, cls) => { const b = el('button', { type: 'button', class: cls, text: txt }); b.addEventListener('click', () => showPage(p, { scroll: true })); return b; };
+    box.replaceChildren(
+      el('div', { class: 'cx-live-hero' },
+        el('span', { class: 'e', text: open ? `Perkiraan ${siap}` : 'Status' }),
+        el('span', { class: 'd', text: open ? fmtD(sc.ready) : 'Semua lengkap' }),
+        el('span', { class: 's', text: open ? `± ${months.toFixed(1).replace('.', ',')} bulan sejak ${fmtD(sc.t0)} · jalur kritis` : `Semua ${need.length} izin & dokumen bertanda lengkap atau tidak berlaku.` }),
+        el('div', { class: 'bar', role: 'img', 'aria-label': `${wajib.length} wajib, ${kond.length} kondisional` },
+          el('span', { class: 'w', style: `width:${pct(wajib.length)}%` }), el('span', { class: 'k', style: `width:${pct(kond.length)}%` })),
+        el('div', { class: 'nums' },
+          el('span', {}, el('b', { text: fmtInt(wajib.length) }), ' wajib'),
+          el('span', {}, el('b', { class: 'kk', text: fmtInt(kond.length) }), ' kondisional'),
+          el('span', {}, el('b', { text: fmtInt(need.length) }), ' total')),
+        done ? el('span', { class: 's', text: `${done} dari ${need.length} sudah lengkap / tidak berlaku` }) : null),
+      el('div', { class: 'cx-live-card' },
+        el('span', { class: 'h', text: 'Izin kondisional yang dipicu' }),
+        kond.length ? el('div', { class: 'cx-live-chips' }, ...kond.map((r) => el('span', { class: 'cx-trig', text: r.singkat })))
+          : el('span', { class: 'cx-muted cx-small', text: 'Belum ada. Hanya izin wajib tahap ini.' }),
+        ...warns.map((w) => el('div', { class: 'cx-cwarn', text: w })),
+        nJadwal ? el('div', { class: 'cx-live-note' }, `${nJadwal} catatan jadwal RKAB perlu perhatian. `, toPage('timeline', 'Lihat timeline', 'cx-linkbtn')) : null),
+      el('div', { class: 'cx-live-cta' }, toPage('ringkasan', 'Lihat ringkasan', 'cx-btn-primary'), toPage('timeline', 'Timeline', 'cx-btn-ghost')),
+      el('p', { class: 'cx-muted cx-small', style: 'margin:0', text: 'Tanggal dihitung dari jalur kritis, jendela RKAB, dan status izin yang sudah Anda tandai.' }));
+  };
 
   /* ---------- ringkasan ---------- */
   const LVL = { Kritis: 0, Tinggi: 1, Sedang: 2 };
@@ -1398,6 +1488,7 @@
   const renderAll = () => {
     drawStages(); drawConds();
     if (startIn !== document.activeElement) showStart();
+    drawQuick(); drawLive();
     drawSummary(); drawSorotan();
     syncFilterUi(); drawTable(); drawProgress(); drawDetail();
     drawRecurring();

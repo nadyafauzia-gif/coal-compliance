@@ -75,9 +75,14 @@ Lalu buka `http://localhost:8000`.
 
 ## Cara pakai singkat
 
-1. **Pilih tahap kegiatan**: pendirian & wilayah, eksplorasi, peningkatan ke OP, konstruksi, penambangan, pengangkutan & penjualan, atau penutupan tambang.
-2. **Jawab 9 pertanyaan karakteristik kegiatan**, misalnya status kawasan hutan, jetty, peledakan, kontraktor, sumber air, hauling, BBM/impor, pencampuran, dan ekspor. Tiap pilihan menampilkan izin yang dipicu dan dasar hukumnya.
-3. **Isi tanggal mulai pengajuan** untuk menghitung timeline.
+Bagian atas halaman adalah **profil kegiatan** dalam satu halaman, dengan panel ringkasan di kanan yang langsung berubah setiap kali pilihan diganti:
+
+1. **Pilih tahap kegiatan** pada jalur 7 tahap: pendirian & wilayah, eksplorasi, peningkatan ke OP, konstruksi, penambangan, pengangkutan & penjualan, atau penutupan tambang. Tiap titik menunjukkan jumlah izin untuk tahap tersebut.
+2. **Jawab pertanyaan karakteristik kegiatan** dengan tombol pilihan. Hanya pertanyaan yang relevan dengan tahap terpilih yang tampil (misalnya pencampuran dan ekspor hanya di tahap angkut & jual). Tiap jawaban menampilkan izin yang dipicu dan dasar hukumnya.
+3. **Isi tanggal mulai pengajuan** atau pakai pilihan cepat (hari ini, Senin depan, awal bulan depan, 1 Januari).
+
+Panel kanan menampilkan perkiraan tanggal siap (dari jalur kritis timeline), jumlah izin wajib dan kondisional, izin yang dipicu, peringatan kawasan hutan, dan tombol ke Ringkasan atau Timeline.
+
 4. Tandai **status** tiap izin (Belum dicek, Lengkap, Proses, Belum ada, Tidak berlaku) dan centang **dokumen RKAB** yang siap. Ringkasan, timeline, dan risiko hukum ikut diperbarui.
 
 Pilihan profil, status izin, centang dokumen dan butir laporan, penilaian Permen 17, dan durasi yang diubah **tersimpan di localStorage browser** pengguna masing-masing. Data ini tidak dibagikan antar pengguna atau antar perangkat. Tombol **Hapus data tersimpan** ada di bagian bawah halaman.

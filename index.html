@@ -547,6 +547,72 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
 .cx-p17-mini .big{display:grid;gap:2px;}
 .cx-p17-mini .big b{font-size:2.2rem;font-weight:650;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;}
 .cx-p17-mini .big span{font-size:12px;color:var(--color-fg-muted);}
+
+/* setup v4: satu halaman + ringkasan langsung */
+.cx-setup-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,22rem);gap:var(--cds-gap-md);align-items:start;}
+@media (max-width:900px){.cx-setup-b{grid-template-columns:1fr;}}
+.cx-sb-main{display:grid;gap:var(--cds-gap-md);min-width:0;}
+.cx-sb-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.cx-stagepath{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:4px 0 12px;}
+.cx-stagepath::before,.cx-stagepath .fill{content:"";position:absolute;left:calc(100% / 14);top:21px;height:3px;border-radius:2px;}
+.cx-stagepath::before{right:calc(100% / 14);background:var(--cx-soft2);}
+.cx-stagepath .fill{background:var(--color-ok);transition:width var(--cds-dur-slow) var(--cds-ease-out);}
+.cx-node{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0 2px;cursor:pointer;color:inherit;font:inherit;min-height:92px;}
+.cx-node .o{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--color-fg) 16%,transparent);background:var(--color-panel);color:var(--color-fg-muted);transition:all .15s;}
+.cx-node:hover .o{border-color:var(--color-ok);color:var(--color-ok);}
+.cx-node.past .o{border-color:var(--color-ok);color:var(--color-ok);}
+.cx-node.on .o{border-color:var(--color-ok);background:var(--color-ok);color:var(--color-bg);box-shadow:0 0 0 5px var(--cx-ok-bg);}
+.cx-node .l{font-size:11.5px;line-height:1.25;text-align:center;color:var(--color-fg-muted);}
+.cx-node.on .l{color:var(--color-fg);font-weight:650;}
+.cx-node .n{font-size:10.5px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums;}
+@media (max-width:640px){.cx-node .l,.cx-node .n{display:none;}.cx-node{min-height:44px;}.cx-node .o{width:36px;height:36px;}.cx-stagepath::before,.cx-stagepath .fill{top:17px;}}
+.cx-stage-card{display:flex;flex-wrap:wrap;gap:12px 16px;background:var(--cx-soft);border-radius:var(--cx-r-sm);padding:14px 16px;}
+.cx-stage-txt{flex:1 1 16rem;display:grid;gap:3px;font-size:13.5px;line-height:1.5;}
+.cx-stage-txt b{font-size:15px;}
+.cx-minis{display:flex;flex-wrap:wrap;gap:8px;flex:2 1 20rem;}
+.cx-mini{flex:1 1 7rem;background:var(--color-panel);border-radius:10px;padding:9px 12px;display:grid;gap:2px;}
+.cx-mini .k{font-size:11.5px;color:var(--color-fg-muted);}
+.cx-mini .v{font-size:13.5px;font-weight:600;line-height:1.3;}
+.cx-crow{display:grid;gap:8px;padding:14px 0 12px;border-top:1px solid var(--cx-line);}
+.cx-crow:first-child{border-top:0;}
+.cx-crow-h{display:flex;align-items:center;gap:10px;}
+.cx-crow-h .ic{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--cx-soft2);color:var(--color-fg-muted);}
+.cx-crow.on .cx-crow-h .ic{background:var(--cx-warn-bg);color:var(--color-warn);}
+.cx-crow-h .q{display:grid;gap:1px;font-size:14.5px;font-weight:600;min-width:0;}
+.cx-crow-h .q .t{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--color-fg-muted);}
+.cx-seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--cx-soft2);border-radius:12px;padding:4px;}
+.cx-seg button{flex:1 1 auto;min-height:36px;padding:6px 12px;border-radius:9px;border:0;background:transparent;color:var(--color-fg-muted);font:inherit;font-size:13px;font-weight:500;cursor:pointer;line-height:1.25;}
+.cx-seg button:hover{background:var(--color-panel);color:var(--color-fg);}
+.cx-seg button[aria-checked="true"]{background:var(--color-ok);color:var(--color-bg);font-weight:600;box-shadow:0 1px 3px color-mix(in srgb,var(--color-fg) 15%,transparent);}
+.cx-cnote{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:12.5px;line-height:1.45;}
+.cx-trig{display:inline-block;font-size:12px;font-weight:600;color:var(--color-warn);background:var(--cx-warn-bg);border-radius:999px;padding:2px 9px;}
+.cx-cwarn{font-size:12.5px;line-height:1.45;color:var(--color-bad);background:var(--cx-bad-bg);border-radius:10px;padding:8px 12px;}
+.cx-start-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.cx-start-row .cx-input{font-size:var(--cds-font-size-heading);padding:9px 12px;min-height:42px;}
+.cx-qchips{display:flex;flex-wrap:wrap;gap:6px;}
+.cx-qchip{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--cx-line);background:var(--color-panel);color:var(--color-fg);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;}
+.cx-qchip[aria-pressed="true"]{border-color:var(--color-ok);background:var(--cx-ok-bg);}
+.cx-live{position:sticky;top:12px;display:grid;gap:10px;min-width:0;}
+@media (max-width:900px){.cx-live{position:static;}}
+.cx-live-hero{background:var(--color-fg);color:var(--color-bg);border-radius:var(--cx-r);padding:20px;display:grid;gap:10px;box-shadow:var(--cx-shadow);}
+.cx-live-hero .e{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.7;}
+.cx-live-hero .d{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:650;letter-spacing:-.02em;line-height:1.05;}
+.cx-live-hero .s{font-size:12.5px;opacity:.78;}
+.cx-live-hero .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--color-bg) 18%,transparent);}
+.cx-live-hero .bar .w{background:var(--color-bg);}
+.cx-live-hero .bar .k{background:#F0B657;}
+.cx-live-hero .nums{display:flex;justify-content:space-between;gap:6px;font-size:12px;opacity:.9;}
+.cx-live-hero .nums b{font-size:15px;font-variant-numeric:tabular-nums;}
+.cx-live-hero .nums b.kk{color:#F0B657;}
+.cx-live-card{background:var(--color-panel);border:1px solid var(--cx-line);border-radius:var(--cx-r);padding:14px 16px;display:grid;gap:8px;box-shadow:var(--cx-shadow);}
+.cx-live-card .h{font-size:13px;font-weight:600;}
+.cx-live-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.cx-live-note{font-size:12.5px;color:var(--color-fg-muted);}
+.cx-linkbtn{border:0;background:none;padding:0;color:var(--color-ok);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
+.cx-live-cta{display:flex;gap:8px;}
+.cx-btn-primary,.cx-btn-ghost{min-height:42px;padding:0 16px;border-radius:12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;}
+.cx-btn-primary{flex:1;border:0;background:var(--color-ok);color:var(--color-bg);}
+.cx-btn-ghost{border:1px solid var(--cx-line);background:var(--color-panel);color:var(--color-fg);}
 </style>
 
 <div class="cx">
@@ -561,30 +627,28 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
     <p class="cx-lede">Pilih tahap kegiatan dan jawab beberapa pertanyaan singkat. Dashboard menunjukkan izin yang harus dilengkapi, risikonya bila belum ada, dan kapan Anda realistis siap memulai.</p>
   </header>
 
-  <section class="cx-setup" id="profil" aria-label="Profil kegiatan">
-    <div class="cx-setup-main">
+  <section class="cx-setup cx-setup-b" id="profil" aria-label="Profil kegiatan">
+    <div class="cx-sb-main">
       <div class="cx-setup-step">
-        <p class="cx-step-lbl"><span class="k">1</span>Tahap kegiatan</p>
-        <select class="cx-select cx-bigsel" id="stage" aria-label="Tahap kegiatan" data-source="tahap"></select>
-        <div class="cx-track" id="stage-track" aria-hidden="true"></div>
-        <p class="cx-stage-desc" id="stage-desc" data-source="tahap izin"></p>
+        <div class="cx-sb-head"><p class="cx-step-lbl"><span class="k">1</span>Tahap kegiatan</p><span class="cx-muted cx-small" id="stage-pos"></span></div>
+        <div class="cx-stagepath" id="stage-path" role="radiogroup" aria-label="Tahap kegiatan" data-source="tahap izin"></div>
+        <div class="cx-stage-card" id="stage-desc" data-source="tahap izin"></div>
       </div>
-      <div class="cx-setup-step cx-setup-date">
+      <div class="cx-setup-step">
+        <div class="cx-sb-head"><p class="cx-step-lbl"><span class="k">2</span>Karakteristik kegiatan</p><span class="cx-muted cx-small" id="cond-count"></span></div>
+        <p class="cx-muted cx-small" style="margin:0 0 4px">Tiap jawaban menentukan izin kondisional menurut regulasi yang berlaku. Hanya pertanyaan yang relevan untuk tahap terpilih yang ditampilkan.</p>
+        <div id="conds" data-source="kondisi izin"></div>
+      </div>
+      <div class="cx-setup-step">
         <p class="cx-step-lbl"><span class="k">3</span>Mulai pengajuan</p>
-        <input class="cx-input" id="start" type="date" min="2020-01-01" max="2035-12-31" aria-label="Tanggal mulai pengajuan">
-        <p class="cx-stage-desc">Dasar perhitungan timeline.</p>
+        <div class="cx-start-row">
+          <input class="cx-input" id="start" type="date" min="2020-01-01" max="2035-12-31" aria-label="Tanggal mulai pengajuan">
+          <div class="cx-qchips" id="start-quick"></div>
+        </div>
+        <p class="cx-muted cx-small" style="margin:10px 0 0">Dasar perhitungan timeline. Hari kerja Senin–Jumat; jendela RKAB tahunan 1 Okt–15 Nov.</p>
       </div>
     </div>
-    <details class="cx-setup-step cx-cond" id="cond-box">
-      <summary>
-        <p class="cx-step-lbl" style="margin:0"><span class="k">2</span>Karakteristik kegiatan</p>
-        <span class="cx-cond-sum" id="cond-sum"></span>
-        <span class="cx-cond-toggle"><span class="o">Ubah</span><span class="c">Tutup</span></span>
-      </summary>
-      <p class="cx-stage-desc" style="margin:0 0 var(--cds-pad-md)">Tiap jawaban menentukan izin kondisional menurut regulasi yang berlaku. Dasar hukumnya tampil di bawah pilihan.</p>
-      <div class="cx-qgrid" id="conds" data-source="kondisi"></div>
-    </details>
-    <div id="cond-warn"></div>
+    <aside class="cx-live" id="live-sum" aria-live="polite" aria-label="Ringkasan profil" data-source="izin relasi tahap kondisi skenario_rkab"></aside>
   </section>
 
   <div class="cx-sticky">
