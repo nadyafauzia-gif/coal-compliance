@@ -214,5 +214,17 @@
   "denda_maks_miliar": null,
   "tingkat": "Sedang",
   "catatan": ""
+ },
+ {
+  "id": "S19",
+  "pelanggaran": "Tersus dipakai melayani kepentingan umum/pihak lain tanpa persetujuan",
+  "singkat": "Tersus untuk umum tanpa izin",
+  "kategori": "Administratif pelabuhan",
+  "dasar_hukum": "Permenhub PM 52/2021 Pasal 14 ayat (2)–(5)",
+  "ancaman": "Peringatan tertulis 3 kali (masing-masing 30 hari kerja), pembekuan izin 30 hari kerja, lalu pencabutan izin pengoperasian Tersus",
+  "penjara_maks_tahun": null,
+  "denda_maks_miliar": null,
+  "tingkat": "Tinggi",
+  "catatan": "Pengguna kehilangan akses pelabuhan muat bila izin Tersus dibekukan atau dicabut."
  }
 ]

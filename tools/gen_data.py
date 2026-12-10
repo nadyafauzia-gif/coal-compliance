@@ -984,6 +984,140 @@ permen17 = [
  M("P33","Pasal 33","Kesalahan administratif atau evaluasi dalam persetujuan RKAB dapat diperbaiki Menteri/Gubernur.","Ketentuan","Lainnya",ALL,"I28,I36","","",""),
  M("P35","Pasal 35","Peralihan: RKAB 2026/2027 lama wajib disesuaikan; RKAB 2026 lama hanya berlaku sampai 31 Maret 2026 (sudah lewat).","Peralihan","Lainnya",OP,"I28","","","regulasi"),
 ]
+# ================= Pelabuhan: Tersus untuk kepentingan umum (Permenhub PM 52/2021) =================
+PM52 = "Permenhub PM 52/2021"
+G("pelabuhan",2.5,"Status pelabuhan muat",[
+ ("tidak","Tidak memiliki pelabuhan; muat di pelabuhan umum","","","",
+  "Tidak ada persetujuan Tersus yang perlu diurus. Pastikan kontrak dengan badan usaha pelabuhan jelas."),
+ ("sendiri","Tersus untuk kepentingan sendiri","jetty",f"{PM52} Pasal 4 & 9 ayat (1)","Tersus/TUKS",
+  "Tersus hanya untuk usaha pokok perusahaan. Melayani pihak lain wajib persetujuan Dirjen Perhubungan Laut lebih dulu."),
+ ("terum","Tersus untuk kepentingan umum (juga melayani pihak lain)","jetty,terum",f"{PM52} Pasal 9–12","Tersus/TUKS; persetujuan Tersus untuk kepentingan umum",
+  "Persetujuan bersifat sementara: paling lama 2 tahun, dapat diperpanjang paling banyak 2 kali."),
+ ("pengguna","Memakai Tersus milik pihak lain","tersus_pengguna",f"{PM52} Pasal 9–12","Persetujuan Tersus untuk kepentingan umum (dimiliki pengelola Tersus)",
+  "Pengelola Tersus yang mengurus persetujuan; perusahaan menyiapkan dokumen calon pengguna dan harus tercantum dalam keputusan Dirjen."),
+])
+sanksi.append(dict(id="S19", pelanggaran="Tersus dipakai melayani kepentingan umum/pihak lain tanpa persetujuan", singkat="Tersus untuk umum tanpa izin",
+  kategori="Administratif pelabuhan", dasar_hukum=f"{PM52} Pasal 14 ayat (2)–(5)",
+  ancaman="Peringatan tertulis 3 kali (masing-masing 30 hari kerja), pembekuan izin 30 hari kerja, lalu pencabutan izin pengoperasian Tersus",
+  penjara_maks_tahun=None, denda_maks_miliar=None, tingkat="Tinggi", catatan="Pengguna kehilangan akses pelabuhan muat bila izin Tersus dibekukan atau dicabut."))
+addI(id="I42", fase="F7", urut=5, nama="Persetujuan penggunaan Tersus untuk sementara melayani kepentingan umum", singkat="Tersus kepentingan umum",
+  instansi="Dirjen Perhubungan Laut (diajukan KSOP/UPP)", dasar_hukum=f"{PM52} Pasal 9–12; PP 31/2021", sifat="Kondisional",
+  kondisi="Jika Tersus perusahaan melayani pihak lain, atau perusahaan memakai Tersus milik pihak lain",
+  masa_berlaku="Paling lama 2 tahun; perpanjangan paling banyak 2 kali", syarat_rkab="Tidak langsung", tahap="T4,T5,T6",
+  kondisi_key="terum,tersus_pengguna",
+  dokumen=["Proposal 10 butir (Pasal 11 ayat 2 huruf a)", "Berita acara verifikasi lapangan Tim Teknis Terpadu", "Prosedur tetap pengoperasian",
+           "Rekomendasi keselamatan pelayaran KSOP/UPP", "Legalitas dan rencana volume calon pengguna"],
+  fungsi="Satu-satunya dasar agar Tersus boleh dipakai pihak lain. Daftar dokumen lengkap ada di menu Pelabuhan.",
+  konsekuensi="Tersus yang melayani pihak lain tanpa persetujuan dapat diperingatkan, dibekukan, lalu dicabut izinnya; pengguna kehilangan pelabuhan muat.",
+  sanksi_ids="S19", durasi=10, durasi_satuan="hari kerja", durasi_jenis="Regulasi", durasi_pihak="Pemerintah (Ditjen Hubla)",
+  durasi_dasar=f"{PM52} Pasal 11 ayat (3): paling lama 10 hari kerja sejak berkas lengkap; belum termasuk peninjauan KSOP dan verifikasi Tim Teknis Terpadu.")
+TAHAP_MAP["I42"]="T4,T5,T6"
+relasi.append(dict(dari="I32", ke="I42", jenis="prasyarat", keterangan="Izin pengoperasian Tersus harus aktif sebelum Tersus boleh melayani kepentingan umum (Pasal 9 ayat 1).", id="I32-I42"))
+relasi.append(dict(dari="I42", ke="GO", jenis="prasyarat", keterangan="Pemuatan untuk/di Tersus pihak lain baru boleh setelah persetujuan Dirjen terbit.", id="I42-GO"))
+regulasi.append(dict(id="R25", jenis="Permenhub", nomor="Permenhub PM 52/2021", tentang="Terminal Khusus dan Terminal untuk Kepentingan Sendiri", status="Berlaku",
+  peran="Tersus untuk sementara melayani kepentingan umum (Pasal 9–12), sanksi (Pasal 14), Tersus yang tidak dioperasikan (Pasal 27–28).",
+  sorotan="Tersus hanya boleh dipakai pihak lain dengan persetujuan sementara Dirjen Perhubungan Laut: berlaku paling lama 2 tahun, diperpanjang paling banyak 2 kali.",
+  url="https://peraturan.go.id/files/bn694-2021.pdf", urut=25))
+regulasi.append(dict(id="R26", jenis="PP", nomor="PP 31/2021", tentang="Penyelenggaraan Bidang Pelayaran", status="Berlaku",
+  peran="Dasar pengaturan Tersus/TUKS (Pasal 83) yang dijabarkan dalam Permenhub PM 52/2021.", sorotan="", url="", urut=26))
+
+def DP(grup, gnama, rows):
+    for dok, pic, dasar, catatan, kond in rows:
+        n = len(dokumen_pelabuhan) + 1
+        dokumen_pelabuhan.append(dict(id=f"P{n:02d}", grup=grup, grup_nama=gnama, urut=n, dokumen=dok, pic=pic, dasar=dasar,
+                                      catatan=catatan, kondisional="Ya" if kond else ""))
+dokumen_pelabuhan = []
+PG, PU, PK = "Pengelola Tersus", "Calon pengguna", "KSOP/UPP"
+DP("A","Legalitas pengelola",[
+ ("Izin pengoperasian Tersus yang masih berlaku", PG, f"{PM52} Pasal 9 ayat (1)", "Harus aktif selama persetujuan berjalan", 0),
+ ("Izin usaha pokok pengelola (mis. IUP OP)", PG, f"{PM52} Pasal 4", "Tersus melekat pada usaha pokok; bila usaha pokok berhenti, berlaku Pasal 27", 0),
+ ("Persetujuan lingkungan Tersus", PG, "PP 22/2021", "", 0),
+ ("PPKH untuk area Tersus dan jalan akses", PG, "PP 23/2021", "Bila berada di kawasan hutan", 1),
+ ("NIB", PG, "Persyaratan dasar OSS", "", 0),
+ ("Akta pendirian dan akta perubahan terakhir", PG, "Persyaratan administratif", "", 0),
+ ("NPWP dan KTP direksi", PG, "Persyaratan administratif", "", 0),
+])
+DP("B","Proposal",[
+ ("Alasan penggunaan Tersus untuk kepentingan umum", f"{PG}, {PK}", "Pasal 11 ayat (2) huruf a angka 1; Pasal 9 ayat (3)", "Tunjukkan pelabuhan terdekat tidak mampu melayani atau tidak ada moda lain yang memadai", 0),
+ ("Kajian kelayakan teknis dermaga dan fasilitas, dengan dokumentasi", PG, "Pasal 11 ayat (2) huruf a angka 2", "Dapat berupa studi kelayakan Tersus", 0),
+ ("Peta fasilitas darat, fasilitas perairan, peta laut, dan citra satelit", PG, "Pasal 11 ayat (2) huruf a angka 2", "", 0),
+ ("Kajian kelayakan ekonomi (efisiensi penggunaan)", PG, "Pasal 11 ayat (2) huruf a angka 3", "", 0),
+ ("Kajian kelayakan lingkungan", PG, "Pasal 11 ayat (2) huruf a angka 4", "Pastikan tambahan volume masih dalam kapasitas persetujuan lingkungan", 0),
+ ("Daftar calon pengguna dan komoditas sejenis", PG, "Pasal 11 ayat (2) huruf a angka 5", "Hanya pengguna yang tercantum boleh memakai Tersus", 0),
+ ("Nota kesepahaman pengelola–calon pengguna", f"{PG}, {PU}", "Pasal 11 ayat (2) huruf a angka 6", "", 0),
+ ("Izin usaha pokok dan legalitas tiap calon pengguna", PU, "Pasal 11 ayat (2) huruf a angka 7", "IUP OP, akta, NIB, NPWP", 0),
+ ("Rencana kunjungan kapal dan volume", PU, "Pasal 11 ayat (2) huruf a angka 8", "Selaraskan dengan rencana penjualan di RKAB pengguna", 0),
+ ("Peta jarak ke pelabuhan umum terdekat dan peta administrasi lokasi", PG, "Pasal 11 ayat (2) huruf a angka 9", "", 0),
+ ("Peta Tersus di sekitar dan Tersus lain yang sudah berizin kepentingan umum", PG, "Pasal 11 ayat (2) huruf a angka 9", "", 0),
+ ("Analisis jangka waktu penggunaan", f"{PG}, {PU}", "Pasal 11 ayat (2) huruf a angka 10", "Dasar masa berlaku dan rencana perpanjangan", 0),
+])
+DP("C","Permohonan & verifikasi",[
+ ("Surat permohonan pengelola ke KSOP/UPP, termasuk permintaan peninjauan lapangan", PG, "Pasal 11 ayat (1)", "", 0),
+ ("Surat calon pengguna ke KSOP/UPP tentang kebutuhan fasilitas", PU, "Pasal 9 ayat (3)", "", 0),
+ ("Prosedur tetap (SOP) pengoperasian", PG, "Pasal 11 ayat (2) huruf c", "", 0),
+ ("Berita acara peninjauan lapangan", PK, "Pasal 9 ayat (4)", "", 0),
+ ("Rekomendasi keselamatan pelayaran", PK, "Pasal 9 ayat (4)", "", 0),
+ ("Surat permohonan KSOP/UPP kepada Dirjen Perhubungan Laut", PK, "Pasal 11 ayat (1)", "Pemohon resmi adalah penyelenggara pelabuhan terdekat", 0),
+ ("Undangan dan berita acara verifikasi Tim Teknis Terpadu", f"{PG}, {PK}", "Pasal 11 ayat (2) huruf b", "Tim Teknis Terpadu: Setjen dan Ditjen Perhubungan Laut", 0),
+])
+DP("D","Setelah terbit",[
+ ("Perjanjian dengan penyelenggara pelabuhan: tarif serta hak dan kewajiban", f"{PG}, {PK}", "Pasal 12 ayat (2)–(3)", "Tarif mengikuti PNBP pelabuhan terdekat; memuat pemanduan, dermaga, alat", 0),
+ ("Papan informasi legalitas Tersus", PG, "SK Dirjen Hubla A.963/AL.308/DJPL", "", 0),
+ ("Penetapan kawasan pabean", PG, "Kemenkeu (kepabeanan)", "Bila batubara diekspor langsung dari Tersus", 1),
+ ("Permohonan perpanjangan sebelum masa berlaku habis", f"{PG}, {PK}", "Pasal 11 ayat (8)", "Paling banyak 2 kali", 1),
+])
+for _k in kondisi:
+    if _k["id"]=="pesisir:sewa": _k["catatan"]+=" Bila pelabuhannya Tersus milik pihak lain, jawab juga pertanyaan Status pelabuhan muat."
+pelabuhan_info = []
+for k,(t,d,ref) in enumerate([
+ ("Penyiapan berkas","Pengelola menyusun proposal; calon pengguna melengkapi legalitas dan rencana volume","Pasal 11 ayat (2)"),
+ ("Permohonan ke KSOP/UPP","Peninjauan lapangan, berita acara, rekomendasi keselamatan pelayaran","Pasal 9 ayat (4)"),
+ ("KSOP/UPP mengajukan ke Dirjen","Pemohon resmi: penyelenggara pelabuhan terdekat","Pasal 11 ayat (1)"),
+ ("Verifikasi Tim Teknis Terpadu","Peninjauan bersama, berita acara terpadu","Pasal 11 ayat (2) huruf b"),
+ ("Evaluasi dan keputusan Dirjen","Paling lama 10 hari kerja sejak lengkap; kekurangan dilengkapi paling lama 30 hari kerja atau permohonan batal","Pasal 11 ayat (3)–(6)"),
+ ("Perjanjian tarif dan operasi","Berlaku paling lama 2 tahun, perpanjangan paling banyak 2 kali","Pasal 11 ayat (8); Pasal 12")]):
+    pelabuhan_info.append(dict(id=f"A{k+1}", jenis="alur", urut=k+1, judul=t, isi=d, ref=f"{PM52} {ref}", tingkat=""))
+for k,(lvl,t,d,ref) in enumerate([
+ ("Tinggi","Izin Tersus bergantung pada usaha pokok pengelola","Bila kegiatan usaha pokok pengelola berhenti, Tersus dapat dianggap tidak lagi dioperasikan. Pastikan izin pengoperasian Tersus dan izin usaha pokok aktif.","Pasal 27–28"),
+ ("Tinggi","Dipakai sebelum persetujuan terbit","Tersus yang melayani pihak lain tanpa persetujuan: peringatan tertulis 3 kali (masing-masing 30 hari kerja), pembekuan 30 hari kerja, lalu pencabutan izin Tersus.","Pasal 14"),
+ ("Sedang","Sifatnya sementara","Paling lama 2 tahun ditambah 2 kali perpanjangan. Untuk pemakaian jangka panjang, rencanakan jalur pelabuhan umum/konsesi sejak awal.","Pasal 11 ayat (8); Pasal 12 ayat (1)"),
+ ("Sedang","Kebijakan penerbitan bisa diperketat","Ditjen Perhubungan Laut pernah menghentikan sementara penerbitan dan perpanjangan izin ini (2022). Persetujuan sejenis terbit lagi 2024–2026; konfirmasikan kebijakan terbaru ke KSOP/UPP.","Direktif A.402/AL.308/DJPL (2022)"),
+ ("Sedang","Keberatan pihak setempat","Penetapan sejenis di daerah lain diprotes koperasi TKBM dan asosiasi bongkar muat. Libatkan TKBM setempat sejak awal.","Pengalaman kasus 2025–2026"),
+ ("Cek","Hanya pengguna yang tercantum","Keputusan Dirjen menyebut pengguna yang diizinkan. Pengguna baru memerlukan penyesuaian persetujuan.","Pasal 11 ayat (2) huruf a angka 5")]):
+    pelabuhan_info.append(dict(id=f"K{k+1}", jenis="risiko", urut=k+1, judul=t, isi=d, ref=ref, tingkat=lvl))
+
+# --- Kalender v4: tema roadmap & rantai tenggat, termasuk Tersus kepentingan umum ---
+for _r in izin:
+    if _r["id"]=="I42":
+        _r.update(durasi=100, durasi_jenis="Estimasi", durasi_pihak="Perusahaan, KSOP/UPP & Ditjen Hubla",
+                  durasi_dasar="Perkiraan ± 5 bulan: penyiapan berkas ± 30 HK, peninjauan & rekomendasi KSOP/UPP ± 20 HK, verifikasi Tim Teknis Terpadu ± 25 HK, evaluasi Dirjen ≤ 10 HK (PM 52/2021 Pasal 11 ayat 3), cadangan bila berkas dikembalikan ≤ 30 HK (Pasal 11 ayat 4–6) dipakai sebagian. Hanya evaluasi Dirjen dan batas melengkapi berkas yang tertulis di regulasi.")
+_n = max(x["urut"] for x in kalender)
+for _id,_keg,_nil,_sat,_das in [
+  ("T16","Menandatangani perjanjian tarif serta hak & kewajiban dengan penyelenggara pelabuhan setelah persetujuan Tersus terbit",None,"segera",f"{PM52} Pasal 12 ayat (2)–(3)"),
+  ("T17","Mulai menyiapkan perpanjangan persetujuan Tersus untuk kepentingan umum (proses ± 5 bulan)",19,"bulan sejak terbit",f"{PM52} Pasal 11 ayat (8); estimasi lama proses"),
+  ("T18","Masa berlaku persetujuan Tersus untuk kepentingan umum berakhir (perpanjangan paling banyak 2 kali)",24,"bulan sejak terbit",f"{PM52} Pasal 11 ayat (8)")]:
+    _n += 1
+    kalender.append(dict(id=_id, kategori="Tenggat sejak peristiwa", kegiatan=_keg, nilai=_nil, satuan=_sat, bulan=None, tanggal=None,
+                         dasar=_das, urut=_n, bulan_akhir=None, tanggal_akhir=None))
+TEMA = {"K01":"Laporan berkala","K03":"Laporan berkala","K04":"Laporan berkala","K08":"Laporan berkala",
+        "K05":"RKAB","K07":"RKAB","K09":"RKAB","J1":"RKAB","J2":"RKAB","J3":"RKAB","K02":"Reklamasi","K06":"Reklamasi"}
+RANTAI = {"T01":("Setelah IUP OP atau perpanjangannya terbit",1),"T11":("Setelah IUP OP atau perpanjangannya terbit",2),
+          "T12":("Setelah IUP OP atau perpanjangannya terbit",3),"T02":("Setelah IUP OP atau perpanjangannya terbit",4),
+          "T05":("Setelah IUP OP atau perpanjangannya terbit",5),"T06":("Setelah IUP OP atau perpanjangannya terbit",6),
+          "T03":("Setelah IUP OP atau perpanjangannya terbit",7),
+          "T04":("Bila dokumen dikembalikan, ditolak, atau ada perubahan",1),"T13":("Bila dokumen dikembalikan, ditolak, atau ada perubahan",2),
+          "T07":("Bila dokumen dikembalikan, ditolak, atau ada perubahan",3),"T14":("Bila dokumen dikembalikan, ditolak, atau ada perubahan",4),
+          "T15":("Bila dokumen dikembalikan, ditolak, atau ada perubahan",5),
+          "T09":("Menjelang dan setelah IUP OP berakhir",1),"T10":("Menjelang dan setelah IUP OP berakhir",2),
+          "T16":("Setelah persetujuan Tersus untuk kepentingan umum terbit",1),"T17":("Setelah persetujuan Tersus untuk kepentingan umum terbit",2),
+          "T18":("Setelah persetujuan Tersus untuk kepentingan umum terbit",3)}
+for _r in kalender:
+    _r["tema"] = TEMA.get(_r["id"], "")
+    _c = RANTAI.get(_r["id"])
+    _r["rantai"] = _c[0] if _c else ""
+    _r["rantai_urut"] = _c[1] if _c else None
+    _r["kondisi_key"] = "terum,tersus_pengguna" if _r["id"] in ("T16","T17","T18") else ""
+
 izin_ids = {x["id"] for x in izin}
 kal_ids = {x["id"] for x in kalender}
 sank_ids = {x["id"] for x in sanksi}
@@ -996,7 +1130,7 @@ for x in izin:
     x.setdefault("kondisi_key", "")
 
 for name, data in [("izin",izin),("relasi",relasi),("sanksi",sanksi),("eskalasi",eskalasi),
-                   ("kalender",kalender),("syarat_rkab",syarat),("regulasi",regulasi),("tahap",tahap),("kondisi",kondisi),("dokumen_rkab",dokumen_rkab),("aspek_rkab",aspek_rkab),("permen17",permen17),("skenario_rkab",skenario_rkab)]:
+                   ("kalender",kalender),("syarat_rkab",syarat),("regulasi",regulasi),("tahap",tahap),("kondisi",kondisi),("dokumen_rkab",dokumen_rkab),("aspek_rkab",aspek_rkab),("permen17",permen17),("skenario_rkab",skenario_rkab),("dokumen_pelabuhan",dokumen_pelabuhan),("pelabuhan_info",pelabuhan_info)]:
     with open(os.path.join(OUT, f"{name}.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     print(name, len(data))

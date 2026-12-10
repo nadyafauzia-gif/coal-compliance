@@ -69,7 +69,7 @@
   "flags": "",
   "dasar_hukum": "UU Minerba Pasal 161",
   "izin_dipicu": "—",
-  "catatan": "Tidak perlu Tersus sendiri, tetapi pastikan izin operasi pelabuhan mitra berlaku dan kontrak sewa jelas."
+  "catatan": "Tidak perlu Tersus sendiri, tetapi pastikan izin operasi pelabuhan mitra berlaku dan kontrak sewa jelas. Bila pelabuhannya Tersus milik pihak lain, jawab juga pertanyaan Status pelabuhan muat."
  },
  {
   "id": "pesisir:laut",
@@ -334,5 +334,53 @@
   "dasar_hukum": "Permen ESDM 17/2025 Pasal 12 ayat (2) & 34",
   "izin_dipicu": "Perubahan RKAB sewaktu-waktu",
   "catatan": "Boleh diajukan sewaktu-waktu setelah perubahan studi kelayakan disetujui dan/atau perizinan K/L/Pemda selesai."
+ },
+ {
+  "id": "pelabuhan:tidak",
+  "grup": "pelabuhan",
+  "urut_grup": 2.5,
+  "pertanyaan": "Status pelabuhan muat",
+  "urut": 1,
+  "label": "Tidak memiliki pelabuhan; muat di pelabuhan umum",
+  "flags": "",
+  "dasar_hukum": "",
+  "izin_dipicu": "",
+  "catatan": "Tidak ada persetujuan Tersus yang perlu diurus. Pastikan kontrak dengan badan usaha pelabuhan jelas."
+ },
+ {
+  "id": "pelabuhan:sendiri",
+  "grup": "pelabuhan",
+  "urut_grup": 2.5,
+  "pertanyaan": "Status pelabuhan muat",
+  "urut": 2,
+  "label": "Tersus untuk kepentingan sendiri",
+  "flags": "jetty",
+  "dasar_hukum": "Permenhub PM 52/2021 Pasal 4 & 9 ayat (1)",
+  "izin_dipicu": "Tersus/TUKS",
+  "catatan": "Tersus hanya untuk usaha pokok perusahaan. Melayani pihak lain wajib persetujuan Dirjen Perhubungan Laut lebih dulu."
+ },
+ {
+  "id": "pelabuhan:terum",
+  "grup": "pelabuhan",
+  "urut_grup": 2.5,
+  "pertanyaan": "Status pelabuhan muat",
+  "urut": 3,
+  "label": "Tersus untuk kepentingan umum (juga melayani pihak lain)",
+  "flags": "jetty,terum",
+  "dasar_hukum": "Permenhub PM 52/2021 Pasal 9–12",
+  "izin_dipicu": "Tersus/TUKS; persetujuan Tersus untuk kepentingan umum",
+  "catatan": "Persetujuan bersifat sementara: paling lama 2 tahun, dapat diperpanjang paling banyak 2 kali."
+ },
+ {
+  "id": "pelabuhan:pengguna",
+  "grup": "pelabuhan",
+  "urut_grup": 2.5,
+  "pertanyaan": "Status pelabuhan muat",
+  "urut": 4,
+  "label": "Memakai Tersus milik pihak lain",
+  "flags": "tersus_pengguna",
+  "dasar_hukum": "Permenhub PM 52/2021 Pasal 9–12",
+  "izin_dipicu": "Persetujuan Tersus untuk kepentingan umum (dimiliki pengelola Tersus)",
+  "catatan": "Pengelola Tersus yang mengurus persetujuan; perusahaan menyiapkan dokumen calon pengguna dan harus tercantum dalam keputusan Dirjen."
  }
 ]

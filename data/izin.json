@@ -1132,5 +1132,32 @@
   "fungsi": "Perubahan reguler hanya 1 kali setahun, setelah laporan triwulan II dan paling lambat 31 Juli. Perubahan di luar jadwal hanya untuk keadaan Pasal 12. Evaluasi mengikuti tata waktu Pasal 13 (5 HK evaluasi, 2 HK perbaikan, maks 3×, 8 HK keputusan).",
   "konsekuensi": "Berkegiatan tidak sesuai RKAB yang disetujui melanggar Pasal 9 ayat (3) (sanksi Pasal 25); produksi melebihi RKAB dikenai Pasal 30.",
   "fase_nama": "Gerbang RKAB"
+ },
+ {
+  "status_awal": "Belum dicek",
+  "kondisi": "Jika Tersus perusahaan melayani pihak lain, atau perusahaan memakai Tersus milik pihak lain",
+  "kondisi_key": "terum,tersus_pengguna",
+  "tenggat": "",
+  "sanksi_ids": "S19",
+  "durasi": 100,
+  "durasi_satuan": "hari kerja",
+  "durasi_jenis": "Estimasi",
+  "durasi_pihak": "Perusahaan, KSOP/UPP & Ditjen Hubla",
+  "durasi_dasar": "Perkiraan ± 5 bulan: penyiapan berkas ± 30 HK, peninjauan & rekomendasi KSOP/UPP ± 20 HK, verifikasi Tim Teknis Terpadu ± 25 HK, evaluasi Dirjen ≤ 10 HK (PM 52/2021 Pasal 11 ayat 3), cadangan bila berkas dikembalikan ≤ 30 HK (Pasal 11 ayat 4–6) dipakai sebagian. Hanya evaluasi Dirjen dan batas melengkapi berkas yang tertulis di regulasi.",
+  "id": "I42",
+  "fase": "F7",
+  "urut": 5,
+  "nama": "Persetujuan penggunaan Tersus untuk sementara melayani kepentingan umum",
+  "singkat": "Tersus kepentingan umum",
+  "instansi": "Dirjen Perhubungan Laut (diajukan KSOP/UPP)",
+  "dasar_hukum": "Permenhub PM 52/2021 Pasal 9–12; PP 31/2021",
+  "sifat": "Kondisional",
+  "masa_berlaku": "Paling lama 2 tahun; perpanjangan paling banyak 2 kali",
+  "syarat_rkab": "Tidak langsung",
+  "tahap": "T4,T5,T6",
+  "dokumen": "Proposal 10 butir (Pasal 11 ayat 2 huruf a) | Berita acara verifikasi lapangan Tim Teknis Terpadu | Prosedur tetap pengoperasian | Rekomendasi keselamatan pelayaran KSOP/UPP | Legalitas dan rencana volume calon pengguna",
+  "fungsi": "Satu-satunya dasar agar Tersus boleh dipakai pihak lain. Daftar dokumen lengkap ada di menu Pelabuhan.",
+  "konsekuensi": "Tersus yang melayani pihak lain tanpa persetujuan dapat diperingatkan, dibekukan, lalu dicabut izinnya; pengguna kehilangan pelabuhan muat.",
+  "fase_nama": "Operasional & penjualan"
  }
 ]

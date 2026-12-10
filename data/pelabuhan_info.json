@@ -1,0 +1,110 @@
+[
+ {
+  "id": "A1",
+  "jenis": "alur",
+  "urut": 1,
+  "judul": "Penyiapan berkas",
+  "isi": "Pengelola menyusun proposal; calon pengguna melengkapi legalitas dan rencana volume",
+  "ref": "Permenhub PM 52/2021 Pasal 11 ayat (2)",
+  "tingkat": ""
+ },
+ {
+  "id": "A2",
+  "jenis": "alur",
+  "urut": 2,
+  "judul": "Permohonan ke KSOP/UPP",
+  "isi": "Peninjauan lapangan, berita acara, rekomendasi keselamatan pelayaran",
+  "ref": "Permenhub PM 52/2021 Pasal 9 ayat (4)",
+  "tingkat": ""
+ },
+ {
+  "id": "A3",
+  "jenis": "alur",
+  "urut": 3,
+  "judul": "KSOP/UPP mengajukan ke Dirjen",
+  "isi": "Pemohon resmi: penyelenggara pelabuhan terdekat",
+  "ref": "Permenhub PM 52/2021 Pasal 11 ayat (1)",
+  "tingkat": ""
+ },
+ {
+  "id": "A4",
+  "jenis": "alur",
+  "urut": 4,
+  "judul": "Verifikasi Tim Teknis Terpadu",
+  "isi": "Peninjauan bersama, berita acara terpadu",
+  "ref": "Permenhub PM 52/2021 Pasal 11 ayat (2) huruf b",
+  "tingkat": ""
+ },
+ {
+  "id": "A5",
+  "jenis": "alur",
+  "urut": 5,
+  "judul": "Evaluasi dan keputusan Dirjen",
+  "isi": "Paling lama 10 hari kerja sejak lengkap; kekurangan dilengkapi paling lama 30 hari kerja atau permohonan batal",
+  "ref": "Permenhub PM 52/2021 Pasal 11 ayat (3)–(6)",
+  "tingkat": ""
+ },
+ {
+  "id": "A6",
+  "jenis": "alur",
+  "urut": 6,
+  "judul": "Perjanjian tarif dan operasi",
+  "isi": "Berlaku paling lama 2 tahun, perpanjangan paling banyak 2 kali",
+  "ref": "Permenhub PM 52/2021 Pasal 11 ayat (8); Pasal 12",
+  "tingkat": ""
+ },
+ {
+  "id": "K1",
+  "jenis": "risiko",
+  "urut": 1,
+  "judul": "Izin Tersus bergantung pada usaha pokok pengelola",
+  "isi": "Bila kegiatan usaha pokok pengelola berhenti, Tersus dapat dianggap tidak lagi dioperasikan. Pastikan izin pengoperasian Tersus dan izin usaha pokok aktif.",
+  "ref": "Pasal 27–28",
+  "tingkat": "Tinggi"
+ },
+ {
+  "id": "K2",
+  "jenis": "risiko",
+  "urut": 2,
+  "judul": "Dipakai sebelum persetujuan terbit",
+  "isi": "Tersus yang melayani pihak lain tanpa persetujuan: peringatan tertulis 3 kali (masing-masing 30 hari kerja), pembekuan 30 hari kerja, lalu pencabutan izin Tersus.",
+  "ref": "Pasal 14",
+  "tingkat": "Tinggi"
+ },
+ {
+  "id": "K3",
+  "jenis": "risiko",
+  "urut": 3,
+  "judul": "Sifatnya sementara",
+  "isi": "Paling lama 2 tahun ditambah 2 kali perpanjangan. Untuk pemakaian jangka panjang, rencanakan jalur pelabuhan umum/konsesi sejak awal.",
+  "ref": "Pasal 11 ayat (8); Pasal 12 ayat (1)",
+  "tingkat": "Sedang"
+ },
+ {
+  "id": "K4",
+  "jenis": "risiko",
+  "urut": 4,
+  "judul": "Kebijakan penerbitan bisa diperketat",
+  "isi": "Ditjen Perhubungan Laut pernah menghentikan sementara penerbitan dan perpanjangan izin ini (2022). Persetujuan sejenis terbit lagi 2024–2026; konfirmasikan kebijakan terbaru ke KSOP/UPP.",
+  "ref": "Direktif A.402/AL.308/DJPL (2022)",
+  "tingkat": "Sedang"
+ },
+ {
+  "id": "K5",
+  "jenis": "risiko",
+  "urut": 5,
+  "judul": "Keberatan pihak setempat",
+  "isi": "Penetapan sejenis di daerah lain diprotes koperasi TKBM dan asosiasi bongkar muat. Libatkan TKBM setempat sejak awal.",
+  "ref": "Pengalaman kasus 2025–2026",
+  "tingkat": "Sedang"
+ },
+ {
+  "id": "K6",
+  "jenis": "risiko",
+  "urut": 6,
+  "judul": "Hanya pengguna yang tercantum",
+  "isi": "Keputusan Dirjen menyebut pengguna yang diizinkan. Pengguna baru memerlukan penyesuaian persetujuan.",
+  "ref": "Pasal 11 ayat (2) huruf a angka 5",
+  "tingkat": "Cek"
+ }
+]

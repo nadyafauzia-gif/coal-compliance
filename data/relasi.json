@@ -488,5 +488,19 @@
   "jenis": "turunan",
   "keterangan": "Kegiatan menimbulkan kewajiban laporan khusus bila terjadi kejadian (Pasal 20).",
   "id": "GO-I39"
+ },
+ {
+  "dari": "I32",
+  "ke": "I42",
+  "jenis": "prasyarat",
+  "keterangan": "Izin pengoperasian Tersus harus aktif sebelum Tersus boleh melayani kepentingan umum (Pasal 9 ayat 1).",
+  "id": "I32-I42"
+ },
+ {
+  "dari": "I42",
+  "ke": "GO",
+  "jenis": "prasyarat",
+  "keterangan": "Pemuatan untuk/di Tersus pihak lain baru boleh setelah persetujuan Dirjen terbit.",
+  "id": "I42-GO"
  }
 ]

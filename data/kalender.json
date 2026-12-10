@@ -10,7 +10,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 21",
   "urut": 0,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "Laporan berkala",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "K02",
@@ -23,7 +27,11 @@
   "dasar": "Kepmen ESDM 344.K/2025",
   "urut": 0,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "Reklamasi",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "K03",
@@ -36,7 +44,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 21",
   "urut": 0,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "Laporan berkala",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "K04",
@@ -49,7 +61,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 21",
   "urut": 0,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "Laporan berkala",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "K05",
@@ -62,7 +78,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 11",
   "urut": 0,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "RKAB",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "K06",
@@ -75,7 +95,11 @@
   "dasar": "Kepmen ESDM 344.K/2025",
   "urut": 0,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "Reklamasi",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "K07",
@@ -88,7 +112,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 4",
   "urut": 0,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "RKAB",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "K08",
@@ -101,7 +129,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 21",
   "urut": 0,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "Laporan berkala",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "K09",
@@ -114,7 +146,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 4",
   "urut": 0,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "RKAB",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "T01",
@@ -127,7 +163,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 4",
   "urut": 1,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Setelah IUP OP atau perpanjangannya terbit",
+  "rantai_urut": 1,
+  "kondisi_key": ""
  },
  {
   "id": "T02",
@@ -140,7 +180,11 @@
   "dasar": "Kepmen ESDM 344.K/2025",
   "urut": 2,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Setelah IUP OP atau perpanjangannya terbit",
+  "rantai_urut": 4,
+  "kondisi_key": ""
  },
  {
   "id": "T03",
@@ -153,7 +197,11 @@
   "dasar": "Kepmen ESDM 344.K/2025",
   "urut": 3,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Setelah IUP OP atau perpanjangannya terbit",
+  "rantai_urut": 7,
+  "kondisi_key": ""
  },
  {
   "id": "T04",
@@ -166,7 +214,11 @@
   "dasar": "Kepmen ESDM 344.K/2025",
   "urut": 4,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Bila dokumen dikembalikan, ditolak, atau ada perubahan",
+  "rantai_urut": 1,
+  "kondisi_key": ""
  },
  {
   "id": "T05",
@@ -179,7 +231,11 @@
   "dasar": "Kepmen ESDM 344.K/2025",
   "urut": 5,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Setelah IUP OP atau perpanjangannya terbit",
+  "rantai_urut": 5,
+  "kondisi_key": ""
  },
  {
   "id": "T06",
@@ -192,7 +248,11 @@
   "dasar": "Kepmen ESDM 344.K/2025",
   "urut": 6,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Setelah IUP OP atau perpanjangannya terbit",
+  "rantai_urut": 6,
+  "kondisi_key": ""
  },
  {
   "id": "T07",
@@ -205,7 +265,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 23",
   "urut": 7,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Bila dokumen dikembalikan, ditolak, atau ada perubahan",
+  "rantai_urut": 3,
+  "kondisi_key": ""
  },
  {
   "id": "T08",
@@ -218,7 +282,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (4)",
   "urut": 5,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "T09",
@@ -231,7 +299,11 @@
   "dasar": "Kepmen ESDM 344.K/2025",
   "urut": 9,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Menjelang dan setelah IUP OP berakhir",
+  "rantai_urut": 1,
+  "kondisi_key": ""
  },
  {
   "id": "T10",
@@ -244,7 +316,11 @@
   "dasar": "Kepmen ESDM 344.K/2025",
   "urut": 10,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Menjelang dan setelah IUP OP berakhir",
+  "rantai_urut": 2,
+  "kondisi_key": ""
  },
  {
   "id": "V1",
@@ -257,7 +333,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (2) jo Pasal 13 (perubahan RKAB)",
   "urut": 1,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "V2",
@@ -270,7 +350,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (3)–(4) jo Pasal 13 (perubahan RKAB)",
   "urut": 2,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "V3",
@@ -283,7 +367,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (5) jo Pasal 13 (perubahan RKAB)",
   "urut": 3,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "V4",
@@ -296,7 +384,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 6 ayat (6) jo Pasal 13 (perubahan RKAB)",
   "urut": 4,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "V5",
@@ -309,7 +401,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 7",
   "urut": 5,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "J1",
@@ -322,7 +418,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 11",
   "urut": 1,
   "bulan_akhir": 7,
-  "tanggal_akhir": 31
+  "tanggal_akhir": 31,
+  "tema": "RKAB",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "J2",
@@ -335,7 +435,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 4 ayat (1) huruf b",
   "urut": 2,
   "bulan_akhir": 11,
-  "tanggal_akhir": 15
+  "tanggal_akhir": 15,
+  "tema": "RKAB",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "J3",
@@ -348,7 +452,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 4 ayat (2)",
   "urut": 3,
   "bulan_akhir": 12,
-  "tanggal_akhir": 31
+  "tanggal_akhir": 31,
+  "tema": "RKAB",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "T11",
@@ -361,7 +469,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 4 ayat (2)",
   "urut": 11,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Setelah IUP OP atau perpanjangannya terbit",
+  "rantai_urut": 2,
+  "kondisi_key": ""
  },
  {
   "id": "T12",
@@ -374,7 +486,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 10",
   "urut": 12,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Setelah IUP OP atau perpanjangannya terbit",
+  "rantai_urut": 3,
+  "kondisi_key": ""
  },
  {
   "id": "T13",
@@ -387,7 +503,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 7",
   "urut": 13,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Bila dokumen dikembalikan, ditolak, atau ada perubahan",
+  "rantai_urut": 2,
+  "kondisi_key": ""
  },
  {
   "id": "T14",
@@ -400,7 +520,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 32",
   "urut": 14,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Bila dokumen dikembalikan, ditolak, atau ada perubahan",
+  "rantai_urut": 4,
+  "kondisi_key": ""
  },
  {
   "id": "T15",
@@ -413,7 +537,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 34",
   "urut": 15,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Bila dokumen dikembalikan, ditolak, atau ada perubahan",
+  "rantai_urut": 5,
+  "kondisi_key": ""
  },
  {
   "id": "L1",
@@ -426,7 +554,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (1)",
   "urut": 1,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "L2",
@@ -439,7 +571,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (1)",
   "urut": 2,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "L3",
@@ -452,7 +588,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (2)",
   "urut": 3,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "L4",
@@ -465,7 +605,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (3)",
   "urut": 4,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "L6",
@@ -478,7 +622,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (5)",
   "urut": 6,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "L7",
@@ -491,7 +639,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 22 ayat (6)",
   "urut": 7,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "S1",
@@ -504,7 +656,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 26",
   "urut": 1,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "S2",
@@ -517,7 +673,11 @@
   "dasar": "Permen ESDM 17/2025 Pasal 27",
   "urut": 2,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
  },
  {
   "id": "S3",
@@ -530,6 +690,61 @@
   "dasar": "Permen ESDM 17/2025 Pasal 30",
   "urut": 3,
   "bulan_akhir": null,
-  "tanggal_akhir": null
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "",
+  "rantai_urut": null,
+  "kondisi_key": ""
+ },
+ {
+  "id": "T16",
+  "kategori": "Tenggat sejak peristiwa",
+  "kegiatan": "Menandatangani perjanjian tarif serta hak & kewajiban dengan penyelenggara pelabuhan setelah persetujuan Tersus terbit",
+  "nilai": null,
+  "satuan": "segera",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permenhub PM 52/2021 Pasal 12 ayat (2)–(3)",
+  "urut": 16,
+  "bulan_akhir": null,
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Setelah persetujuan Tersus untuk kepentingan umum terbit",
+  "rantai_urut": 1,
+  "kondisi_key": "terum,tersus_pengguna"
+ },
+ {
+  "id": "T17",
+  "kategori": "Tenggat sejak peristiwa",
+  "kegiatan": "Mulai menyiapkan perpanjangan persetujuan Tersus untuk kepentingan umum (proses ± 5 bulan)",
+  "nilai": 19,
+  "satuan": "bulan sejak terbit",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permenhub PM 52/2021 Pasal 11 ayat (8); estimasi lama proses",
+  "urut": 17,
+  "bulan_akhir": null,
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Setelah persetujuan Tersus untuk kepentingan umum terbit",
+  "rantai_urut": 2,
+  "kondisi_key": "terum,tersus_pengguna"
+ },
+ {
+  "id": "T18",
+  "kategori": "Tenggat sejak peristiwa",
+  "kegiatan": "Masa berlaku persetujuan Tersus untuk kepentingan umum berakhir (perpanjangan paling banyak 2 kali)",
+  "nilai": 24,
+  "satuan": "bulan sejak terbit",
+  "bulan": null,
+  "tanggal": null,
+  "dasar": "Permenhub PM 52/2021 Pasal 11 ayat (8)",
+  "urut": 18,
+  "bulan_akhir": null,
+  "tanggal_akhir": null,
+  "tema": "",
+  "rantai": "Setelah persetujuan Tersus untuk kepentingan umum terbit",
+  "rantai_urut": 3,
+  "kondisi_key": "terum,tersus_pengguna"
  }
 ]

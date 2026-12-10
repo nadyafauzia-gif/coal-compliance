@@ -7,7 +7,7 @@
 <meta name="description" content="Dashboard edukatif kepatuhan perizinan pertambangan batubara: checklist izin per tahap kegiatan, dokumen RKAB, timeline pengurusan, keterkaitan izin, dan konsekuensi hukum.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1e1d'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='%23faf9f5' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -47,6 +47,8 @@ div.dash-skeleton::after,section.dash-skeleton::after{width:100%;height:100%;top
 </head>
 <body>
 <div id="dash-root">
+<style>@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");</style>
+
 <style>
 .cx{font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1280px;margin-inline:auto;}
 .cx *{box-sizing:border-box;}
@@ -613,20 +615,236 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
 .cx-btn-primary,.cx-btn-ghost{min-height:42px;padding:0 16px;border-radius:12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;}
 .cx-btn-primary{flex:1;border:0;background:var(--color-ok);color:var(--color-bg);}
 .cx-btn-ghost{border:1px solid var(--cx-line);background:var(--color-panel);color:var(--color-fg);}
+/* ================= v4: Soft & Friendly ================= */
+.cx-soft{--sf-r:22px;--sf-tint:30%;--sf-dark:#1C1C1E;--sf-on-dark:#FFFFFF;
+  --sf-card:color-mix(in srgb,var(--color-panel) 80%,transparent);--sf-solid:var(--color-panel);
+  --sf-edge:color-mix(in srgb,var(--color-panel) 92%,transparent);
+  --sf-shadow:0 14px 34px rgba(40,64,90,.09),0 1px 2px rgba(40,64,90,.05);
+  --sf-btn-shadow:0 6px 16px rgba(40,64,90,.11),0 1px 2px rgba(40,64,90,.07);
+  --cx-r:var(--sf-r);--cx-r-sm:16px;--cx-shadow:var(--sf-shadow);
+  font-family:"Outfit",var(--font-anthropic-sans);max-width:none;
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.4vw,32px);align-items:start;
+  padding:clamp(12px,2.2vw,28px);border-radius:28px;min-height:min(100vh,1200px);
+  background:radial-gradient(900px 620px at 92% -6%,color-mix(in srgb,#9CC6EE var(--sf-tint),var(--color-bg)) 0%,transparent 62%),
+    radial-gradient(820px 620px at -6% 104%,color-mix(in srgb,#A6DCC3 var(--sf-tint),var(--color-bg)) 0%,transparent 58%),var(--color-bg);}
+.cx-soft[data-theme="light"]{--color-fg:#1F2430;--color-fg-muted:#596070;--color-bg:#F2F5F8;--color-panel:#FFFFFF;--color-border-line:#E2E7ED;--color-ok:#1E7A4A;--color-warn:#9A5B00;--color-bad:#B42318;color-scheme:light;}
+.cx-soft[data-theme="dark"]{--color-fg:#E9EBF0;--color-fg-muted:#A4AAB7;--color-bg:#13161C;--color-panel:#1D2129;--color-border-line:#2E343F;--color-ok:#5CC28F;--color-warn:#E3A552;--color-bad:#F07A6F;color-scheme:dark;
+  --sf-tint:10%;--sf-dark:#F2F3F5;--sf-on-dark:#15171C;--sf-edge:color-mix(in srgb,#FFFFFF 8%,transparent);
+  --sf-shadow:0 14px 34px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--sf-btn-shadow:0 6px 16px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);}
+@media (prefers-color-scheme:dark){.cx-soft:not([data-theme="light"]){--sf-tint:10%;--sf-dark:#F2F3F5;--sf-on-dark:#15171C;--sf-edge:color-mix(in srgb,#FFFFFF 8%,transparent);
+  --sf-shadow:0 14px 34px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);--sf-btn-shadow:0 6px 16px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);}}
+.cx-soft .cx-main{min-width:0;display:grid;gap:0;align-content:start;}
+/* rail */
+.cx-rail{position:sticky;top:16px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:7;}
+.cx-rail-logo{width:52px;height:52px;border-radius:16px;background:var(--sf-dark);color:var(--sf-on-dark);display:grid;place-items:center;margin-bottom:18px;box-shadow:0 10px 24px rgba(28,28,30,.22);}
+.cx-rail .cx-tabs{display:flex;flex-direction:column;gap:10px;background:none;border:0;padding:0;width:auto;max-width:none;position:static;margin:0;border-radius:0;}
+.cx-rail .cx-tab,.cx-railbtn{position:relative;width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:16px;background:var(--sf-card);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);color:var(--color-fg);cursor:pointer;font:inherit;transition:transform .15s,background .15s,box-shadow .15s;}
+.cx-rail .cx-tab:hover,.cx-railbtn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(40,64,90,.15),0 1px 2px rgba(40,64,90,.08);}
+.cx-rail .cx-tab svg{opacity:1;}
+.cx-rail .cx-tab[aria-selected="true"],.cx-railbtn[aria-pressed="true"]{background:var(--sf-dark);color:var(--sf-on-dark);border-color:var(--sf-dark);box-shadow:0 10px 24px rgba(28,28,30,.25);}
+.cx-rail .cx-tab span,.cx-rail .cx-tab[aria-selected="true"] span{display:block;position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:var(--sf-dark);color:var(--sf-on-dark);padding:6px 11px;border-radius:10px;font-size:12.5px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;box-shadow:var(--sf-btn-shadow);}
+.cx-rail .cx-tab:hover span,.cx-rail .cx-tab:focus-visible span{opacity:1;}
+.cx-rail-foot{margin-top:26px;display:flex;flex-direction:column;gap:10px;}
+@media (max-width:760px){
+  .cx-soft{grid-template-columns:1fr;padding:10px;border-radius:22px;}
+  .cx-rail{top:0;flex-direction:row;overflow-x:auto;padding:8px;gap:8px;background:var(--sf-card);border:1px solid var(--sf-edge);border-radius:20px;box-shadow:var(--sf-shadow);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
+  .cx-rail-logo{display:none;}
+  .cx-rail .cx-tabs{flex-direction:row;gap:8px;}
+  .cx-rail .cx-tab,.cx-railbtn{flex:none;width:44px;height:44px;}
+  .cx-rail .cx-tab span{display:none!important;}
+  .cx-rail-foot{margin:0 0 0 auto;flex-direction:row;padding-left:8px;}
+}
+/* top bar */
+.cx-topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 18px;margin:4px 0 16px;}
+.cx-top-l{display:grid;gap:2px;min-width:0;}
+.cx-soft .cx-eyebrow{font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--color-fg-muted);}
+.cx-pagetitle{margin:0;font-size:clamp(2rem,4.2vw,2.9rem);font-weight:500;letter-spacing:-.03em;line-height:1.05;}
+.cx-top-r{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.cx-profpill{min-height:48px;display:inline-flex;align-items:center;gap:10px;padding:5px 6px 5px 16px;border-radius:999px;background:var(--sf-card);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);color:var(--color-fg);font:inherit;font-size:13.5px;cursor:pointer;max-width:100%;}
+.cx-profpill b{font-weight:600;}
+.cx-profpill .go{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--sf-dark);color:var(--sf-on-dark);font-weight:600;font-size:13px;box-shadow:0 6px 14px rgba(28,28,30,.22);white-space:nowrap;}
+.cx-roundbtn{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--sf-card);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);color:var(--color-fg);cursor:pointer;}
+.cx-roundbtn:hover,.cx-profpill:hover{box-shadow:0 10px 22px rgba(40,64,90,.15),0 1px 2px rgba(40,64,90,.08);}
+.cx-notif-dot{position:absolute;top:11px;right:12px;width:9px;height:9px;border-radius:50%;background:#E5484D;border:2px solid var(--color-panel);}
+.cx-notif-dot[hidden]{display:none;}
+.cx-subbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.cx-subtabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:6px;border-radius:26px;background:var(--sf-card);border:1px solid var(--sf-edge);box-shadow:var(--sf-shadow);}
+.cx-subtabs:empty{display:none;}
+.cx-subtab{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--color-fg-muted);font:inherit;font-size:14px;font-weight:500;cursor:pointer;}
+.cx-subtab:hover{color:var(--color-fg);}
+.cx-subtab[aria-selected="true"]{background:var(--sf-dark);color:var(--sf-on-dark);font-weight:600;box-shadow:0 6px 16px rgba(28,28,30,.25);}
+.cx-soft .cx-statusbar{font-size:12.5px;}
+.cx-subhide,.cx-portoff{display:none!important;}
+.cx-subgrp{display:grid;gap:var(--cds-gap-md);min-width:0;}
+.cx-grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));align-items:start;}
+/* surfaces */
+.cx-soft .cx-card,.cx-soft .cx-setup-step,.cx-soft .cx-stat,.cx-soft .cx-live-card{background:var(--sf-card);border:1px solid var(--sf-edge);border-radius:var(--sf-r);box-shadow:var(--sf-shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.cx-soft .cx-hero-main,.cx-soft .cx-live-hero{border-radius:var(--sf-r);background:var(--sf-dark);color:var(--sf-on-dark);box-shadow:0 18px 38px rgba(28,28,30,.25);}
+.cx-soft .cx-sec-title{font-size:1.08rem;font-weight:600;}
+.cx-soft .cx-prof-lede{margin:0 0 4px;max-width:72ch;}
+/* controls with shadow */
+.cx-soft .cx-btn,.cx-soft .cx-qchip,.cx-soft .cx-btn-ghost{border-radius:999px;border:1px solid var(--sf-edge);background:var(--sf-solid);box-shadow:var(--sf-btn-shadow);transition:box-shadow .15s,transform .15s;}
+.cx-soft .cx-btn:hover,.cx-soft .cx-qchip:hover,.cx-soft .cx-btn-ghost:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(40,64,90,.15),0 1px 2px rgba(40,64,90,.08);}
+.cx-soft .cx-select,.cx-soft .cx-input{border-radius:14px;border:1px solid var(--sf-edge);background-color:var(--sf-solid);box-shadow:var(--sf-btn-shadow);}
+.cx-soft .cx-st{box-shadow:var(--sf-btn-shadow);}
+.cx-soft .cx-btn-primary{background:var(--sf-dark);color:var(--sf-on-dark);box-shadow:0 8px 20px rgba(28,28,30,.25);}
+.cx-soft .cx-seg{background:color-mix(in srgb,var(--color-fg) 5%,transparent);border-radius:16px;}
+.cx-soft .cx-seg button[aria-checked="true"]{background:var(--sf-dark);color:var(--sf-on-dark);box-shadow:0 6px 14px rgba(28,28,30,.22);}
+.cx-soft .cx-qchip[aria-pressed="true"]{background:var(--sf-dark);color:var(--sf-on-dark);border-color:var(--sf-dark);}
+.cx-soft .cx-node .o{box-shadow:var(--sf-btn-shadow);}
+.cx-soft .cx-node.on .o{background:var(--sf-dark);border-color:var(--sf-dark);color:var(--sf-on-dark);box-shadow:0 0 0 5px color-mix(in srgb,var(--sf-dark) 14%,transparent),0 10px 22px rgba(28,28,30,.22);}
+.cx-soft .cx-tablebox{border-radius:16px;border-color:var(--sf-edge);background:var(--sf-solid);}
+/* pelabuhan */
+.cx-pmodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:10px;}
+.cx-pmode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px 16px;border-radius:18px;border:2px solid transparent;background:var(--sf-solid);box-shadow:var(--sf-btn-shadow);cursor:pointer;color:var(--color-fg);font:inherit;}
+.cx-pmode .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--color-fg) 6%,transparent);color:var(--color-fg-muted);}
+.cx-pmode b{font-size:14px;font-weight:600;}.cx-pmode small{font-size:12.5px;color:var(--color-fg-muted);line-height:1.4;}
+.cx-pmode[aria-checked="true"]{border-color:var(--sf-dark);}
+.cx-pmode[aria-checked="true"] .ic{background:var(--sf-dark);color:var(--sf-on-dark);}
+.cx-pempty{text-align:center;display:grid;justify-items:center;gap:8px;padding:36px 20px;}
+.cx-pkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:14px;}
+.cx-pk{border-radius:var(--sf-r);padding:18px 20px;display:grid;gap:6px;align-content:start;box-shadow:var(--sf-shadow);border:1px solid var(--sf-edge);}
+.cx-pk .l{font-size:13.5px;font-weight:500;}.cx-pk .v{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;}.cx-pk .s{font-size:12.5px;opacity:.85;}
+.cx-pk.k1{background:color-mix(in srgb,#8B87E8 18%,var(--color-panel));}
+.cx-pk.k2{background:color-mix(in srgb,#E8A23A 18%,var(--color-panel));}
+.cx-pk.k3{background:color-mix(in srgb,#2E9D62 16%,var(--color-panel));}
+.cx-pk .bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--color-panel) 70%,transparent);overflow:hidden;}
+.cx-pk .bar i{display:block;height:100%;border-radius:4px;background:var(--sf-dark);}
+.cx-pgrp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.cx-pchip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--sf-edge);background:var(--sf-solid);box-shadow:var(--sf-btn-shadow);color:var(--color-fg);font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;}
+.cx-pchip[aria-pressed="true"]{background:var(--sf-dark);color:var(--sf-on-dark);border-color:var(--sf-dark);}
+.cx-pchip .c{opacity:.7;margin-left:4px;font-size:12px;}
+.cx-plist{display:grid;gap:10px;}
+.cx-prow{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:18px;background:var(--sf-solid);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);}
+.cx-prow .no{width:34px;height:34px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--color-fg) 6%,transparent);}
+.cx-prow .tx{flex:1;min-width:0;display:grid;gap:3px;}
+.cx-prow .t{font-size:14.5px;font-weight:600;}.cx-prow .m{font-size:12.5px;color:var(--color-fg-muted);}.cx-prow .n{font-size:12.5px;color:var(--color-warn);}
+.cx-pst{flex:none;min-height:32px;padding:0 14px;border-radius:999px;border:0;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:var(--sf-btn-shadow);white-space:nowrap;}
+.cx-pst[data-st="Belum"]{background:color-mix(in srgb,var(--color-bad) 14%,var(--color-panel));color:var(--color-bad);}
+.cx-pst[data-st="Proses"]{background:color-mix(in srgb,var(--color-warn) 16%,var(--color-panel));color:var(--color-warn);}
+.cx-pst[data-st="Ada"]{background:color-mix(in srgb,var(--color-ok) 15%,var(--color-panel));color:var(--color-ok);}
+.cx-pst[data-st="Tidak berlaku"]{background:color-mix(in srgb,var(--color-fg) 7%,var(--color-panel));color:var(--color-fg-muted);}
+.cx-ptag{font-size:11px;font-weight:700;color:var(--color-fg-muted);background:color-mix(in srgb,var(--color-fg) 6%,transparent);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px;}
+.cx-pflow{list-style:none;margin:0;padding:0;display:grid;}
+.cx-pflow li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;}
+.cx-pflow .d{display:flex;flex-direction:column;align-items:center;}
+.cx-pflow .d b{width:32px;height:32px;border-radius:12px;display:grid;place-items:center;font-size:13px;background:color-mix(in srgb,var(--color-fg) 7%,transparent);box-shadow:var(--sf-btn-shadow);}
+.cx-pflow li:first-child .d b{background:var(--sf-dark);color:var(--sf-on-dark);}
+.cx-pflow .d i{flex:1;width:2px;margin:4px 0;background:color-mix(in srgb,var(--color-fg) 10%,transparent);}
+.cx-pflow li:last-child .d i{background:transparent;}
+.cx-pflow .c{display:grid;gap:3px;padding-bottom:20px;}.cx-pflow .c b{font-size:15.5px;font-weight:600;}.cx-pflow .c span{font-size:13.5px;line-height:1.5;}.cx-pflow .c small{font-size:12px;color:var(--color-fg-muted);}
+.cx-prisk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:12px;}
+.cx-prk{display:grid;gap:6px;padding:16px 18px;border-radius:18px;background:var(--sf-solid);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);align-content:start;}
+.cx-prk .lv{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;}
+.cx-prk .lv[data-lv="Tinggi"]{background:color-mix(in srgb,var(--color-bad) 14%,var(--color-panel));color:var(--color-bad);}
+.cx-prk .lv[data-lv="Sedang"]{background:color-mix(in srgb,var(--color-warn) 16%,var(--color-panel));color:var(--color-warn);}
+.cx-prk .lv[data-lv="Cek"]{background:color-mix(in srgb,var(--color-fg) 7%,var(--color-panel));color:var(--color-fg-muted);}
+.cx-prk b{font-size:15px;font-weight:600;}.cx-prk span{font-size:13.5px;line-height:1.5;}.cx-prk small{font-size:12px;color:var(--color-fg-muted);}
+/* v4b: roadmap, ikhtisar pastel, checklist, latar */
+.cx-soft{--sf-tint:52%;}
+.cx-soft{background:radial-gradient(1100px 700px at 95% -8%,color-mix(in srgb,#9CC6EE var(--sf-tint),var(--color-bg)) 0%,transparent 64%),
+  radial-gradient(900px 700px at -8% 108%,color-mix(in srgb,#A6DCC3 var(--sf-tint),var(--color-bg)) 0%,transparent 60%),
+  radial-gradient(700px 500px at 45% 40%,color-mix(in srgb,#E9E4FA calc(var(--sf-tint) * .6),var(--color-bg)) 0%,transparent 70%),var(--color-bg);}
+.cx-soft .cx-hero-main{--color-bg:var(--color-fg);background:color-mix(in srgb,#8B87E8 20%,var(--color-panel));color:var(--color-fg);box-shadow:var(--sf-shadow);border:1px solid var(--sf-edge);}
+.cx-soft .cx-hero-main .d{font-family:inherit;font-weight:700;letter-spacing:-.02em;}
+.cx-soft .cx-hero-stats .cx-stat:nth-child(1){background:color-mix(in srgb,#2E9D62 14%,var(--color-panel));}
+.cx-soft .cx-hero-stats .cx-stat:nth-child(2){background:color-mix(in srgb,#E8A23A 16%,var(--color-panel));}
+.cx-soft .cx-hero-stats .cx-stat:nth-child(3){background:color-mix(in srgb,#3B82C4 13%,var(--color-panel));}
+.cx-soft .cx-hero-stats .cx-stat:nth-child(4){background:color-mix(in srgb,#E5484D 12%,var(--color-panel));}
+.cx-soft #checklist .cx-split{grid-template-columns:minmax(0,1fr) minmax(280px,340px);}
+@media (max-width:1320px){.cx-soft #checklist .cx-split{grid-template-columns:1fr;}.cx-soft .cx-table .col-masa{display:none;}}
+.cx-soft .cx-table td:last-child,.cx-soft .cx-table th:last-child{white-space:nowrap;}
+.cx-soft .cx-dl{gap:10px;}
+.cx-soft .cx-dl-row{border:1px solid var(--sf-edge);border-radius:18px;background:var(--sf-solid);box-shadow:var(--sf-btn-shadow);padding:12px 16px;}
+.cx-soft .cx-dl-row .v{font-family:inherit;font-weight:700;}
+.cx-rm-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;}
+.cx-rm-yr{display:flex;align-items:center;gap:10px;}.cx-rm-yr b{font-size:17px;font-weight:600;}
+.cx-rm-yr .cx-btn{width:36px;height:36px;padding:0;font-size:18px;line-height:1;}
+.cx-rm-next{font-size:13px;background:color-mix(in srgb,#E8A23A 16%,var(--color-panel));color:var(--color-fg);border-radius:999px;padding:7px 14px;box-shadow:var(--sf-btn-shadow);}
+.cx-rm-scroll{overflow-x:auto;padding-bottom:4px;}
+.cx-rm{min-width:860px;display:grid;gap:10px;}
+.cx-rm-lane{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:center;}
+.cx-rm-name{display:flex;align-items:center;gap:10px;}.cx-rm-name b{font-size:14px;font-weight:600;}
+.cx-rm-name .ic{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;box-shadow:var(--sf-btn-shadow);}
+.cx-rm-mrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:12px;font-weight:600;color:var(--color-fg-muted);}
+.cx-rm-mrow span{padding-left:4px;border-left:1px solid var(--cx-line);}
+.cx-rm-track{position:relative;border-radius:18px;background:color-mix(in srgb,var(--color-fg) 4%,transparent);box-shadow:inset 0 1px 3px rgba(40,64,90,.07);}
+.cx-rm-today{position:absolute;top:6px;bottom:6px;width:2px;margin-left:-1px;border-radius:1px;background:#E5484D;opacity:.75;}
+.cx-rm-bar{position:absolute;height:26px;border-radius:999px;display:flex;align-items:center;padding:0 10px;box-sizing:border-box;overflow:hidden;font-size:11.5px;font-weight:600;color:#fff;box-shadow:0 6px 14px rgba(40,64,90,.16);}
+.cx-rm-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cx-rm-pin{position:absolute;display:flex;align-items:center;gap:6px;transform:translateX(-8px);height:26px;font-size:11.5px;font-weight:600;white-space:nowrap;color:var(--color-fg);}
+.cx-rm-pin i{width:15px;height:15px;flex:none;border-radius:50%;border:3px solid var(--color-panel);box-shadow:0 3px 8px rgba(40,64,90,.28);}
+.cx-rm-hint{position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;font-size:12.5px;color:var(--color-fg-muted);}
+.cx-rm .l0.ic{background:color-mix(in srgb,var(--color-fg) 8%,var(--color-panel));color:var(--color-fg);}
+.cx-rm .l1.ic{background:color-mix(in srgb,#3B82C4 15%,var(--color-panel));color:#2563A8;}
+.cx-rm .l2.ic{background:color-mix(in srgb,#2E9D62 15%,var(--color-panel));color:#1E6B42;}
+.cx-rm .l3.ic{background:color-mix(in srgb,#7C6FE0 16%,var(--color-panel));color:#4B47C9;}
+.cx-rm-bar.l0{background:var(--sf-dark);color:var(--sf-on-dark);}.cx-rm-bar.l0.muted{background:#B8BEC8;color:#1F2430;}
+.cx-rm-bar.l3{background:#7C6FE0;}
+.cx-rm-bar.l0:first-of-type{}
+.cx-rm-pin.l0 i{background:var(--sf-dark);}.cx-rm-pin.l1 i{background:#3B82C4;}.cx-rm-pin.l2 i{background:#2E9D62;}.cx-rm-pin.l3 i{background:#E5484D;}
+.cx-rm-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:10px;margin-top:16px;}
+.cx-rm-li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--sf-solid);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);}
+.cx-rm-li .d{flex:none;min-width:54px;text-align:center;font-size:12px;font-weight:700;padding:5px 8px;border-radius:10px;}
+.cx-rm-li .d.l0{background:color-mix(in srgb,var(--color-fg) 9%,var(--color-panel));}.cx-rm-li .d.l1{background:color-mix(in srgb,#3B82C4 15%,var(--color-panel));color:#2563A8;}
+.cx-rm-li .d.l2{background:color-mix(in srgb,#2E9D62 15%,var(--color-panel));color:#1E6B42;}.cx-rm-li .d.l3{background:color-mix(in srgb,#7C6FE0 16%,var(--color-panel));color:#4B47C9;}
+.cx-rm-li b{display:block;font-size:13.5px;font-weight:600;line-height:1.35;}.cx-rm-li small{font-size:12px;color:var(--color-fg-muted);}
+.cx-chain{display:grid;gap:10px;}
+.cx-chain + .cx-chain{margin-top:18px;}
+.cx-chain-h{margin:0;font-size:15.5px;font-weight:600;}
+.cx-chain-row{display:flex;overflow-x:auto;padding:4px 2px 10px;}
+.cx-chain-step{display:flex;align-items:stretch;flex:1 0 210px;}
+.cx-chain-card{flex:1;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:18px;background:var(--sf-solid);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);}
+.cx-chain-card b{font-size:13.5px;font-weight:600;line-height:1.35;}.cx-chain-card small{font-size:12px;color:var(--color-fg-muted);}
+.cx-chain-when{align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--color-fg) 7%,var(--color-panel));}
+.cx-chain-when.first{background:var(--sf-dark);color:var(--sf-on-dark);}
+.cx-chain-date{align-self:flex-start;font-size:12px;font-weight:600;color:#4B47C9;background:color-mix(in srgb,#7C6FE0 14%,var(--color-panel));padding:3px 9px;border-radius:999px;}
+.cx-chain-gap{flex:none;width:12px;}
+.cx-chain-arrow{flex:none;width:30px;display:grid;place-items:center;color:var(--color-fg-muted);}
+.cx-rm-out{position:absolute;height:26px;display:flex;align-items:center;font-size:11.5px;font-weight:600;white-space:nowrap;color:var(--color-fg);}
+.cx-pdate{display:grid;gap:4px;margin-top:6px;font-size:12.5px;}.cx-pdate .cx-input{padding:7px 10px;font-size:13.5px;}.cx-pdate small{font-size:12px;}
 </style>
 
-<div class="cx">
-  <header class="cx-app" id="top">
-    <div class="cx-brand">
-      <span class="cx-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <div>
-        <div class="cx-eyebrow">Compliance · Pertambangan batubara</div>
-        <h1 class="cx-title">Compliance Perizinan Tambang Batubara</h1>
-      </div>
+<div class="cx cx-soft" id="cx-app">
+  <nav class="cx-rail" aria-label="Menu dashboard">
+    <span class="cx-rail-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <div class="cx-tabs" role="tablist" aria-orientation="vertical" aria-label="Bagian dashboard">
+      <button class="cx-tab" role="tab" id="tab-ringkasan" data-page="ringkasan" title="Ringkasan" aria-label="Ringkasan" aria-selected="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Ringkasan</span></button>
+      <button class="cx-tab" role="tab" id="tab-profil-kegiatan" data-page="profil-kegiatan" aria-selected="false" title="Profil kegiatan" aria-label="Profil kegiatan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Profil kegiatan</span></button>
+      <button class="cx-tab" role="tab" id="tab-checklist" data-page="checklist" title="Checklist izin" aria-label="Checklist izin" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg><span>Checklist izin</span></button>
+      <button class="cx-tab" role="tab" id="tab-timeline" data-page="timeline" title="Timeline" aria-label="Timeline" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M7 12h11M5 18h7"/><circle cx="4" cy="6" r=".5"/></svg><span>Timeline</span></button>
+      <button class="cx-tab" role="tab" id="tab-peta" data-page="peta" title="Keterkaitan" aria-label="Keterkaitan" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8.5M16 7.5l-3 8.5M8.5 6h7"/></svg><span>Keterkaitan</span></button>
+      <button class="cx-tab" role="tab" id="tab-rkab" data-page="rkab" title="Dokumen RKAB" aria-label="Dokumen RKAB" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>Dokumen RKAB</span></button>
+      <button class="cx-tab" role="tab" id="tab-pelabuhan" data-page="pelabuhan" aria-selected="false" title="Pelabuhan" aria-label="Pelabuhan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M12 3v10M8 8h8"/></svg><span>Pelabuhan</span></button>
+      <button class="cx-tab" role="tab" id="tab-kalender" data-page="kalender" title="Kalender" aria-label="Kalender" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Kalender</span></button>
+      <button class="cx-tab" role="tab" id="tab-permen17" data-page="permen17" title="Permen 17" aria-label="Permen 17" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Permen 17</span></button>
+      <button class="cx-tab" role="tab" id="tab-regulasi" data-page="regulasi" title="Regulasi" aria-label="Regulasi" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14M5 8l-2.5 6a3 3 0 005 0zM19 8l-2.5 6a3 3 0 005 0zM8 21h8"/></svg><span>Regulasi</span></button>
     </div>
-    <p class="cx-lede">Pilih tahap kegiatan dan jawab beberapa pertanyaan singkat. Dashboard menunjukkan izin yang harus dilengkapi, risikonya bila belum ada, dan kapan Anda realistis siap memulai.</p>
-  </header>
+    <div class="cx-rail-foot" role="group" aria-label="Tema tampilan">
+      <button class="cx-railbtn" type="button" id="theme-light" aria-pressed="true" title="Tema terang" aria-label="Tema terang"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="cx-railbtn" type="button" id="theme-dark" aria-pressed="false" title="Tema gelap" aria-label="Tema gelap"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </nav>
+  <div class="cx-main">
+    <header class="cx-topbar" id="cx-top">
+      <div class="cx-top-l">
+        <span class="cx-eyebrow" id="page-eyebrow">Compliance perizinan tambang batubara</span>
+        <h1 class="cx-pagetitle" id="page-title">Ringkasan</h1>
+      </div>
+      <div class="cx-top-r">
+        <button class="cx-profpill" type="button" id="prof-pill" data-source="tahap"></button>
+        <button class="cx-roundbtn" type="button" id="btn-search" title="Cari izin" aria-label="Cari izin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></button>
+        <button class="cx-roundbtn" type="button" id="btn-notif" title="Tenggat & kalender" aria-label="Tenggat dan kalender"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span class="cx-notif-dot" id="notif-dot" hidden></span></button>
+      </div>
+    </header>
+    <div class="cx-subbar">
+      <div class="cx-subtabs" id="subtabs" role="tablist" aria-label="Bagian halaman"></div>
+      <div class="cx-statusbar" id="statusbar" data-source="izin tahap"></div>
+    </div>
 
+  <!-- PROFIL -->
+  <section class="cx-page" id="profil-kegiatan" role="tabpanel" aria-labelledby="tab-profil-kegiatan" hidden>
+    <p class="cx-lede cx-prof-lede">Pilih tahap kegiatan dan jawab beberapa pertanyaan singkat. Dashboard menunjukkan izin yang harus dilengkapi, risikonya bila belum ada, dan kapan Anda realistis siap memulai.</p>
   <section class="cx-setup cx-setup-b" id="profil" aria-label="Profil kegiatan">
     <div class="cx-sb-main">
       <div class="cx-setup-step">
@@ -650,54 +868,47 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
     </div>
     <aside class="cx-live" id="live-sum" aria-live="polite" aria-label="Ringkasan profil" data-source="izin relasi tahap kondisi skenario_rkab"></aside>
   </section>
-
-  <div class="cx-sticky">
-    <nav class="cx-tabs" role="tablist" aria-label="Bagian dashboard">
-      <button class="cx-tab" role="tab" id="tab-ringkasan" data-page="ringkasan" aria-selected="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Ringkasan</span></button>
-      <button class="cx-tab" role="tab" id="tab-checklist" data-page="checklist" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg><span>Checklist izin</span></button>
-      <button class="cx-tab" role="tab" id="tab-timeline" data-page="timeline" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M7 12h11M5 18h7"/><circle cx="4" cy="6" r=".5"/></svg><span>Timeline</span></button>
-      <button class="cx-tab" role="tab" id="tab-peta" data-page="peta" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8.5M16 7.5l-3 8.5M8.5 6h7"/></svg><span>Keterkaitan</span></button>
-      <button class="cx-tab" role="tab" id="tab-rkab" data-page="rkab" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>Dokumen RKAB</span></button>
-      <button class="cx-tab" role="tab" id="tab-kalender" data-page="kalender" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Kalender</span></button>
-      <button class="cx-tab" role="tab" id="tab-permen17" data-page="permen17" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Permen 17</span></button>
-      <button class="cx-tab" role="tab" id="tab-regulasi" data-page="regulasi" aria-selected="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14M5 8l-2.5 6a3 3 0 005 0zM19 8l-2.5 6a3 3 0 005 0zM8 21h8"/></svg><span>Regulasi</span></button>
-    </nav>
-    <div class="cx-statusbar" id="statusbar" data-source="izin tahap"></div>
-  </div>
+  </section>
 
   <!-- RINGKASAN -->
   <section class="cx-page" id="ringkasan" role="tabpanel" aria-labelledby="tab-ringkasan">
+    <div class="cx-subgrp" data-sub="Ikhtisar">
     <div class="cx-hero" id="kpis" data-source="izin sanksi"></div>
     <p class="cx-lede cx-sum-lede" id="sum-lede" data-source="izin tahap"></p>
     <article class="cx-card" id="card-next">
       <header><h2 class="cx-sec-title">Langkah berikutnya</h2><p class="cx-sec-note">Izin yang sudah bisa diurus sekarang karena prasyaratnya terpenuhi, diurutkan dari yang paling menentukan jadwal.</p></header>
       <div class="cx-next" id="next" data-source="izin relasi"></div>
     </article>
-    <article class="cx-card" id="card-p17sum">
-      <header><h2 class="cx-sec-title">Kepatuhan Permen ESDM 17/2025</h2><p class="cx-sec-note">Penilaian mandiri atas ketentuan RKAB dan pelaporan yang berlaku untuk tahap Anda, per aspek. Klik aspek untuk membuka matriksnya.</p></header>
-      <div id="p17-sum" data-source="permen17"></div>
-    </article>
-    <div class="cx-split">
-      <article class="cx-card" id="card-need">
+    </div>
+    <div class="cx-subgrp" data-sub="Yang harus dilengkapi">
+    <article class="cx-card" id="card-need">
         <header><h2 class="cx-sec-title">Yang harus dilengkapi</h2><p class="cx-sec-note">Per lapis perizinan. Teks merah di bawah izin adalah konsekuensinya bila belum dimiliki. Ubah status langsung dari daftar ini.</p></header>
         <div class="cx-need" id="need" data-source="izin sanksi"></div>
       </article>
-      <div style="display:grid;gap:var(--cds-gap-md);align-content:start">
-        <article class="cx-card" id="card-risk">
+    </div>
+    <div class="cx-subgrp cx-grid2" data-sub="Risiko &amp; gerbang" data-sub-id="risiko">
+    <article class="cx-card" id="card-risk">
           <header><h2 class="cx-sec-title">Risiko hukum bila belum lengkap</h2><p class="cx-sec-note">Gabungan sanksi dari semua izin yang belum bertanda Lengkap, diurutkan dari yang paling berat.</p></header>
           <div class="cx-risk" id="risk" data-source="sanksi izin"></div>
           <div id="miniladder" data-source="eskalasi"></div>
         </article>
-        <article class="cx-card" id="card-gerbang">
+    <article class="cx-card" id="card-gerbang">
           <header><h2 class="cx-sec-title">Gerbang sebelum alat bergerak</h2><p class="cx-sec-note">Untuk tahap konstruksi, penambangan, dan penjualan: semua harus terpenuhi bersamaan (Permen ESDM 17/2025 Pasal 9 &amp; 16).</p></header>
           <div class="cx-gates" id="gates" data-source="izin relasi"></div>
         </article>
-      </div>
     </div>
+    <div class="cx-subgrp" data-sub="Permen 17/2025">
+    <article class="cx-card" id="card-p17sum">
+      <header><h2 class="cx-sec-title">Kepatuhan Permen ESDM 17/2025</h2><p class="cx-sec-note">Penilaian mandiri atas ketentuan RKAB dan pelaporan yang berlaku untuk tahap Anda, per aspek. Klik aspek untuk membuka matriksnya.</p></header>
+      <div id="p17-sum" data-source="permen17"></div>
+    </article>
+    </div>
+    <div class="cx-subgrp" data-sub="Sorotan regulasi">
     <article class="cx-card" id="card-sorotan">
       <header><h2 class="cx-sec-title">Yang berubah dan perlu Anda tahu</h2><p class="cx-sec-note">Sorotan regulasi 2025–2026 yang memengaruhi kelengkapan izin.</p></header>
       <div class="cx-hl" id="sorotan" data-source="regulasi" style="min-height:6rem"></div>
     </article>
+    </div>
   </section>
 
   <!-- CHECKLIST -->
@@ -814,14 +1025,43 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
     </article>
   </section>
 
+  <!-- PELABUHAN -->
+  <section class="cx-page" id="pelabuhan" role="tabpanel" aria-labelledby="tab-pelabuhan" hidden>
+    <article class="cx-card cx-port-mode" id="card-portmode">
+      <header><h2 class="cx-sec-title">Status pelabuhan muat perusahaan</h2><p class="cx-sec-note">Sama dengan pertanyaan di Profil kegiatan. Modul aktif bila Tersus perusahaan juga melayani pihak lain, atau perusahaan memakai Tersus milik pihak lain.</p></header>
+      <div class="cx-pmodes" id="port-modes" role="radiogroup" aria-label="Status pelabuhan muat" data-source="kondisi"></div>
+    </article>
+    <div id="port-off"></div>
+    <div class="cx-subgrp" data-sub="Dokumen" data-port="on">
+      <div class="cx-pkpi" id="port-kpi" data-source="dokumen_pelabuhan izin"></div>
+      <article class="cx-card" id="card-portdocs">
+        <header><h2 class="cx-sec-title" id="port-title">Kebutuhan dokumen</h2><p class="cx-sec-note" id="port-note">Klik status untuk mengubahnya (Belum → Proses → Ada → Tidak berlaku).</p></header>
+        <div class="cx-pgrp" id="port-grp" role="group" aria-label="Kelompok dokumen"></div>
+        <div class="cx-plist" id="port-docs" data-source="dokumen_pelabuhan"></div>
+      </article>
+    </div>
+    <article class="cx-card" id="card-portflow" data-sub="Alur persetujuan" data-port="on">
+      <header><h2 class="cx-sec-title">Alur persetujuan</h2><p class="cx-sec-note">Permohonan diajukan penyelenggara pelabuhan terdekat (KSOP/UPP) kepada Dirjen Perhubungan Laut. Ini bukan perubahan Tersus menjadi Terminal Umum.</p></header>
+      <ol class="cx-pflow" id="port-flow" data-source="pelabuhan_info"></ol>
+    </article>
+    <article class="cx-card" id="card-portrisk" data-sub="Risiko" data-port="on">
+      <header><h2 class="cx-sec-title">Risiko dan hal yang perlu dicek</h2></header>
+      <div class="cx-prisk" id="port-risk" data-source="pelabuhan_info"></div>
+    </article>
+    <article class="cx-card" id="card-portreg" data-sub="Regulasi" data-port="on">
+      <header><h2 class="cx-sec-title">Regulasi yang dirujuk</h2></header>
+      <div class="cx-plist" id="port-reg" data-source="regulasi"></div>
+    </article>
+  </section>
+
   <!-- KALENDER -->
   <section class="cx-page" id="kalender" role="tabpanel" aria-labelledby="tab-kalender" hidden>
     <article class="cx-card" id="card-year">
-      <header><h2 class="cx-sec-title">Siklus kepatuhan tahunan</h2><p class="cx-sec-note">Tenggat yang berulang setiap tahun (titik) dan jendela waktu pengajuan (pita) menurut Permen ESDM 17/2025.</p></header>
+      <header><h2 class="cx-sec-title">Roadmap kepatuhan tahunan</h2><p class="cx-sec-note">Satu baris per tema. Pita adalah jendela waktu pengajuan, titik adalah tenggat (Permen ESDM 17/2025, Kepmen 344.K/2025, Permenhub PM 52/2021). Garis merah menandai hari ini.</p></header>
       <div class="cx-year" id="year" data-source="kalender" style="min-height:9rem"></div>
     </article>
     <article class="cx-card" id="card-dl">
-      <header><h2 class="cx-sec-title">Tenggat yang dihitung sejak suatu peristiwa</h2><p class="cx-sec-note">Mulai berjalan saat izin terbit, dokumen disetujui, atau kejadian terjadi.</p></header>
+      <header><h2 class="cx-sec-title">Roadmap sejak suatu peristiwa</h2><p class="cx-sec-note">Tenggat yang mulai berjalan saat izin terbit, dokumen disetujui, atau kejadian terjadi, disusun berurutan.</p></header>
       <div class="cx-dl" id="dl" data-source="kalender"></div>
     </article>
     <article class="cx-card" id="card-lap">
@@ -877,9 +1117,8 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
   </section>
 
   <p class="cx-foot">Bahan edukasi dan alat bantu kontrol internal, bukan nasihat hukum. Ketentuan disarikan dari UU Minerba, PP 96/2021 beserta perubahannya, PP 28/2025, Permen ESDM 17/2025 jo 6/2026 (seluruh Pasal 2–35 dipetakan di tab Permen 17), Kepmen ESDM 341.K/2025, 344.K/2025 dan 365.K/2026, serta regulasi lingkungan, kehutanan, dan tata ruang terkait. Durasi timeline adalah batas waktu layanan pemerintah sejak dokumen lengkap, belum termasuk waktu penyusunan dokumen oleh perusahaan kecuali yang ditandai "Perusahaan". Selalu verifikasi ke JDIH dan instansi penerbit. Status, centang dokumen, dan durasi yang Anda ubah tersimpan di browser ini saja. <button class="cx-btn" type="button" id="cx-reset-saved" style="margin-left:6px">Hapus data tersimpan</button></p>
+  </div>
 </div>
-
-
 </div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="dash-shim.js"></script>

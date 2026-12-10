@@ -193,7 +193,9 @@
 
   /* ---------- tabs & links ---------- */
   const showPage = (page, opts = {}) => {
+    if (!document.getElementById(page)) page = 'ringkasan';
     state.page = page;
+    if (opts.sub) state.sub[page] = opts.sub;
     $$('.cx-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.page === page)));
     $$('.cx-page').forEach((p) => {
       const on = p.id === page;
@@ -201,8 +203,9 @@
       if (on) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); }
     });
     dash.setLink(page);
+    applySub(page); drawTop();
     drawVisible();
-    if (opts.scroll) $('.cx-tabs').scrollIntoView({ block: 'start' });
+    if (opts.scroll) $('#cx-top').scrollIntoView({ block: 'start' });
   };
   $$('.cx-tab').forEach((b) => b.addEventListener('click', () => showPage(b.dataset.page)));
 
@@ -728,10 +731,12 @@
 
     const mapBtn = el('button', { class: 'cx-btn', type: 'button', text: 'Lihat di peta keterkaitan →' });
     mapBtn.addEventListener('click', () => openGraph(r.id));
+    const portBtn = r.id === 'I42' ? el('button', { class: 'cx-btn', type: 'button', style: 'margin-left:6px', text: 'Daftar dokumen pelabuhan →' }) : null;
+    if (portBtn) portBtn.addEventListener('click', () => showPage('pelabuhan', { scroll: true }));
 
     const sanksiBox = sids.length ? el('div', { class: 'cx-rel', 'data-source': 'sanksi' }, ...sids.map((s) => {
       const b = el('button', { class: 'cx-btn', type: 'button', text: sMap.get(s).singkat });
-      b.addEventListener('click', () => { state.kat = ''; showPage('sanksi', { scroll: true }); const tr = $(`#tb-sanksi tr[data-key="${s}"]`); if (tr) { tr.classList.add('sel'); tr.scrollIntoView({ block: 'center' }); } });
+      b.addEventListener('click', () => showPage('ringkasan', { scroll: true, sub: 'risiko' }));
       return b;
     })) : null;
 
@@ -763,7 +768,7 @@
       el('div', { 'data-source': 'relasi izin' }, el('h4', { text: 'Membuka jalan untuk' }), relButtons(downs.filter((x) => x.sifat !== 'Tujuan'), pick),
         downs.some((x) => x.id === 'GO') ? el('p', { class: 'cx-small', style: 'margin-top:6px;color:var(--color-bad)', text: 'Gerbang langsung menuju mulai produksi.' }) : null),
       el('div', null, el('h4', { text: 'Jika tidak terpenuhi' }), el('div', { class: 'cx-warnbox' }, f('konsekuensi', 'p')), sanksiBox ? el('div', { style: 'margin-top:8px' }, sanksiBox) : null),
-      el('div', null, mapBtn)].filter(Boolean));
+      el('div', null, mapBtn, portBtn)].filter(Boolean));
   };
 
   /* ---------- timeline ---------- */
@@ -1350,76 +1355,6 @@
   /* ---------- kalender ---------- */
   const evColor = (r) => (/RKAB/.test(r.kegiatan) ? dash.colors[1] : /reklamasi/i.test(r.kegiatan) ? dash.colors[2] : dash.colors[0]);
   const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-  const drawYear = () => {
-    const box = $('#year');
-    if (box.closest('[hidden]')) return;
-    if (!prep(box, ['kalender'])) return;
-    const data = rows('kalender').filter((r) => r.kategori === 'Siklus tahunan')
-      .sort((a, b) => a.bulan - b.bulan || a.tanggal - b.tanggal);
-    const W = Math.max(320, Math.floor(box.clientWidth || 600));
-    const today = new Date();
-    const yr = today.getFullYear();
-    const x = d3.scaleUtc([Date.UTC(yr, 0, 1), Date.UTC(yr, 11, 31)], [16, W - 16]);
-    const stackCount = new Map();
-    const pts = data.map((r, i) => {
-      const t = Date.UTC(yr, r.bulan - 1, r.tanggal);
-      const k = Math.round(x(t) / 22);
-      const s = stackCount.get(k) || 0; stackCount.set(k, s + 1);
-      return { r, i, cx: x(t), s, t };
-    });
-    const maxStack = d3.max(pts, (p) => p.s) || 0;
-    const wins = rows('kalender').filter((r) => r.kategori === 'Jendela').sort((a, b) => a.urut - b.urut);
-    const top = 16 + maxStack * 22, axisY = top + 18, H = axisY + 34 + wins.length * 16 + 6;
-    const svg = sv('svg', { width: '100%', height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Siklus tenggat tahunan' });
-    svg.append(sv('line', { x1: 16, x2: W - 16, y1: axisY, y2: axisY, style: 'stroke:var(--cds-chart-axis)', 'stroke-width': 1 }));
-    const step = W < 520 ? 2 : 1;
-    BULAN.forEach((b, i) => {
-      const xx = x(Date.UTC(yr, i, 1));
-      svg.append(sv('line', { x1: xx, x2: xx, y1: axisY, y2: axisY + 5, style: 'stroke:var(--cds-chart-axis)' }));
-      if (i % step === 0) { const t = sv('text', { x: xx + 2, y: axisY + 18, style: 'fill:var(--color-fg-muted);font-size:11px;font-family:var(--font-anthropic-sans)' }); t.textContent = b; svg.append(t); }
-    });
-    const nowT = Date.UTC(yr, today.getMonth(), today.getDate());
-    const nx = x(nowT);
-    svg.append(sv('line', { x1: nx, x2: nx, y1: 4, y2: axisY + 5, style: 'stroke:var(--cds-chart-reference)', 'stroke-dasharray': '3 3' }));
-    const nt = sv('text', { x: Math.min(W - 40, nx + 4), y: 10, style: 'fill:var(--color-fg-muted);font-size:10.5px;font-family:var(--font-anthropic-sans)' }); nt.textContent = 'Hari ini'; svg.append(nt);
-    const tip = el('div', { class: 'cx-tip' });
-    const winColor = (w) => (/perubahan/i.test(w.kegiatan) ? 'var(--color-warn)' : /setelah 15/i.test(w.kegiatan) ? 'var(--color-fg-muted)' : dash.colors[1]);
-    wins.forEach((w, i) => {
-      const a0 = x(Date.UTC(yr, w.bulan - 1, w.tanggal)), a1 = x(Date.UTC(yr, w.bulan_akhir - 1, w.tanggal_akhir));
-      svg.append(sv('rect', { x: a0, y: 0, width: Math.max(2, a1 - a0), height: axisY, style: `fill:${winColor(w)};opacity:.09` }));
-      const yy = axisY + 30 + i * 16;
-      const g = sv('g');
-      g.append(sv('rect', { x: a0, y: yy - 4, width: Math.max(4, a1 - a0), height: 8, rx: 4, style: `fill:${winColor(w)}` }));
-      const lbl = sv('text', { y: yy + 3.5, style: 'fill:var(--color-fg-muted);font-size:10.5px;font-family:var(--font-anthropic-sans)' });
-      lbl.textContent = `${w.kegiatan} (${w.tanggal} ${BULAN[w.bulan - 1]}–${w.tanggal_akhir} ${BULAN[w.bulan_akhir - 1]})`;
-      if (a1 + 6 + 300 < W) { lbl.setAttribute('x', a1 + 6); } else { lbl.setAttribute('x', a0 - 6); lbl.setAttribute('text-anchor', 'end'); }
-      g.append(lbl);
-      g.addEventListener('mousemove', (ev) => showTip(tip, box, ev, [el('div', { class: 's', text: w.dasar }), el('div', { text: w.kegiatan })]));
-      g.addEventListener('mouseleave', () => hideTip(tip));
-      svg.append(g);
-    });
-    pts.forEach((p) => {
-      const cy = axisY - 12 - p.s * 22;
-      svg.append(sv('line', { x1: p.cx, x2: p.cx, y1: cy, y2: axisY, style: `stroke:${evColor(p.r)}`, 'stroke-width': 1 }));
-      const g = sv('g', { style: 'cursor:default' });
-      g.append(sv('circle', { cx: p.cx, cy, r: 9, style: `fill:${evColor(p.r)}` }));
-      const t = sv('text', { x: p.cx, y: cy + 3.8, 'text-anchor': 'middle', style: 'fill:var(--color-bg);font-size:10.5px;font-weight:600;font-family:var(--font-anthropic-sans)' }); t.textContent = String(p.i + 1);
-      g.append(t);
-      g.addEventListener('mousemove', (ev) => showTip(tip, box, ev, [el('div', { class: 's', text: `${p.r.tanggal} ${BULAN[p.r.bulan - 1]}` }), el('div', { text: p.r.kegiatan })]));
-      g.addEventListener('mouseleave', () => hideTip(tip));
-      svg.append(g);
-    });
-    const upcoming = pts.filter((p) => p.t >= nowT).sort((a, b) => a.t - b.t)[0] || pts[0];
-    const daysTo = upcoming ? Math.round(((upcoming.t >= nowT ? upcoming.t : Date.UTC(yr + 1, upcoming.r.bulan - 1, upcoming.r.tanggal)) - nowT) / 864e5) : null;
-    const head = upcoming ? el('p', { class: 'cx-ready', style: 'margin:0 0 var(--cds-pad-md)' },
-      el('b', { text: 'Tenggat terdekat: ' }), `${upcoming.r.kegiatan} — `,
-      el('span', { 'data-source': 'kalender', 'data-field': 'tanggal', 'data-where': `id=${upcoming.r.id}`, text: String(upcoming.r.tanggal) }), ` ${BULAN[upcoming.r.bulan - 1]} (${daysTo} hari lagi).`) : null;
-    const list = el('ul', { class: 'cx-evlist' }, ...pts.map((p) => el('li', null,
-      el('span', { class: 'cx-evno', style: `background:${evColor(p.r)}`, text: String(p.i + 1) }),
-      el('div', null, el('div', { text: p.r.kegiatan }), el('div', { class: 'w', text: `${p.r.tanggal} ${BULAN[p.r.bulan - 1]} · ${p.r.dasar}` })))));
-    box.replaceChildren(...[head, el('div', { style: 'position:relative' }, svg), list, tip].filter(Boolean));
-  };
-
   const dlRows = (sel, kat) => {
     const box = $(sel);
     if (!box) return;
@@ -1431,7 +1366,7 @@
         : [el('span', { 'data-source': 'kalender', 'data-field': 'nilai', 'data-where': `id=${r.id}`, text: fmtInt(r.nilai) }), el('span', { class: 'u', text: r.satuan })]),
       el('div', null, el('div', { class: 'k', text: r.kegiatan }), el('div', { class: 'b', text: r.dasar })))));
   };
-  const drawDeadlines = () => { dlRows('#dl', 'Tenggat sejak peristiwa'); dlRows('#dl-khusus', 'Laporan khusus'); dlRows('#dl-sanksi', 'Tenggat sanksi'); };
+  const drawDeadlines = () => { drawChains(); dlRows('#dl-khusus', 'Laporan khusus'); dlRows('#dl-sanksi', 'Tenggat sanksi'); };
 
   // isi laporan berkala sesuai tahap (Pasal 19)
   state.lap = window.persistMap('lap');
@@ -1478,11 +1413,265 @@
       el('td', { class: 'masa col-masa', text: r.peran }))));
   };
 
+  /* ---------- v4 soft shell: rail, top bar, sub-tabs, tema ---------- */
+  state.sub = {};
+  state.port = window.persistMap('port');
+  state.portG = '';
+  const appEl = $('#cx-app');
+  const PAGE_EYEBROW = {
+    ringkasan: 'Kesimpulan untuk profil kegiatan Anda', 'profil-kegiatan': 'Tahap, karakteristik, dan tanggal mulai',
+    checklist: 'Izin & dokumen sesuai tahap', timeline: 'Jadwal pengurusan dari tanggal mulai', peta: 'Hubungan antar izin',
+    rkab: 'Kepmen ESDM 341.K/2025 & Permen ESDM 17/2025', pelabuhan: 'Permenhub PM 52/2021', kalender: 'Tenggat & laporan',
+    permen17: 'Matriks kepatuhan RKAB & pelaporan', regulasi: 'Status regulasi yang dirujuk',
+  };
+  const SUBMAP = { 'card-tl': 'Jadwal', 'card-rec': 'Kewajiban setelah siap', 'card-graph': 'Peta keterkaitan', 'card-impact': 'Peta keterkaitan', 'card-bind': 'Saling mengikat',
+    'card-rkdoc': 'Kelengkapan dokumen', 'card-syarat': 'Syarat RKAB', 'card-eval': 'Tata waktu evaluasi', 'card-after': 'Setelah disetujui',
+    'card-year': 'Roadmap tahunan', 'card-dl': 'Roadmap sejak peristiwa', 'card-lap': 'Laporan triwulanan' };
+  Object.keys(SUBMAP).forEach((id) => { const e = document.getElementById(id); if (e && !e.dataset.sub) e.dataset.sub = SUBMAP[id]; });
+  (() => { const k = document.getElementById('card-khusus'); if (k && k.parentElement && !k.parentElement.dataset.sub) k.parentElement.dataset.sub = 'Laporan khusus & sanksi'; })();
+  const subItems = (pg) => Array.from(pg.children).filter((c) => c.dataset && c.dataset.sub && !c.classList.contains('cx-portoff'));
+  const subKey = (c) => c.dataset.subId || c.dataset.sub;
+  const applySub = (page) => {
+    const pg = document.getElementById(page);
+    const box = $('#subtabs');
+    if (!pg) { box.replaceChildren(); return; }
+    Array.from(pg.children).forEach((c) => c.dataset && c.dataset.sub && c.classList.remove('cx-subhide'));
+    const items = subItems(pg);
+    const labels = []; items.forEach((c) => { if (!labels.some((l) => l.key === subKey(c))) labels.push({ key: subKey(c), label: c.dataset.sub }); });
+    if (labels.length < 2) { box.replaceChildren(); return; }
+    let cur = state.sub[page];
+    if (!labels.some((l) => l.key === cur)) cur = labels[0].key;
+    state.sub[page] = cur;
+    items.forEach((c) => c.classList.toggle('cx-subhide', subKey(c) !== cur));
+    box.replaceChildren(...labels.map((l) => {
+      const b = el('button', { class: 'cx-subtab', type: 'button', role: 'tab', 'aria-selected': l.key === cur ? 'true' : 'false', text: l.label });
+      b.addEventListener('click', () => { state.sub[page] = l.key; applySub(page); drawVisible(); });
+      return b;
+    }));
+  };
+  const visible = (sel) => { const e = $(sel); return !!e && !e.closest('.cx-subhide') && !e.closest('[hidden]'); };
+  const drawTop = () => {
+    const tab = document.getElementById('tab-' + state.page);
+    $('#page-title').textContent = tab ? (tab.getAttribute('aria-label') || '') : '';
+    $('#page-eyebrow').textContent = PAGE_EYEBROW[state.page] || 'Compliance perizinan tambang batubara';
+    const pill = $('#prof-pill');
+    if (allOk('tahap')) {
+      const P = prof(); const t = tahapRow(P.tahap);
+      pill.replaceChildren(el('span', null, 'Tahap ', el('b', { 'data-source': 'tahap', 'data-field': 'nama', 'data-where': `id=${P.tahap}`, text: t ? `${t.urut} · ${t.nama}` : P.tahap })),
+        el('span', { class: 'go', text: state.page === 'profil-kegiatan' ? 'Lihat ringkasan' : 'Ubah profil' }));
+    }
+    const d = new Date(todayUTC()); const m = d.getUTCMonth(); const due = [0, 3, 6, 9].map((k) => Date.UTC(d.getUTCFullYear() + (k < m || (k === m && d.getUTCDate() > 15) ? 1 : 0), k, 15));
+    const next = Math.min(...due); const P = prof();
+    $('#notif-dot').hidden = !(['T2', 'T3', 'T4', 'T5', 'T6', 'T7'].includes(P.tahap) && next - todayUTC() <= 30 * DAY);
+  };
+  $('#prof-pill').addEventListener('click', () => showPage(state.page === 'profil-kegiatan' ? 'ringkasan' : 'profil-kegiatan', { scroll: true }));
+  $('#btn-search').addEventListener('click', () => { showPage('checklist', { scroll: true }); const q = $('#q'); if (q) q.focus(); });
+  $('#btn-notif').addEventListener('click', () => showPage('kalender', { scroll: true }));
+  const THEME_KEY = 'cx-compliance:theme';
+  const setTheme = (t, save) => {
+    if (t) appEl.setAttribute('data-theme', t); else appEl.removeAttribute('data-theme');
+    let dark = t === 'dark';
+    if (!t) { try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { dark = false; } }
+    $('#theme-light').setAttribute('aria-pressed', String(!dark));
+    $('#theme-dark').setAttribute('aria-pressed', String(dark));
+    if (save) { try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* storage tidak tersedia */ } }
+  };
+  (() => { let t = ''; try { t = localStorage.getItem(THEME_KEY) || ''; } catch (e) { t = ''; } setTheme(t === 'light' || t === 'dark' ? t : '', false); })();
+  $('#theme-light').addEventListener('click', () => setTheme('light', true));
+  $('#theme-dark').addEventListener('click', () => setTheme('dark', true));
+
+  /* ---------- pelabuhan: Tersus untuk kepentingan umum ---------- */
+  const PORT_ORDER = ['Belum', 'Proses', 'Ada', 'Tidak berlaku'];
+  const PORT_ICON = { tidak: 'M4 20h16M6 20V9l6-4 6 4v11', sendiri: 'M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M12 3v10',
+    terum: 'M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M12 3v10M8 8h8', pengguna: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 11h5M18.5 8.5v5' };
+  const portMode = () => { const c = condChoice().find((x) => x.grup === 'pelabuhan'); return c ? String(c.sel.id).split(':')[1] : 'tidak'; };
+  const portSt = (d) => state.port.get(d.id) || 'Belum';
+  const drawPort = () => {
+    const modesBox = $('#port-modes');
+    if (!prep(modesBox, ['kondisi', 'dokumen_pelabuhan', 'pelabuhan_info', 'izin', 'regulasi'])) return;
+    const cc = condChoice().find((x) => x.grup === 'pelabuhan');
+    if (!cc) return;
+    const mode = portMode(); const P = prof();
+    modesBox.replaceChildren(...cc.opsi.map((o) => {
+      const k = String(o.id).split(':')[1]; const on = o.id === cc.sel.id;
+      const b = el('button', { class: 'cx-pmode', type: 'button', role: 'radio', 'aria-checked': on ? 'true' : 'false' },
+        el('span', { class: 'ic' }, icon(PORT_ICON[k] || PORT_ICON.terum, 19)),
+        el('b', { 'data-source': 'kondisi', 'data-field': 'label', 'data-where': `id=${o.id}`, text: o.label }),
+        el('small', { text: o.izin_dipicu && o.izin_dipicu !== '—' ? 'Memicu: ' + o.izin_dipicu : 'Tanpa izin tambahan' }));
+      b.addEventListener('click', () => { if (on) return; dash.setParams({ kondisi: condChoice().map((x) => (x.grup === 'pelabuhan' ? o.id : x.sel.id)) }); });
+      return b;
+    }));
+    const isOn = mode === 'terum' || mode === 'pengguna';
+    $$('#pelabuhan [data-port="on"]').forEach((e) => e.classList.toggle('cx-portoff', !isOn));
+    const stageOk = ['T4', 'T5', 'T6'].includes(P.tahap);
+    const off = $('#port-off');
+    if (!isOn) {
+      off.replaceChildren(el('article', { class: 'cx-card cx-pempty' },
+        el('b', { style: 'font-size:16px', text: mode === 'sendiri' ? 'Modul belum aktif' : 'Tidak ada yang perlu diurus di sini' }),
+        el('span', { class: 'cx-muted', style: 'max-width:56ch;line-height:1.55', text: mode === 'sendiri'
+          ? 'Tersus untuk kepentingan sendiri hanya boleh melayani usaha pokok perusahaan. Bila Tersus akan dipakai pihak lain, persetujuan Dirjen Perhubungan Laut wajib ada lebih dulu (Permenhub PM 52/2021 Pasal 9).'
+          : 'Perusahaan memuat batubara di pelabuhan umum, sehingga tidak ada persetujuan Tersus yang perlu diurus.' })));
+      return;
+    }
+    off.replaceChildren(...(stageOk ? [] : [el('div', { class: 'cx-ready', text: 'Pertanyaan pelabuhan berlaku untuk tahap konstruksi, penambangan, serta pengangkutan & penjualan. Daftar di bawah tetap bisa dipakai sebagai persiapan.' })]));
+    const pengguna = mode === 'pengguna';
+    const docs = rows('dokumen_pelabuhan').filter((d) => !pengguna || String(d.pic).includes('Calon pengguna'));
+    const app = docs.filter((d) => portSt(d) !== 'Tidak berlaku');
+    const ada = app.filter((d) => portSt(d) === 'Ada').length, proses = app.filter((d) => portSt(d) === 'Proses').length;
+    const i42 = getModel().byId.get('I42');
+    $('#port-kpi').replaceChildren(
+      el('div', { class: 'cx-pk k1' }, el('span', { class: 'l', text: pengguna ? 'Dokumen pengguna siap' : 'Dokumen siap' }),
+        el('span', { class: 'v' }, String(ada), el('span', { style: 'font-size:16px;font-weight:500;opacity:.8', text: ` dari ${app.length}` })),
+        el('div', { class: 'bar' }, el('i', { style: `width:${app.length ? (ada / app.length) * 100 : 0}%` }))),
+      el('div', { class: 'cx-pk k2' }, el('span', { class: 'l', text: 'Masih perlu disiapkan' }), el('span', { class: 'v', text: String(app.length - ada) }), el('span', { class: 's', text: `${proses} sedang diproses` })),
+      el('div', { class: 'cx-pk k3' }, el('span', { class: 'l', text: 'Perkiraan lama pengurusan' }),
+        el('span', { class: 'v' }, '± ', i42 ? el('span', { 'data-source': 'izin', 'data-field': 'durasi', 'data-where': 'id=I42', text: String(i42.durasi) }) : '100', ' HK'),
+        el('span', { class: 's', text: 'sekitar 5 bulan; evaluasi Dirjen sendiri ≤ 10 HK' }),
+        (() => {
+          const inp = el('input', { class: 'cx-input', type: 'date', id: 'port-terbit', 'aria-label': 'Tanggal persetujuan Tersus terbit', value: (dash.params() || {}).tersus_terbit || '' });
+          inp.addEventListener('change', () => { if (!inp.value || inp.validity.valid) dash.setParams({ tersus_terbit: inp.value || null }); });
+          const tb = tersusTerbit();
+          return el('label', { class: 'cx-pdate' }, el('span', { text: 'Persetujuan terbit (bila sudah)' }), inp,
+            tb ? el('small', { text: `Siapkan perpanjangan mulai ${fmtD(addMonths(tb, 19))} · berakhir ${fmtD(addMonths(tb, 24))}` }) : null);
+        })()));
+    $('#port-title').textContent = pengguna ? 'Dokumen yang disiapkan perusahaan sebagai calon pengguna' : 'Kebutuhan dokumen';
+    $('#port-note').textContent = pengguna
+      ? 'Persetujuan diurus pengelola Tersus melalui KSOP/UPP. Pastikan perusahaan tercantum dalam keputusan Dirjen. Klik status untuk mengubahnya.'
+      : 'Klik status untuk mengubahnya (Belum → Proses → Ada → Tidak berlaku). Status tersimpan di browser ini.';
+    const grps = d3.groups(docs, (d) => d.grup);
+    if (!grps.some(([g]) => g === state.portG)) state.portG = grps.length ? grps[0][0] : '';
+    $('#port-grp').replaceChildren(...grps.map(([g, ds]) => {
+      const b = el('button', { class: 'cx-pchip', type: 'button', 'aria-pressed': g === state.portG ? 'true' : 'false' }, ds[0].grup_nama, el('span', { class: 'c', text: String(ds.length) }));
+      b.addEventListener('click', () => { state.portG = g; drawPort(); });
+      return b;
+    }));
+    const cur = (grps.find(([g]) => g === state.portG) || [null, []])[1];
+    $('#port-docs').replaceChildren(...cur.map((d) => {
+      const st = portSt(d);
+      const sb = el('button', { class: 'cx-pst', type: 'button', 'data-st': st, 'aria-label': `Status ${d.dokumen}: ${st}. Klik untuk mengubah`, text: st });
+      sb.addEventListener('click', () => { state.port.set(d.id, PORT_ORDER[(PORT_ORDER.indexOf(st) + 1) % PORT_ORDER.length]); drawPort(); });
+      return el('div', { class: 'cx-prow' },
+        el('span', { class: 'no', text: String(d.urut) }),
+        el('div', { class: 'tx' },
+          el('span', { class: 't' }, el('span', { 'data-source': 'dokumen_pelabuhan', 'data-field': 'dokumen', 'data-where': `id=${d.id}`, text: d.dokumen }), d.kondisional ? el('span', { class: 'cx-ptag', text: 'Kondisional' }) : null),
+          el('span', { class: 'm', text: `${d.pic} · ${d.dasar}` }),
+          d.catatan ? el('span', { class: 'n', text: d.catatan }) : null),
+        sb);
+    }));
+    const info = rows('pelabuhan_info');
+    $('#port-flow').replaceChildren(...info.filter((r) => r.jenis === 'alur').map((r) => el('li', null,
+      el('div', { class: 'd' }, el('b', { text: String(r.urut) }), el('i')),
+      el('div', { class: 'c' }, el('b', { text: r.judul }), el('span', { text: r.isi }), el('small', { text: r.ref })))));
+    $('#port-risk').replaceChildren(...info.filter((r) => r.jenis === 'risiko').map((r) => el('div', { class: 'cx-prk' },
+      el('span', { class: 'lv', 'data-lv': r.tingkat, text: r.tingkat }), el('b', { text: r.judul }), el('span', { text: r.isi }), el('small', { text: r.ref }))));
+    const regs = rows('regulasi').filter((r) => /PM 52\/2021|PP 31\/2021|341\.K/.test(r.nomor));
+    $('#port-reg').replaceChildren(...regs.map((r) => el('div', { class: 'cx-prow' },
+      el('div', { class: 'tx' }, el('span', { class: 't', 'data-source': 'regulasi', 'data-field': 'nomor', 'data-where': `id=${r.id}`, text: r.nomor }),
+        el('span', { class: 'm', text: r.tentang }), el('span', { style: 'font-size:13px;line-height:1.5', text: r.peran }),
+        (/^https?:\/\//.test(r.url || '') ? el('a', { href: r.url, target: '_blank', rel: 'noopener', style: 'font-size:12.5px', text: 'Buka sumber' }) : null)))));
+  };
+
+  const addMonths = (t, m) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m, d.getUTCDate()); };
+  const tersusTerbit = () => { const v = (dash.params() || {}).tersus_terbit; return /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? parseDay(v) : null; };
+  const drawYear = () => {
+    const box = $('#year');
+    if (!box || !prep(box, ['kalender', 'kondisi'])) return;
+    const nowT = todayUTC();
+    if (state.rmYear == null) state.rmYear = new Date(nowT).getUTCFullYear();
+    const yr = state.rmYear;
+    const y0 = Date.UTC(yr, 0, 1), y1 = Date.UTC(yr + 1, 0, 1);
+    const pct = (t) => Math.max(0, Math.min(100, ((t - y0) / (y1 - y0)) * 100));
+    const kal = rows('kalender');
+    const mode = portMode(); const portOn = mode === 'terum' || mode === 'pengguna';
+    const LANES = [
+      { name: 'RKAB', icon: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5', tone: 'l0' },
+      { name: 'Laporan berkala', icon: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', tone: 'l1' },
+      { name: 'Reklamasi', icon: 'M5 19C5 11 11 5 20 5c0 9-6 15-14 15M5 19l7-7', tone: 'l2' },
+    ];
+    if (portOn) LANES.push({ name: 'Pelabuhan', icon: 'M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M12 3v10M8 8h8', tone: 'l3' });
+    const terbit = tersusTerbit();
+    const listItems = [];
+    const lane = (ln) => {
+      const items = [];
+      if (ln.name !== 'Pelabuhan') {
+        kal.filter((r) => r.tema === ln.name).forEach((r) => {
+          if (r.kategori === 'Jendela') items.push({ bar: true, a: Date.UTC(yr, r.bulan - 1, r.tanggal), b: Date.UTC(yr, r.bulan_akhir - 1, r.tanggal_akhir) + DAY, r, label: r.kegiatan, short: /perubahan/i.test(r.kegiatan) ? 'Perubahan RKAB' : /setelah 15/i.test(r.kegiatan) ? 'Terbit >15 Nov' : 'Pengajuan RKAB' });
+          else items.push({ bar: false, a: Date.UTC(yr, r.bulan - 1, r.tanggal), r, label: r.kegiatan });
+        });
+      } else if (terbit) {
+        const s = addMonths(terbit, 19), e = addMonths(terbit, 24);
+        const r17 = kal.find((r) => r.id === 'T17'), r18 = kal.find((r) => r.id === 'T18');
+        if (s < y1 && e > y0) items.push({ bar: true, a: Math.max(s, y0), b: Math.min(e, y1), r: r17, label: 'Siapkan & ajukan perpanjangan (± 5 bulan)' });
+        if (terbit >= y0 && terbit < y1) items.push({ bar: false, a: terbit, r: null, label: 'Persetujuan Tersus terbit' });
+        if (e >= y0 && e < y1) items.push({ bar: false, a: e, r: r18, label: 'Persetujuan Tersus berakhir' });
+      }
+      items.sort((p, q) => p.a - q.a);
+      const ends = [];
+      items.forEach((it) => {
+        const st = pct(it.a), lw = (it.short || it.label).length * 0.62 + 2, en = it.bar ? Math.max(pct(it.b), st + 4) + (pct(it.b) - st < lw ? lw : 0) : st + 8;
+        let row = ends.findIndex((x) => x <= st); if (row < 0) { row = ends.length; ends.push(0); }
+        ends[row] = en; it.row = row;
+        if (!it.bar || it.r) listItems.push({ ...it, lane: ln });
+      });
+      const rowsN = Math.max(1, ends.length);
+      const track = el('div', { class: 'cx-rm-track', style: `height:${rowsN * 34 + 14}px` });
+      if (nowT >= y0 && nowT < y1) track.append(el('span', { class: 'cx-rm-today', style: `left:${pct(nowT)}%`, title: `Hari ini, ${fmtD(nowT)}` }));
+      items.forEach((it) => {
+        const top = 9 + it.row * 34;
+        const mark = it.r ? { 'data-source': 'kalender', 'data-field': 'kegiatan', 'data-where': `id=${it.r.id}` } : {};
+        if (it.bar) {
+          const w = Math.max(1.5, pct(it.b) - pct(it.a)); const lbl = it.short || it.label;
+          const narrow = w < lbl.length * 0.62 + 2;
+          track.append(el('div', { class: `cx-rm-bar ${ln.tone} ${/setelah 15/i.test(it.label) ? 'muted' : ''}`, style: `left:${pct(it.a)}%;width:${w}%;top:${top}px`, title: `${it.label} · ${fmtD(it.a)} – ${fmtD(it.b - DAY)}` }, narrow ? null : el('span', { ...mark, text: lbl })));
+          if (narrow) track.append(el('span', { class: 'cx-rm-out', ...mark, style: (pct(it.a) + w > 82 ? `right:calc(${100 - pct(it.a)}% + 6px);` : `left:calc(${pct(it.a) + w}% + 6px);`) + `top:${top}px`, text: lbl }));
+        }
+        else track.append(el('div', { class: `cx-rm-pin ${ln.tone}`, style: `left:${pct(it.a)}%;top:${top}px`, title: `${it.label} · ${fmtD(it.a)}` }, el('i'), el('span', { text: `${new Date(it.a).getUTCDate()} ${BULAN[new Date(it.a).getUTCMonth()]}` })));
+      });
+      if (ln.name === 'Pelabuhan' && !items.length) track.append(el('div', { class: 'cx-rm-hint' }, terbit ? `Tidak ada tenggat pelabuhan di tahun ${yr}.` : 'Isi tanggal persetujuan Tersus terbit di menu Pelabuhan untuk menampilkan tenggat perpanjangan.'));
+      return el('div', { class: 'cx-rm-lane' },
+        el('div', { class: 'cx-rm-name' }, el('span', { class: `ic ${ln.tone}` }, icon(ln.icon, 17)), el('b', { text: ln.name })), track);
+    };
+    const lanesEl = LANES.map(lane);
+    const yearly = kal.filter((r) => r.kategori === 'Siklus tahunan').map((r) => {
+      let t = Date.UTC(new Date(nowT).getUTCFullYear(), r.bulan - 1, r.tanggal); if (t < nowT) t = Date.UTC(new Date(nowT).getUTCFullYear() + 1, r.bulan - 1, r.tanggal); return { r, t };
+    }).sort((a, b) => a.t - b.t)[0];
+    const nav = (d, lbl) => { const b = el('button', { class: 'cx-btn', type: 'button', 'aria-label': lbl, text: d < 0 ? '‹' : '›' }); b.addEventListener('click', () => { state.rmYear += d; drawYear(); }); return b; };
+    const head = el('div', { class: 'cx-rm-head' },
+      el('div', { class: 'cx-rm-yr' }, nav(-1, 'Tahun sebelumnya'), el('b', { text: `Roadmap ${yr}` }), nav(1, 'Tahun berikutnya')),
+      yearly ? el('span', { class: 'cx-rm-next' }, el('b', { text: 'Tenggat terdekat: ' }), `${yearly.r.kegiatan} · `,
+        el('span', { 'data-source': 'kalender', 'data-field': 'tanggal', 'data-where': `id=${yearly.r.id}`, text: String(yearly.r.tanggal) }), ` ${BULAN[yearly.r.bulan - 1]} (${Math.round((yearly.t - nowT) / DAY)} hari lagi)`) : null);
+    const months = el('div', { class: 'cx-rm-lane cx-rm-months' }, el('span'), el('div', { class: 'cx-rm-mrow' }, ...BULAN.map((b) => el('span', { text: b }))));
+    listItems.sort((p, q) => p.a - q.a);
+    const list = el('div', { class: 'cx-rm-list' }, ...listItems.map((it) => el('div', { class: 'cx-rm-li' },
+      el('span', { class: `d ${it.lane.tone}`, text: `${new Date(it.a).getUTCDate()} ${BULAN[new Date(it.a).getUTCMonth()]}` }),
+      el('div', null, el('b', { text: it.label }), el('small', { text: `${it.lane.name}${it.r ? ' · ' + it.r.dasar : ''}` })))));
+    box.replaceChildren(head, el('div', { class: 'cx-rm-scroll' }, el('div', { class: 'cx-rm' }, months, ...lanesEl)), list);
+  };
+  const drawChains = () => {
+    const box = $('#dl');
+    if (!box || !prep(box, ['kalender', 'kondisi'])) return;
+    const P = prof();
+    const rs = rows('kalender').filter((r) => r.rantai && (!r.kondisi_key || String(r.kondisi_key).split(',').some((k) => P.flags.has(k))))
+      .slice().sort((a, b) => a.rantai_urut - b.rantai_urut);
+    const terbit = tersusTerbit();
+    box.replaceChildren(...d3.groups(rs, (r) => r.rantai).map(([name, items]) => el('div', { class: 'cx-chain' },
+      el('h3', { class: 'cx-chain-h', text: name }),
+      el('div', { class: 'cx-chain-row' }, ...items.map((r, i) => el('div', { class: 'cx-chain-step' },
+        el('div', { class: 'cx-chain-card', 'data-key': r.id },
+          el('span', { class: `cx-chain-when ${i === 0 ? 'first' : ''}` }, r.nilai == null
+            ? el('span', { 'data-source': 'kalender', 'data-field': 'satuan', 'data-where': `id=${r.id}`, text: r.satuan.charAt(0).toUpperCase() + r.satuan.slice(1) })
+            : [el('span', { 'data-source': 'kalender', 'data-field': 'nilai', 'data-where': `id=${r.id}`, text: fmtInt(r.nilai) }), ' ', r.satuan]),
+          el('b', { text: r.kegiatan }),
+          (terbit && (r.id === 'T17' || r.id === 'T18')) ? el('span', { class: 'cx-chain-date', text: fmtD(addMonths(terbit, r.nilai)) }) : null,
+          el('small', { text: r.dasar })),
+        i < items.length - 1 ? (/^Bila /.test(name) ? el('span', { class: 'cx-chain-gap' }) : el('span', { class: 'cx-chain-arrow', 'aria-hidden': 'true' }, icon('M5 12h14M13 6l6 6-6 6', 18))) : null))))));
+  };
+
   /* ---------- orchestration ---------- */
   const drawVisible = () => {
-    if (state.page === 'peta') drawGraph();
-    if (state.page === 'kalender') drawYear();
-    if (state.page === 'timeline') drawTimeline();
+    if (state.page === 'peta' && visible('#graphbox')) drawGraph();
+    if (state.page === 'kalender' && visible('#year')) drawYear();
+    if (state.page === 'timeline' && visible('#gantt')) drawTimeline();
   };
 
   const renderAll = () => {
@@ -1496,13 +1685,14 @@
     drawRkDocs(); drawSyarat(); drawEval(); drawSkenarioSel(); drawLapIsi(); drawP17(); drawP17Sum(); drawGates('#after', true);
     drawDeadlines();
     drawRegStatus(); drawRegTable();
+    drawPort(); applySub(state.page); drawTop();
     drawVisible();
   };
 
   let first = true;
   dash.onData(() => {
     renderAll();
-    if (first && allOk('izin', 'relasi', 'sanksi', 'regulasi', 'kalender', 'eskalasi', 'syarat_rkab', 'tahap', 'kondisi', 'dokumen_rkab', 'aspek_rkab', 'permen17', 'skenario_rkab')) {
+    if (first && allOk('izin', 'relasi', 'sanksi', 'regulasi', 'kalender', 'eskalasi', 'syarat_rkab', 'tahap', 'kondisi', 'dokumen_rkab', 'aspek_rkab', 'permen17', 'skenario_rkab', 'dokumen_pelabuhan', 'pelabuhan_info')) {
       first = false;
       const h = location.hash.slice(1);
       if (h && $$('.cx-page').some((p) => p.id === h)) showPage(h);
