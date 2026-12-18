@@ -122,7 +122,7 @@
   "dari": "I04",
   "ke": "I08",
   "jenis": "turunan",
-  "keterangan": "Rencana reklamasi OP diajukan paling lambat 45 hari kerja setelah IUP OP.",
+  "keterangan": "Rencana reklamasi OP diajukan paling lambat 30 hari kalender setelah IUP OP terbit.",
   "id": "I04-I08"
  },
  {

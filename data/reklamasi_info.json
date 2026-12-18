@@ -1,0 +1,252 @@
+[
+ {
+  "id": "R01",
+  "urut": 1,
+  "jenis": "baru",
+  "lokasi": "Simulasi",
+  "judul": "Penyesuaian jaminan lama ke SBR",
+  "isi": "Jaminan yang sudah disetujui disesuaikan bila ada bukaan belum dijaminkan atau nilai per ha di bawah SBR; boleh ditempatkan sekaligus atau bertahap tiap tahun selama 5 tahun (atau sisa masa izin) dengan besaran sama.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Diktum KEENAM huruf c–e",
+  "lama": ""
+ },
+ {
+  "id": "R02",
+  "urut": 2,
+  "jenis": "baru",
+  "lokasi": "Checklist I25",
+  "judul": "Pemindahan jaminan ke Rekening Giro Himbara",
+  "isi": "Jaminan di bank Himbara dalam bentuk selain giro diubah atas perintah Dirjen/gubernur; jaminan di bank non-Himbara ditempatkan ulang dulu, lalu yang lama dicairkan. Bunga selama pemindahan menjadi milik pemegang izin.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Diktum KEENAM huruf f–h",
+  "lama": ""
+ },
+ {
+  "id": "R03",
+  "urut": 3,
+  "jenis": "baru",
+  "lokasi": "Kalender T20",
+  "judul": "Rencana reklamasi periode berikutnya",
+  "isi": "Diajukan ≤ 30 hari kalender sebelum periode berjalan berakhir, tambahan paling lama 30 hari kalender.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Lampiran I C.2.b angka 10–11",
+  "lama": ""
+ },
+ {
+  "id": "R04",
+  "urut": 4,
+  "jenis": "baru",
+  "lokasi": "Kalender T19",
+  "judul": "Mengajukan rencana pascatambang",
+  "isi": "≤ 30 hari kalender sejak IUP OP terbit, tambahan paling lama 30 hari kalender.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Lampiran I C.5 huruf a–b",
+  "lama": ""
+ },
+ {
+  "id": "R05",
+  "urut": 5,
+  "jenis": "baru",
+  "lokasi": "Kalender T22",
+  "judul": "Perubahan rencana pascatambang setelah perpanjangan",
+  "isi": "≤ 45 hari kalender sejak perpanjangan IUP OP diberikan; persetujuan ≤ 90 hari kalender.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Lampiran I C.6 huruf b–c",
+  "lama": ""
+ },
+ {
+  "id": "R06",
+  "urut": 6,
+  "jenis": "baru",
+  "lokasi": "Kalender T21",
+  "judul": "Evaluasi keseimbangan bukaan dan jaminan",
+  "isi": "Paling cepat 6 bulan dan paling lambat 3 bulan sebelum IUP/IUPK berakhir; dilaporkan ke Dirjen beserta permohonan penyesuaian jaminan.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Lampiran I C.8.d angka 1–2",
+  "lama": ""
+ },
+ {
+  "id": "R07",
+  "urut": 7,
+  "jenis": "baru",
+  "lokasi": "Checklist I25",
+  "judul": "Penurunan kualitas lebih dari 10%",
+  "isi": "Area yang jaminannya sudah dicairkan lalu kualitas reklamasinya turun > 10% wajib dijaminkan kembali.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Lampiran I C.8.d angka 4–5",
+  "lama": ""
+ },
+ {
+  "id": "R08",
+  "urut": 8,
+  "jenis": "baru",
+  "lokasi": "Checklist I08",
+  "judul": "Pembukaan kembali area reklamasi (PKAR)",
+  "isi": "Syarat: reklamasi kumulatif ≥ 50% dari bukaan, seluruh jaminan sudah ditempatkan, dan reklamasi/rehabilitasi lahan pengganti 3× luas PKAR di luar WIUP.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Lampiran III C.1–2",
+  "lama": ""
+ },
+ {
+  "id": "R09",
+  "urut": 9,
+  "jenis": "asumsi",
+  "lokasi": "",
+  "judul": "Hanya revegetasi dan laut",
+  "isi": "Matriks 1 berlaku untuk reklamasi bentuk revegetasi. Reklamasi bentuk lain (RBL) dan void dihitung dari kajian dalam dokumen rencana reklamasi.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Lampiran I C.1.b angka 8; Lampiran II",
+  "lama": ""
+ },
+ {
+  "id": "R10",
+  "urut": 10,
+  "jenis": "asumsi",
+  "lokasi": "",
+  "judul": "Nilai uang masa depan sudah di dalam SBR",
+  "isi": "Angka Matriks sudah memperhitungkan suku bunga obligasi Pemerintah dan suku bunga giro, jadi tidak perlu dieskalasi lagi.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Lampiran II C.1 huruf b–c",
+  "lama": ""
+ },
+ {
+  "id": "R11",
+  "urut": 11,
+  "jenis": "asumsi",
+  "lokasi": "",
+  "judul": "Simulasi, bukan penetapan",
+  "isi": "Besaran resmi ditetapkan Dirjen/gubernur bersama persetujuan rencana reklamasi. Kekurangan biaya tetap tanggung jawab pemegang izin.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Lampiran I C.7.b angka 13",
+  "lama": ""
+ },
+ {
+  "id": "R12",
+  "urut": 12,
+  "jenis": "asumsi",
+  "lokasi": "",
+  "judul": "Kelebihan bukaan dijamin tahun itu",
+  "isi": "Realisasi bukaan di atas rencana wajib dijaminkan pada tahun itu, atau tahun berikutnya bila periode perubahan sudah lewat.",
+  "ref": "Kepmen ESDM 442.K/MB.01/MEM.B/2026 Lampiran I C.8.b angka 1–2 huruf d",
+  "lama": ""
+ },
+ {
+  "id": "C01",
+  "urut": 1,
+  "jenis": "ubah",
+  "lokasi": "Checklist I25, I26 · Dokumen RKAB D24 · Syarat RKAB no. 6",
+  "judul": "Bentuk jaminan reklamasi & pascatambang",
+  "lama": "Deposito berjangka",
+  "isi": "Rekening Giro di bank BUMN anggota Himbara, atas nama Dirjen/gubernur q.q. pemegang izin, bunga dikapitalisasi ke pokok",
+  "ref": "Diktum KELIMA; Lampiran I C.7.a"
+ },
+ {
+  "id": "C02",
+  "urut": 2,
+  "jenis": "ubah",
+  "lokasi": "Checklist I25 · Kalender T03, K10",
+  "judul": "Penempatan jaminan reklamasi",
+  "lama": "≤ 20 hari kerja sejak rencana disetujui",
+  "isi": "≤ 30 hari kalender sejak rencana disetujui; tahun berikutnya sekaligus satu periode atau paling lambat 31 Maret",
+  "ref": "Lampiran I C.7.b angka 7–8"
+ },
+ {
+  "id": "C03",
+  "urut": 3,
+  "jenis": "ubah",
+  "lokasi": "Checklist I26 · Kalender T09",
+  "judul": "Penempatan jaminan pascatambang",
+  "lama": "≤ 20 hari kerja (estimasi); 100% dua tahun sebelum IUP OP berakhir",
+  "isi": "≤ 30 hari kalender sejak rencana pascatambang disetujui; paling lambat 31 Maret tiap tahun dengan besaran sama; 100% pada tahun terakhir IUP OP",
+  "ref": "Lampiran I C.7.c angka 3–5"
+ },
+ {
+  "id": "C04",
+  "urut": 4,
+  "jenis": "ubah",
+  "lokasi": "Kalender T02 · Keterkaitan I04 → I08",
+  "judul": "Mengajukan rencana reklamasi OP",
+  "lama": "≤ 45 hari kerja sejak IUP OP terbit",
+  "isi": "≤ 30 hari kalender sejak IUP OP terbit, tambahan paling lama 30 hari kalender",
+  "ref": "Lampiran I C.2.b angka 1–2"
+ },
+ {
+  "id": "C05",
+  "urut": 5,
+  "jenis": "ubah",
+  "lokasi": "Kalender T05 · Timeline I08",
+  "judul": "Pemerintah menyetujui rencana reklamasi",
+  "lama": "≤ 45 hari kerja",
+  "isi": "≤ 30 hari kalender setelah lengkap dan benar, tambahan paling lama 30 hari kalender",
+  "ref": "Lampiran I C.2.b angka 3–4"
+ },
+ {
+  "id": "C06",
+  "urut": 6,
+  "jenis": "ubah",
+  "lokasi": "Kalender T04",
+  "judul": "Memperbaiki dokumen yang dikembalikan",
+  "lama": "≤ 20 hari kerja",
+  "isi": "Rencana reklamasi dan pascatambang: 30 hari kalender; perubahan rencana reklamasi OP: 20 hari kalender",
+  "ref": "Lampiran I C.2.b angka 8; C.3.b angka 7; C.5 huruf f"
+ },
+ {
+  "id": "C07",
+  "urut": 7,
+  "jenis": "ubah",
+  "lokasi": "Kalender T06 · Timeline I09",
+  "judul": "Pemerintah menyetujui rencana pascatambang",
+  "lama": "≤ 75 hari kerja",
+  "isi": "60 hari kalender, tambahan paling lama 30 hari kalender",
+  "ref": "Lampiran I C.5 huruf c–d"
+ },
+ {
+  "id": "C08",
+  "urut": 8,
+  "jenis": "ubah",
+  "lokasi": "Kalender K06 · Roadmap tahunan",
+  "judul": "Batas perubahan rencana reklamasi",
+  "lama": "31 Juli",
+  "isi": "30 September tahun berjalan",
+  "ref": "Lampiran I C.3.a angka 2; C.3.b angka 2"
+ },
+ {
+  "id": "C09",
+  "urut": 9,
+  "jenis": "ubah",
+  "lokasi": "Kalender K02",
+  "judul": "Laporan pelaksanaan reklamasi",
+  "lama": "31 Januari",
+  "isi": "Tetap 31 Januari, elektronik; wajib shapefile bukaan dan reklamasi serta citra drone ≤ 30 hari sebelum laporan",
+  "ref": "Lampiran I C.10.a angka 1"
+ },
+ {
+  "id": "C10",
+  "urut": 10,
+  "jenis": "ubah",
+  "lokasi": "Kalender T10 · Checklist I09",
+  "judul": "Batas penyelesaian pascatambang",
+  "lama": "5 tahun setelah IUP OP berakhir",
+  "isi": "5 tahun, dapat diperpanjang 1 kali paling lama 3 tahun; lewat batas diteruskan ke Ditjen Penegakan Hukum ESDM",
+  "ref": "Lampiran I C.8.c angka 2–4"
+ },
+ {
+  "id": "C11",
+  "urut": 11,
+  "jenis": "ubah",
+  "lokasi": "Checklist I08 · Sanksi S15",
+  "judul": "Penunjukan pihak ketiga pelaksana",
+  "lama": "Bila keberhasilan < 60% dua periode berturut-turut",
+  "isi": "Lewat lelang, bila 1 tahun setelah IUP berakhir tidak ada laporan dan pelaksanaan pascatambang, atau sampai akhir masa pascatambang keberhasilan belum 100%",
+  "ref": "Lampiran IV C.1"
+ },
+ {
+  "id": "C12",
+  "urut": 12,
+  "jenis": "ubah",
+  "lokasi": "Checklist I25 · Sanksi S15",
+  "judul": "Pencairan jaminan",
+  "lama": "Tidak dirinci",
+  "isi": "Hanya setelah nilai keberhasilan 100%, dinilai pihak ketiga independen ber-IUJP",
+  "ref": "Lampiran I C.9; Lampiran V"
+ },
+ {
+  "id": "C13",
+  "urut": 13,
+  "jenis": "ubah",
+  "lokasi": "Checklist I08 · Regulasi",
+  "judul": "Dasar pelimpahan kewenangan",
+  "lama": "Pelimpahan Kepmen 344.K/2025",
+  "isi": "Diktum KEDUA Kepmen 442: Dirjen Minerba",
+  "ref": "Diktum KEDUA"
+ }
+]

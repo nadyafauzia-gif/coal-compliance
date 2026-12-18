@@ -803,6 +803,62 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
 .cx-chain-arrow{flex:none;width:30px;display:grid;place-items:center;color:var(--color-fg-muted);}
 .cx-rm-out{position:absolute;height:26px;display:flex;align-items:center;font-size:11.5px;font-weight:600;white-space:nowrap;color:var(--color-fg);}
 .cx-pdate{display:grid;gap:4px;margin-top:6px;font-size:12.5px;}.cx-pdate .cx-input{padding:7px 10px;font-size:13.5px;}.cx-pdate small{font-size:12px;}
+/* v5: reklamasi & Kepmen 442 */
+.cx-rek-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start;}
+@media (max-width:1180px){.cx-rek-grid{grid-template-columns:1fr;}}
+.cx-rek-col{display:grid;gap:22px;min-width:0;}
+.cx-rek-form{display:grid;gap:18px;}
+.cx-rek-f{display:grid;gap:7px;min-width:0;}
+.cx-rek-l{font-size:13px;font-weight:600;color:var(--color-fg-muted);}
+.cx-rek-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.cx-rek-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+.cx-rek-5 label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--color-fg-muted);}
+.cx-rek-form .cx-input,.cx-rek-form .cx-select{min-height:44px;border-radius:12px;width:100%;box-sizing:border-box;font-size:15px;box-shadow:0 4px 12px rgba(40,64,90,.06);}
+.cx-rek-5 .cx-input{font-weight:600;padding:6px 8px;}
+.cx-rek-seg{display:flex;gap:6px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--color-fg) 5%,transparent);}
+.cx-rek-seg button{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--color-fg-muted);font:inherit;font-size:14px;cursor:pointer;}
+.cx-rek-seg button[aria-checked="true"]{background:var(--sf-dark);color:var(--sf-on-dark);font-weight:700;box-shadow:var(--sf-btn-shadow);}
+.cx-rek-meth{display:grid;gap:8px;}
+.cx-rek-meth .cx-pmode{width:100%;gap:3px;padding:12px 14px;}
+.cx-rek-sep{display:grid;gap:12px;padding-top:16px;border-top:1px solid var(--color-border-line);}
+.cx-rek-sep b{display:block;font-size:15px;font-weight:600;}.cx-rek-sep small{font-size:12.5px;}
+.cx-rek-hero{display:grid;gap:6px;padding:20px 22px;border-radius:20px;background:color-mix(in srgb,#8B87E8 20%,var(--color-panel));box-shadow:var(--sf-shadow);}
+.cx-rek-hero .k{font-size:13px;font-weight:600;color:var(--color-fg-muted);}
+.cx-rek-hero .v{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;}
+.cx-rek-hero .s{font-size:13px;color:var(--color-fg-muted);}
+.cx-rek-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 16px;}
+.cx-rek-kpi{display:grid;gap:4px;padding:16px 18px;border-radius:18px;box-shadow:var(--sf-btn-shadow);}
+.cx-rek-kpi.g{background:color-mix(in srgb,#2E9D62 14%,var(--color-panel));}.cx-rek-kpi.a{background:color-mix(in srgb,#E8A23A 16%,var(--color-panel));}
+.cx-rek-kpi .k{font-size:12.5px;font-weight:600;color:var(--color-fg-muted);}.cx-rek-kpi .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;}.cx-rek-kpi .s{font-size:12px;color:var(--color-fg-muted);}
+.cx-rek-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:150px;padding:10px 12px 0;margin:8px 0 16px;border-radius:16px;background:color-mix(in srgb,var(--color-fg) 4%,transparent);}
+.cx-rek-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;}
+.cx-rek-bar i{display:block;width:100%;max-width:64px;border-radius:10px 10px 4px 4px;background:#2E9D62;box-shadow:0 6px 14px rgba(40,64,90,.16);}
+.cx-rek-bar.laut i{background:#3B82C4;}
+.cx-rek-bar b{font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;}.cx-rek-bar span{font-size:12px;color:var(--color-fg-muted);padding-bottom:6px;}
+.cx-rek-t .num{text-align:right;font-variant-numeric:tabular-nums;}
+.cx-rek-t tfoot td,.cx-rek-t tfoot th{font-weight:700;border-top:1px solid var(--color-border-line);padding:8px 10px;text-align:left;}
+.cx-rek-t tfoot .num{text-align:right;}
+.cx-rek-gap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,#E8A23A 16%,var(--color-panel));}
+.cx-rek-gap b{display:block;font-size:14px;}.cx-rek-gap small{font-size:12.5px;color:var(--color-fg-muted);}.cx-rek-gap .r{font-size:13px;font-weight:700;}
+.cx-rek-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16.5rem),1fr));gap:12px;}
+.cx-rek-card{display:grid;gap:6px;align-content:start;padding:16px;border-radius:18px;background:var(--sf-solid);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);}
+.cx-rek-card b{font-size:14.5px;font-weight:600;line-height:1.3;}.cx-rek-card span{font-size:12.5px;color:var(--color-fg-muted);line-height:1.45;}.cx-rek-card small{font-size:12px;color:var(--color-fg-muted);}
+.cx-rek-card .tag{justify-self:start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,#7C6FE0 16%,var(--color-panel));color:#4B47C9;}
+.cx-rek-card .tag.r{background:color-mix(in srgb,#2E9D62 15%,var(--color-panel));color:#1E6B42;}
+.cx-rek-card .tag.c{background:color-mix(in srgb,#3B82C4 15%,var(--color-panel));color:#2563A8;}
+.cx-reg442-ban{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:20px 22px;border-radius:20px;background:color-mix(in srgb,#8B87E8 20%,var(--color-panel));margin-bottom:8px;}
+.cx-reg442-ban > div:first-child{flex:1 1 30rem;display:grid;gap:6px;}
+.cx-reg442-k{font-size:13px;font-weight:700;color:#4B47C9;}
+.cx-reg442-n{display:flex;gap:10px;flex-wrap:wrap;}
+.cx-reg442-n div{display:grid;gap:2px;padding:12px 16px;border-radius:16px;background:var(--sf-solid);box-shadow:var(--sf-btn-shadow);}
+.cx-reg442-n b{font-size:24px;font-weight:700;}.cx-reg442-n span{font-size:12px;color:var(--color-fg-muted);}
+.cx-reg442-h{margin:18px 0 10px;font-size:16px;font-weight:600;}
+.cx-chg{min-width:960px;}.cx-chg td,.cx-chg th{vertical-align:top;white-space:normal;line-height:1.45;}
+.cx-chg td.old{color:var(--color-fg-muted);}.cx-chg td.new{font-weight:600;}
+.cx-reg442 .cx-tablebox{max-height:none;}
+#rek-steps .cx-chain-step{flex:1 1 150px;min-width:0;}
+[data-theme="dark"] .cx-reg442-k,[data-theme="dark"] .cx-rek-card .tag{color:var(--color-fg);}
+
 </style>
 
 <div class="cx cx-soft" id="cx-app">
@@ -816,6 +872,7 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
       <button class="cx-tab" role="tab" id="tab-peta" data-page="peta" title="Keterkaitan" aria-label="Keterkaitan" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8.5M16 7.5l-3 8.5M8.5 6h7"/></svg><span>Keterkaitan</span></button>
       <button class="cx-tab" role="tab" id="tab-rkab" data-page="rkab" title="Dokumen RKAB" aria-label="Dokumen RKAB" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>Dokumen RKAB</span></button>
       <button class="cx-tab" role="tab" id="tab-pelabuhan" data-page="pelabuhan" aria-selected="false" title="Pelabuhan" aria-label="Pelabuhan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M12 3v10M8 8h8"/></svg><span>Pelabuhan</span></button>
+      <button class="cx-tab" role="tab" id="tab-reklamasi" data-page="reklamasi" aria-selected="false" title="Reklamasi" aria-label="Reklamasi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 11 11 5 20 5c0 9-6 15-14 15M5 19l7-7"/></svg><span>Reklamasi</span></button>
       <button class="cx-tab" role="tab" id="tab-kalender" data-page="kalender" title="Kalender" aria-label="Kalender" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Kalender</span></button>
       <button class="cx-tab" role="tab" id="tab-permen17" data-page="permen17" title="Permen 17" aria-label="Permen 17" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Permen 17</span></button>
       <button class="cx-tab" role="tab" id="tab-regulasi" data-page="regulasi" title="Regulasi" aria-label="Regulasi" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14M5 8l-2.5 6a3 3 0 005 0zM19 8l-2.5 6a3 3 0 005 0zM8 21h8"/></svg><span>Regulasi</span></button>
@@ -1054,10 +1111,80 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
     </article>
   </section>
 
+  <!-- REKLAMASI -->
+  <section class="cx-page" id="reklamasi" role="tabpanel" aria-labelledby="tab-reklamasi" hidden>
+    <div class="cx-subgrp" data-sub="Simulasi jaminan reklamasi">
+      <div class="cx-rek-grid">
+        <article class="cx-card" id="card-rek-in">
+          <header><h2 class="cx-sec-title">Data rencana</h2><p class="cx-sec-note">Isi sesuai dokumen rencana reklamasi 5 tahunan yang akan diajukan. Angka awal adalah contoh.</p></header>
+          <div class="cx-rek-form" id="rek-form" data-source="sbr">
+            <div class="cx-rek-f"><span class="cx-rek-l">Wilayah reklamasi</span>
+              <div class="cx-rek-seg" role="radiogroup" aria-label="Wilayah reklamasi">
+                <button type="button" role="radio" data-zone="darat" aria-checked="true">Darat · revegetasi</button>
+                <button type="button" role="radio" data-zone="laut" aria-checked="false">Laut</button>
+              </div></div>
+            <div class="cx-rek-2">
+              <label class="cx-rek-f"><span class="cx-rek-l">Provinsi</span><select class="cx-select" id="rek-prov"></select></label>
+              <label class="cx-rek-f"><span class="cx-rek-l">Tahun pertama periode (N+1)</span><select class="cx-select" id="rek-start"></select></label>
+            </div>
+            <div class="cx-rek-f"><span class="cx-rek-l" id="rek-area-l">Luas rencana bukaan lahan per tahun (ha)</span>
+              <div class="cx-rek-5">
+                <label><span id="rek-y0">N+1</span><input class="cx-input" type="number" min="0" step="0.1" inputmode="decimal" id="rek-a0"></label>
+                <label><span id="rek-y1">N+2</span><input class="cx-input" type="number" min="0" step="0.1" inputmode="decimal" id="rek-a1"></label>
+                <label><span id="rek-y2">N+3</span><input class="cx-input" type="number" min="0" step="0.1" inputmode="decimal" id="rek-a2"></label>
+                <label><span id="rek-y3">N+4</span><input class="cx-input" type="number" min="0" step="0.1" inputmode="decimal" id="rek-a3"></label>
+                <label><span id="rek-y4">N+5</span><input class="cx-input" type="number" min="0" step="0.1" inputmode="decimal" id="rek-a4"></label>
+              </div>
+              <small class="cx-muted">Dasar hitung adalah luas bukaan lahan, bukan luas yang direklamasi (Lampiran I C.7.b angka 5).</small></div>
+            <div class="cx-rek-f"><span class="cx-rek-l">Nilai SBR yang dipakai</span>
+              <div class="cx-rek-meth" role="radiogroup" aria-label="Nilai SBR yang dipakai">
+                <button type="button" class="cx-pmode" role="radio" data-method="akhir" aria-checked="true"><b id="rek-m-akhir">SBR tahun terakhir periode</b><small>Lampiran II C.1 huruf b. Lebih konservatif.</small></button>
+                <button type="button" class="cx-pmode" role="radio" data-method="tahunan" aria-checked="false"><b>SBR tahun masing-masing bukaan</b><small>Keterangan Matriks: nilai pada saat pelaksanaan reklamasi.</small></button>
+              </div></div>
+            <div class="cx-rek-sep">
+              <div><b>Penyesuaian jaminan lama (masa transisi)</b><small class="cx-muted">Untuk jaminan yang disetujui sebelum Kepmen 442, Diktum KEENAM huruf c–d. SBR penyesuaian mengikuti pilihan di atas (asumsi).</small></div>
+              <div class="cx-rek-2">
+                <label class="cx-rek-f"><span class="cx-rek-l">Luas sudah dijaminkan (ha)</span><input class="cx-input" type="number" min="0" step="0.1" inputmode="decimal" id="rek-dijamin"></label>
+                <label class="cx-rek-f"><span class="cx-rek-l">Nilai jaminan ditempatkan (Rp juta)</span><input class="cx-input" type="number" min="0" step="1" inputmode="decimal" id="rek-nilai"></label>
+                <label class="cx-rek-f"><span class="cx-rek-l">Bukaan disetujui belum dijaminkan (ha)</span><input class="cx-input" type="number" min="0" step="0.1" inputmode="decimal" id="rek-belum"></label>
+                <label class="cx-rek-f"><span class="cx-rek-l">Sisa masa berlaku izin (tahun)</span><input class="cx-input" type="number" min="0" step="1" inputmode="numeric" id="rek-sisa"></label>
+              </div>
+            </div>
+            <div class="cx-tools"><button type="button" class="cx-btn" id="rek-clear">Kosongkan</button><button type="button" class="cx-btn" id="rek-sample">Isi contoh</button></div>
+          </div>
+        </article>
+        <div class="cx-rek-col">
+          <article class="cx-card" id="card-rek-out">
+            <div class="cx-rek-hero" id="rek-hero" data-source="sbr"></div>
+            <div class="cx-rek-kpis" id="rek-kpi"></div>
+            <div class="cx-rek-l">Jaminan per tahun (Rp juta)</div>
+            <div class="cx-rek-bars" id="rek-bars" role="img" aria-label="Jaminan per tahun"></div>
+            <div class="cx-tablebox">
+              <table class="cx-table cx-rek-t" aria-label="Rincian jaminan per tahun" data-source="sbr">
+                <thead><tr><th>Tahun</th><th class="num" id="rek-col-area">Bukaan (ha)</th><th class="num">SBR (Rp juta/ha)</th><th class="num">Jaminan (Rp juta)</th></tr></thead>
+                <tbody id="tb-rek"></tbody>
+                <tfoot id="tf-rek"></tfoot>
+              </table>
+            </div>
+          </article>
+          <article class="cx-card" id="card-rek-sched">
+            <header><h2 class="cx-sec-title">Jadwal penempatan</h2><p class="cx-sec-note">Rekening Giro di bank BUMN anggota Himbara, atas nama Dirjen/gubernur q.q. pemegang izin.</p></header>
+            <div class="cx-chain-row" id="rek-steps"></div>
+            <div class="cx-rek-gap" id="rek-gap"></div>
+          </article>
+        </div>
+      </div>
+      <article class="cx-card" id="card-rek-asumsi">
+        <header><h2 class="cx-sec-title">Asumsi &amp; batasan simulasi</h2></header>
+        <div class="cx-rek-cards" id="rek-asumsi" data-source="reklamasi_info"></div>
+      </article>
+    </div>
+  </section>
+
   <!-- KALENDER -->
   <section class="cx-page" id="kalender" role="tabpanel" aria-labelledby="tab-kalender" hidden>
     <article class="cx-card" id="card-year">
-      <header><h2 class="cx-sec-title">Roadmap kepatuhan tahunan</h2><p class="cx-sec-note">Satu baris per tema. Pita adalah jendela waktu pengajuan, titik adalah tenggat (Permen ESDM 17/2025, Kepmen 344.K/2025, Permenhub PM 52/2021). Garis merah menandai hari ini.</p></header>
+      <header><h2 class="cx-sec-title">Roadmap kepatuhan tahunan</h2><p class="cx-sec-note">Satu baris per tema. Pita adalah jendela waktu pengajuan, titik adalah tenggat (Permen ESDM 17/2025, Kepmen 442.K/2026, Permenhub PM 52/2021). Garis merah menandai hari ini.</p></header>
       <div class="cx-year" id="year" data-source="kalender" style="min-height:9rem"></div>
     </article>
     <article class="cx-card" id="card-dl">
@@ -1098,8 +1225,25 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
 
   <!-- REGULASI -->
   <section class="cx-page" id="regulasi" role="tabpanel" aria-labelledby="tab-regulasi" hidden>
+    <article class="cx-card cx-reg442" id="card-reg442">
+      <div class="cx-reg442-ban">
+        <div><span class="cx-reg442-k">Pembaruan regulasi · 26 November 2026</span>
+          <h2 class="cx-sec-title">Kepmen ESDM 344.K/2025 dicabut dan diganti Kepmen ESDM 442.K/MB.01/MEM.B/2026</h2>
+          <p class="cx-sec-note">Diktum KEDELAPAN juga mencabut Lampiran VI Kepmen 1827.K/MEM/2018. Rencana reklamasi dan pascatambang yang sudah disetujui tetap berlaku selama tidak ada perubahan (Diktum KEENAM huruf a).</p></div>
+        <div class="cx-reg442-n" id="reg442-n" data-source="reklamasi_info"></div>
+      </div>
+      <h3 class="cx-reg442-h">Yang diganti di dashboard</h3>
+      <div class="cx-tablebox">
+        <table class="cx-table cx-chg" aria-label="Perubahan isi dashboard karena Kepmen 442">
+          <thead><tr><th>Topik</th><th>Sebelumnya (344)</th><th>Kepmen 442</th><th class="col-masa">Bagian dashboard</th><th class="col-masa">Dasar</th></tr></thead>
+          <tbody id="tb-chg" data-source="reklamasi_info"></tbody>
+        </table>
+      </div>
+      <h3 class="cx-reg442-h">Ketentuan baru yang ditambahkan</h3>
+      <div class="cx-rek-cards" id="reg-new" data-source="reklamasi_info"></div>
+    </article>
     <article class="cx-card" id="card-reg">
-      <header><h2 class="cx-sec-title">Peta regulasi</h2><p class="cx-sec-note">Status per 21 Oktober 2026. Klik nomor untuk membuka sumber bila tersedia.</p></header>
+      <header><h2 class="cx-sec-title">Peta regulasi</h2><p class="cx-sec-note">Status per 18 Desember 2026. Klik nomor untuk membuka sumber bila tersedia.</p></header>
       <div class="cx-reg-status" id="regstat" data-source="reg_status"></div>
       <div class="cx-tablebox">
         <table class="cx-table" id="tbl-reg" data-source="regulasi" data-row-key="id">
@@ -1116,7 +1260,7 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
     </article>
   </section>
 
-  <p class="cx-foot">Bahan edukasi dan alat bantu kontrol internal, bukan nasihat hukum. Ketentuan disarikan dari UU Minerba, PP 96/2021 beserta perubahannya, PP 28/2025, Permen ESDM 17/2025 jo 6/2026 (seluruh Pasal 2–35 dipetakan di tab Permen 17), Kepmen ESDM 341.K/2025, 344.K/2025 dan 365.K/2026, serta regulasi lingkungan, kehutanan, dan tata ruang terkait. Durasi timeline adalah batas waktu layanan pemerintah sejak dokumen lengkap, belum termasuk waktu penyusunan dokumen oleh perusahaan kecuali yang ditandai "Perusahaan". Selalu verifikasi ke JDIH dan instansi penerbit. Status, centang dokumen, dan durasi yang Anda ubah tersimpan di browser ini saja. <button class="cx-btn" type="button" id="cx-reset-saved" style="margin-left:6px">Hapus data tersimpan</button></p>
+  <p class="cx-foot">Bahan edukasi dan alat bantu kontrol internal, bukan nasihat hukum. Ketentuan disarikan dari UU Minerba, PP 96/2021 beserta perubahannya, PP 28/2025, Permen ESDM 17/2025 jo 6/2026 (seluruh Pasal 2–35 dipetakan di tab Permen 17), Kepmen ESDM 341.K/2025, 442.K/2026 (menggantikan 344.K/2025) dan 365.K/2026, serta regulasi lingkungan, kehutanan, dan tata ruang terkait. Durasi timeline adalah batas waktu layanan pemerintah sejak dokumen lengkap, belum termasuk waktu penyusunan dokumen oleh perusahaan kecuali yang ditandai "Perusahaan". Selalu verifikasi ke JDIH dan instansi penerbit. Status, centang dokumen, dan durasi yang Anda ubah tersimpan di browser ini saja. <button class="cx-btn" type="button" id="cx-reset-saved" style="margin-left:6px">Hapus data tersimpan</button></p>
   </div>
 </div>
 </div>

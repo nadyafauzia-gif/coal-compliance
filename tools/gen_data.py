@@ -1111,6 +1111,160 @@ RANTAI = {"T01":("Setelah IUP OP atau perpanjangannya terbit",1),"T11":("Setelah
           "T09":("Menjelang dan setelah IUP OP berakhir",1),"T10":("Menjelang dan setelah IUP OP berakhir",2),
           "T16":("Setelah persetujuan Tersus untuk kepentingan umum terbit",1),"T17":("Setelah persetujuan Tersus untuk kepentingan umum terbit",2),
           "T18":("Setelah persetujuan Tersus untuk kepentingan umum terbit",3)}
+# --- Kepmen ESDM 442.K/MB.01/MEM.B/2026 (26 Nov 2026) menggantikan 344.K/2025 ---
+K442 = "Kepmen ESDM 442.K/MB.01/MEM.B/2026"
+HKAL = "hari kalender"
+def _upd(lst, rid, **kw):
+    for _x in lst:
+        if _x["id"] == rid:
+            _x.update(kw); return _x
+    raise KeyError(rid)
+_upd(izin, "I08",
+     instansi="Dirjen Minerba (pelimpahan Diktum KEDUA Kepmen 442.K/2026)",
+     dasar_hukum=f"PP 78/2010; Permen ESDM 26/2018; {K442} Lampiran I huruf C angka 1–3",
+     dokumen=" | ".join(["Dokumen rencana reklamasi 5 tahunan sesuai Format 5 Kepmen 442.K/2026",
+        "Surat pernyataan kebenaran dokumen (Format 2)","Rencana bukaan lahan & program reklamasi per tahun (Format 6)",
+        "Shapefile rencana bukaan & reklamasi per tahun; realisasi bukaan paling lambat 4 bulan sebelum permohonan",
+        "Kriteria keberhasilan (Format 7); kajian untuk reklamasi bentuk lain dan void","Fasilitas pembibitan (nursery) bagi pemegang AMDAL"]),
+     fungsi="Persetujuan sekaligus menetapkan besaran jaminan reklamasi OP dan jaminan pascatambang (Lampiran I C.2.b angka 9). Jaminan dihitung dari luas bukaan lahan × standar biaya reklamasi (SBR) provinsi; simulasinya ada di menu Reklamasi.",
+     konsekuensi="Bila 1 tahun setelah IUP berakhir tidak ada laporan dan pelaksanaan pascatambang, atau sampai akhir masa pascatambang keberhasilan belum 100%, Dirjen menunjuk pihak ketiga lewat lelang dengan memakai jaminan yang ditempatkan (Lampiran IV).",
+     tenggat="Diajukan ≤ 30 hari kalender setelah IUP OP terbit (+30); periode berikutnya ≤ 30 hari kalender sebelum periode berjalan berakhir; perubahan paling lambat 30 September",
+     durasi=30, durasi_satuan=HKAL, durasi_jenis="Regulasi", durasi_pihak="Pemerintah",
+     durasi_dasar="Kepmen ESDM 442.K/2026 Lampiran I C.2.b angka 3–4: persetujuan ≤ 30 hari kalender setelah permohonan lengkap dan benar, dapat ditambah paling lama 30 hari kalender; perbaikan oleh perusahaan ≤ 30 hari kalender.")
+_upd(izin, "I09",
+     dasar_hukum=f"PP 78/2010; {K442} Lampiran I huruf C angka 4–6",
+     masa_berlaku="Hingga pascatambang selesai: 5 tahun setelah IUP berakhir (+1× paling lama 3 tahun)",
+     tenggat="Diajukan ≤ 30 hari kalender setelah IUP OP terbit (+30); perubahan ≤ 45 hari kalender setelah perpanjangan IUP OP",
+     durasi=60, durasi_satuan=HKAL, durasi_jenis="Regulasi", durasi_pihak="Pemerintah",
+     durasi_dasar="Kepmen ESDM 442.K/2026 Lampiran I C.5 huruf c–d: persetujuan 60 hari kalender, dapat ditambah paling lama 30 hari kalender; perubahan setelah perpanjangan disetujui ≤ 90 hari kalender.")
+_upd(izin, "I25",
+     nama="Jaminan reklamasi (Rekening Giro bank Himbara)",
+     instansi="Ditjen Minerba; bank BUMN anggota Himbara",
+     dasar_hukum=f"PP 78/2010; {K442} Diktum KELIMA, Lampiran I C.7 & Lampiran II (SBR); Permen ESDM 17/2025 Pasal 5 ayat (1) huruf b angka 6",
+     dokumen=" | ".join(["Bukti Rekening Giro di bank BUMN anggota Himbara atas nama Dirjen Minerba/gubernur q.q. perusahaan, bunga dikapitalisasi (Rp atau USD; mata uang tidak dapat diubah)",
+        "Penetapan besaran jaminan dalam persetujuan rencana reklamasi","Bukti penempatan untuk 1 tahun sebelum tahun permohonan RKAB",
+        "Pemindahan jaminan lama (deposito atau bank non-Himbara) ke Rekening Giro Himbara",
+        "Penyesuaian nilai ke SBR bila ada bukaan belum dijaminkan atau nilai per ha di bawah SBR"]),
+     fungsi="Syarat RKAB. Sejak Kepmen 442.K/2026 (26 November 2026), seluruh jaminan wajib berupa Rekening Giro di bank BUMN anggota Himbara. Besaran = luas bukaan lahan × SBR provinsi (Lampiran II Matriks 1); simulasinya ada di menu Reklamasi.",
+     konsekuensi="Tanpa bukti penempatan, RKAB tidak memenuhi syarat. Pencairan hanya setelah keberhasilan 100% dinilai pihak ketiga independen. Penurunan kualitas > 10% pada area yang jaminannya sudah dicairkan wajib dijaminkan kembali.",
+     tenggat="≤ 30 hari kalender setelah rencana reklamasi disetujui; tahun berikutnya sekaligus atau paling lambat 31 Maret",
+     durasi=30, durasi_satuan=HKAL, durasi_jenis="Regulasi", durasi_pihak="Perusahaan",
+     durasi_dasar="Kepmen ESDM 442.K/2026 Lampiran I C.7.b angka 7–8: penempatan ≤ 30 hari kalender sejak rencana disetujui; tahun berikutnya paling lambat 31 Maret.")
+_upd(izin, "I26",
+     instansi="Ditjen Minerba; bank BUMN anggota Himbara",
+     dasar_hukum=f"PP 78/2010; {K442} Diktum KELIMA & Lampiran I C.7.c",
+     dokumen=" | ".join(["Bukti Rekening Giro jaminan pascatambang di bank BUMN anggota Himbara","Jadwal penempatan tahunan dengan besaran sama hingga 100%"]),
+     fungsi="Ditempatkan sekaligus atau tiap tahun dengan besaran sama, dan sudah 100% pada tahun terakhir masa berlaku IUP OP.",
+     tenggat="≤ 30 hari kalender setelah rencana pascatambang disetujui; tahun berikutnya paling lambat 31 Maret",
+     durasi=30, durasi_satuan=HKAL, durasi_jenis="Regulasi", durasi_pihak="Perusahaan",
+     durasi_dasar="Kepmen ESDM 442.K/2026 Lampiran I C.7.c angka 3–5.")
+for _r in relasi:
+    if _r["id"] == "I04-I08": _r["keterangan"] = "Rencana reklamasi OP diajukan paling lambat 30 hari kalender setelah IUP OP terbit."
+_upd(sanksi, "S15", pelanggaran="Tidak menempatkan jaminan reklamasi atau keberhasilan reklamasi belum 100%",
+     dasar_hukum=f"PP 78/2010; {K442} Lampiran I C.8–C.9 & Lampiran IV; Permen ESDM 17/2025 Pasal 5",
+     ancaman="RKAB tidak memenuhi syarat; sanksi administratif; pihak ketiga ditunjuk lewat lelang dengan memakai jaminan bila reklamasi/pascatambang tidak selesai 100%")
+for _s in syarat:
+    if _s.get("no") == 6 and _s.get("jenis","OP") == "OP": _s["cek"] = "Rekening Giro di bank BUMN anggota Himbara sesuai penetapan besaran jaminan (Kepmen 442.K/2026)."
+_upd(dokumen_rkab, "D24", isi="Rekening Giro di bank BUMN anggota Himbara sesuai rencana reklamasi yang disetujui (Kepmen 442.K/2026).")
+_upd(kalender, "K02", kegiatan="Laporan pelaksanaan reklamasi tahunan (darat & laut), dengan shapefile dan citra drone ≤ 30 hari", dasar=f"{K442} Lampiran I C.10.a")
+_upd(kalender, "K06", bulan=9, tanggal=30, dasar=f"{K442} Lampiran I C.3.b angka 2")
+for _id, _keg, _nil, _sat in [("T02","Mengajukan rencana reklamasi sejak IUP OP terbit (dapat ditambah 30 hari kalender)",30,HKAL),
+        ("T03","Menempatkan jaminan reklamasi sejak rencana disetujui",30,HKAL),
+        ("T04","Memperbaiki rencana reklamasi/pascatambang yang dikembalikan (perubahan rencana reklamasi OP: 20 hari kalender)",30,HKAL),
+        ("T05","Pemerintah menyetujui rencana reklamasi (dapat ditambah 30 hari kalender)",30,HKAL),
+        ("T06","Pemerintah menyetujui rencana pascatambang (dapat ditambah 30 hari kalender)",60,HKAL),
+        ("T09","Jaminan pascatambang mencapai 100% pada tahun terakhir masa berlaku IUP OP",None,"tahun terakhir IUP OP"),
+        ("T10","Menyelesaikan pascatambang setelah IUP OP berakhir (dapat diperpanjang 1× paling lama 3 tahun)",5,"tahun")]:
+    _upd(kalender, _id, kegiatan=_keg, nilai=_nil, satuan=_sat, dasar=f"{K442} Lampiran I")
+_n = max(x["urut"] for x in kalender)
+for _id,_kat,_keg,_nil,_sat,_b,_t,_das in [
+  ("K10","Siklus tahunan","Penempatan jaminan reklamasi & pascatambang tahun berjalan",None,"",3,31,f"{K442} Lampiran I C.7.b angka 8 & C.7.c angka 4"),
+  ("T19","Tenggat sejak peristiwa","Mengajukan rencana pascatambang sejak IUP OP terbit (dapat ditambah 30 hari kalender)",30,HKAL,None,None,f"{K442} Lampiran I C.5 huruf a–b"),
+  ("T20","Tenggat sejak peristiwa","Mengajukan rencana reklamasi periode berikutnya, sebelum periode berjalan berakhir",30,HKAL,None,None,f"{K442} Lampiran I C.2.b angka 10–11"),
+  ("T21","Tenggat sejak peristiwa","Evaluasi keseimbangan bukaan lahan dan jaminan reklamasi (paling cepat 6 bulan) sebelum IUP berakhir",3,"bulan (paling lambat)",None,None,f"{K442} Lampiran I C.8.d angka 1–2"),
+  ("T22","Tenggat sejak peristiwa","Mengajukan perubahan rencana pascatambang setelah perpanjangan IUP OP",45,HKAL,None,None,f"{K442} Lampiran I C.6 huruf b")]:
+    _n += 1
+    kalender.append(dict(id=_id, kategori=_kat, kegiatan=_keg, nilai=_nil, satuan=_sat, bulan=_b, tanggal=_t,
+                         dasar=_das, urut=_n, bulan_akhir=None, tanggal_akhir=None))
+TEMA["K10"] = "Reklamasi"
+RANTAI.update({"T19":("Setelah IUP OP atau perpanjangannya terbit",4.5),"T22":("Setelah IUP OP atau perpanjangannya terbit",6.5),
+               "T20":("Setelah IUP OP atau perpanjangannya terbit",8),"T21":("Menjelang dan setelah IUP OP berakhir",1),
+               "T09":("Menjelang dan setelah IUP OP berakhir",2),"T10":("Menjelang dan setelah IUP OP berakhir",3)})
+_upd(regulasi, "R21", status="Dicabut", peran="Dicabut oleh Kepmen ESDM 442.K/2026 (Diktum KEDELAPAN) sejak 26 November 2026.", sorotan="")
+_r22 = _upd(regulasi, "R22", peran="Pedoman KTT, SMKP, pengelolaan teknis & lingkungan. Lampiran VI (reklamasi) dicabut oleh Kepmen ESDM 442.K/2026.")
+regulasi.append(Rg("R27","Kepmen",K442,"Pedoman Teknis Pelaksanaan Reklamasi dan Pascatambang","Berlaku",
+    "Berlaku 26 November 2026, menggantikan Kepmen 344.K/2025: format dokumen, standar biaya reklamasi (SBR) per provinsi 2025–2035, PKAR, pihak ketiga pelaksana dan penilai.",
+    sorotan="Jaminan reklamasi & pascatambang wajib Rekening Giro di bank BUMN anggota Himbara; tenggat dihitung dalam hari kalender; batas perubahan rencana reklamasi 30 September; pencairan hanya bila keberhasilan 100%.",
+    url="", urut=21))
+_r21 = _upd(regulasi, "R21", urut=21.5)
+
+# --- SBR: Lampiran II Matriks 1 (revegetasi, per provinsi) & Matriks 2 (laut), Rp juta/ha ---
+_SBRG = {
+  "a":[147.1,155.9,165.3,175.2,185.7,196.9,207.0,217.7,228.9,240.6,253.0],
+  "b":[159.9,169.5,179.7,190.4,201.9,214.0,225.0,236.6,248.8,261.6,275.1],
+  "c":[117.8,124.9,132.4,140.3,148.7,157.6,165.8,174.3,183.3,192.7,202.6],
+  "d":[185.5,196.6,208.4,220.9,234.2,248.2,261.0,274.5,288.6,303.5,319.1],
+  "e":[124.7,132.2,140.1,148.5,157.4,166.9,175.5,184.5,194.0,204.0,214.5],
+  "f":[127.9,135.6,143.7,152.3,161.5,171.2,180.0,189.2,199.0,209.2,220.0],
+  "g":[179.1,189.8,201.2,213.3,226.1,239.7,252.0,265.0,278.6,293.0,308.1],
+  "h":[172.7,183.1,194.0,205.7,218.0,231.1,243.0,255.5,268.7,282.5,297.1],
+  "i":[153.5,162.7,172.5,182.8,193.8,205.4,216.0,227.1,238.8,251.1,264.0],
+  "j":[199.3,211.3,223.9,237.4,251.6,266.7,280.4,294.9,310.1,326.0,342.8],
+  "k":[187.6,198.9,210.8,223.4,236.8,251.1,264.0,277.6,291.9,306.9,322.7],
+  "l":[175.9,186.5,197.6,209.5,222.1,235.4,247.5,260.3,273.7,287.8,302.6],
+  "m":[228.6,242.3,256.9,272.3,288.6,305.9,321.7,338.2,355.7,374.0,393.2]}
+_PROV = [("Aceh","a"),("Sumatera Utara","a"),("Riau","b"),("Kepulauan Riau","c"),("Sumatera Barat","a"),("Jambi","b"),("Bengkulu","b"),
+  ("Sumatera Selatan","d"),("Kepulauan Bangka Belitung","e"),("Lampung","f"),("Banten","b"),("Jawa Barat","b"),("Jawa Tengah","b"),
+  ("D.I. Yogyakarta","b"),("Jawa Timur","b"),("Nusa Tenggara Barat","d"),("Nusa Tenggara Timur","d"),("Kalimantan Utara","g"),
+  ("Kalimantan Selatan","h"),("Kalimantan Tengah","h"),("Kalimantan Timur","i"),("Kalimantan Barat","a"),("Sulawesi Barat","j"),
+  ("Sulawesi Selatan","j"),("Sulawesi Tengah","k"),("Sulawesi Tenggara","j"),("Sulawesi Utara","l"),("Gorontalo","l"),
+  ("Maluku Utara","l"),("Maluku","l"),("Papua","m"),("Papua Barat","m"),("Papua Barat Daya","m"),("Papua Pegunungan","m"),
+  ("Papua Selatan","m"),("Papua Tengah","m")]
+sbr = []
+for _k,(_p,_g) in enumerate(_PROV):
+    _row = dict(id=f"P{_k+1:02d}", urut=_k+1, wilayah="darat", provinsi=_p, sumber=f"{K442} Lampiran II Matriks 1")
+    for _i,_v in enumerate(_SBRG[_g]): _row[f"y{2025+_i}"] = _v
+    sbr.append(_row)
+_laut = dict(id="L01", urut=99, wilayah="laut", provinsi="Nasional (wilayah laut)", sumber=f"{K442} Lampiran II Matriks 2", y2025=None)
+for _y,_v in zip(range(2026,2036),[53.40,57.03,60.91,65.05,69.47,73.05,76.81,80.77,84.92,89.30]): _laut[f"y{_y}"] = _v
+sbr.append(_laut)
+assert len(sbr) == 37 and sbr[17]["provinsi"] == "Kalimantan Utara" and sbr[17]["y2031"] == 252.0
+
+reklamasi_info = []
+for _k,(_j,_lok,_t,_d,_ref) in enumerate([
+  ("baru","Simulasi","Penyesuaian jaminan lama ke SBR","Jaminan yang sudah disetujui disesuaikan bila ada bukaan belum dijaminkan atau nilai per ha di bawah SBR; boleh ditempatkan sekaligus atau bertahap tiap tahun selama 5 tahun (atau sisa masa izin) dengan besaran sama.","Diktum KEENAM huruf c–e"),
+  ("baru","Checklist I25","Pemindahan jaminan ke Rekening Giro Himbara","Jaminan di bank Himbara dalam bentuk selain giro diubah atas perintah Dirjen/gubernur; jaminan di bank non-Himbara ditempatkan ulang dulu, lalu yang lama dicairkan. Bunga selama pemindahan menjadi milik pemegang izin.","Diktum KEENAM huruf f–h"),
+  ("baru","Kalender T20","Rencana reklamasi periode berikutnya","Diajukan ≤ 30 hari kalender sebelum periode berjalan berakhir, tambahan paling lama 30 hari kalender.","Lampiran I C.2.b angka 10–11"),
+  ("baru","Kalender T19","Mengajukan rencana pascatambang","≤ 30 hari kalender sejak IUP OP terbit, tambahan paling lama 30 hari kalender.","Lampiran I C.5 huruf a–b"),
+  ("baru","Kalender T22","Perubahan rencana pascatambang setelah perpanjangan","≤ 45 hari kalender sejak perpanjangan IUP OP diberikan; persetujuan ≤ 90 hari kalender.","Lampiran I C.6 huruf b–c"),
+  ("baru","Kalender T21","Evaluasi keseimbangan bukaan dan jaminan","Paling cepat 6 bulan dan paling lambat 3 bulan sebelum IUP/IUPK berakhir; dilaporkan ke Dirjen beserta permohonan penyesuaian jaminan.","Lampiran I C.8.d angka 1–2"),
+  ("baru","Checklist I25","Penurunan kualitas lebih dari 10%","Area yang jaminannya sudah dicairkan lalu kualitas reklamasinya turun > 10% wajib dijaminkan kembali.","Lampiran I C.8.d angka 4–5"),
+  ("baru","Checklist I08","Pembukaan kembali area reklamasi (PKAR)","Syarat: reklamasi kumulatif ≥ 50% dari bukaan, seluruh jaminan sudah ditempatkan, dan reklamasi/rehabilitasi lahan pengganti 3× luas PKAR di luar WIUP.","Lampiran III C.1–2"),
+  ("asumsi","","Hanya revegetasi dan laut","Matriks 1 berlaku untuk reklamasi bentuk revegetasi. Reklamasi bentuk lain (RBL) dan void dihitung dari kajian dalam dokumen rencana reklamasi.","Lampiran I C.1.b angka 8; Lampiran II"),
+  ("asumsi","","Nilai uang masa depan sudah di dalam SBR","Angka Matriks sudah memperhitungkan suku bunga obligasi Pemerintah dan suku bunga giro, jadi tidak perlu dieskalasi lagi.","Lampiran II C.1 huruf b–c"),
+  ("asumsi","","Simulasi, bukan penetapan","Besaran resmi ditetapkan Dirjen/gubernur bersama persetujuan rencana reklamasi. Kekurangan biaya tetap tanggung jawab pemegang izin.","Lampiran I C.7.b angka 13"),
+  ("asumsi","","Kelebihan bukaan dijamin tahun itu","Realisasi bukaan di atas rencana wajib dijaminkan pada tahun itu, atau tahun berikutnya bila periode perubahan sudah lewat.","Lampiran I C.8.b angka 1–2 huruf d"),
+]):
+    reklamasi_info.append(dict(id=f"R{_k+1:02d}", urut=_k+1, jenis=_j, lokasi=_lok, judul=_t, isi=_d, ref=f"{K442} {_ref}"))
+
+for _r in reklamasi_info: _r["lama"] = ""
+for _k,(_t,_old,_new,_lok,_ref) in enumerate([
+  ("Bentuk jaminan reklamasi & pascatambang","Deposito berjangka","Rekening Giro di bank BUMN anggota Himbara, atas nama Dirjen/gubernur q.q. pemegang izin, bunga dikapitalisasi ke pokok","Checklist I25, I26 · Dokumen RKAB D24 · Syarat RKAB no. 6","Diktum KELIMA; Lampiran I C.7.a"),
+  ("Penempatan jaminan reklamasi","≤ 20 hari kerja sejak rencana disetujui","≤ 30 hari kalender sejak rencana disetujui; tahun berikutnya sekaligus satu periode atau paling lambat 31 Maret","Checklist I25 · Kalender T03, K10","Lampiran I C.7.b angka 7–8"),
+  ("Penempatan jaminan pascatambang","≤ 20 hari kerja (estimasi); 100% dua tahun sebelum IUP OP berakhir","≤ 30 hari kalender sejak rencana pascatambang disetujui; paling lambat 31 Maret tiap tahun dengan besaran sama; 100% pada tahun terakhir IUP OP","Checklist I26 · Kalender T09","Lampiran I C.7.c angka 3–5"),
+  ("Mengajukan rencana reklamasi OP","≤ 45 hari kerja sejak IUP OP terbit","≤ 30 hari kalender sejak IUP OP terbit, tambahan paling lama 30 hari kalender","Kalender T02 · Keterkaitan I04 → I08","Lampiran I C.2.b angka 1–2"),
+  ("Pemerintah menyetujui rencana reklamasi","≤ 45 hari kerja","≤ 30 hari kalender setelah lengkap dan benar, tambahan paling lama 30 hari kalender","Kalender T05 · Timeline I08","Lampiran I C.2.b angka 3–4"),
+  ("Memperbaiki dokumen yang dikembalikan","≤ 20 hari kerja","Rencana reklamasi dan pascatambang: 30 hari kalender; perubahan rencana reklamasi OP: 20 hari kalender","Kalender T04","Lampiran I C.2.b angka 8; C.3.b angka 7; C.5 huruf f"),
+  ("Pemerintah menyetujui rencana pascatambang","≤ 75 hari kerja","60 hari kalender, tambahan paling lama 30 hari kalender","Kalender T06 · Timeline I09","Lampiran I C.5 huruf c–d"),
+  ("Batas perubahan rencana reklamasi","31 Juli","30 September tahun berjalan","Kalender K06 · Roadmap tahunan","Lampiran I C.3.a angka 2; C.3.b angka 2"),
+  ("Laporan pelaksanaan reklamasi","31 Januari","Tetap 31 Januari, elektronik; wajib shapefile bukaan dan reklamasi serta citra drone ≤ 30 hari sebelum laporan","Kalender K02","Lampiran I C.10.a angka 1"),
+  ("Batas penyelesaian pascatambang","5 tahun setelah IUP OP berakhir","5 tahun, dapat diperpanjang 1 kali paling lama 3 tahun; lewat batas diteruskan ke Ditjen Penegakan Hukum ESDM","Kalender T10 · Checklist I09","Lampiran I C.8.c angka 2–4"),
+  ("Penunjukan pihak ketiga pelaksana","Bila keberhasilan < 60% dua periode berturut-turut","Lewat lelang, bila 1 tahun setelah IUP berakhir tidak ada laporan dan pelaksanaan pascatambang, atau sampai akhir masa pascatambang keberhasilan belum 100%","Checklist I08 · Sanksi S15","Lampiran IV C.1"),
+  ("Pencairan jaminan","Tidak dirinci","Hanya setelah nilai keberhasilan 100%, dinilai pihak ketiga independen ber-IUJP","Checklist I25 · Sanksi S15","Lampiran I C.9; Lampiran V"),
+  ("Dasar pelimpahan kewenangan","Pelimpahan Kepmen 344.K/2025","Diktum KEDUA Kepmen 442: Dirjen Minerba","Checklist I08 · Regulasi","Diktum KEDUA"),
+]):
+    reklamasi_info.append(dict(id=f"C{_k+1:02d}", urut=_k+1, jenis="ubah", lokasi=_lok, judul=_t, lama=_old, isi=_new, ref=_ref))
+
 for _r in kalender:
     _r["tema"] = TEMA.get(_r["id"], "")
     _c = RANTAI.get(_r["id"])
@@ -1130,7 +1284,7 @@ for x in izin:
     x.setdefault("kondisi_key", "")
 
 for name, data in [("izin",izin),("relasi",relasi),("sanksi",sanksi),("eskalasi",eskalasi),
-                   ("kalender",kalender),("syarat_rkab",syarat),("regulasi",regulasi),("tahap",tahap),("kondisi",kondisi),("dokumen_rkab",dokumen_rkab),("aspek_rkab",aspek_rkab),("permen17",permen17),("skenario_rkab",skenario_rkab),("dokumen_pelabuhan",dokumen_pelabuhan),("pelabuhan_info",pelabuhan_info)]:
+                   ("kalender",kalender),("syarat_rkab",syarat),("regulasi",regulasi),("tahap",tahap),("kondisi",kondisi),("dokumen_rkab",dokumen_rkab),("aspek_rkab",aspek_rkab),("permen17",permen17),("skenario_rkab",skenario_rkab),("dokumen_pelabuhan",dokumen_pelabuhan),("pelabuhan_info",pelabuhan_info),("sbr",sbr),("reklamasi_info",reklamasi_info)]:
     with open(os.path.join(OUT, f"{name}.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     print(name, len(data))

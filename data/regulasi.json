@@ -224,11 +224,11 @@
   "jenis": "Kepmen",
   "nomor": "Kepmen ESDM 344.K/MB.01/MEM.B/2025",
   "tentang": "Pedoman Teknis Reklamasi dan Pascatambang",
-  "status": "Berlaku",
-  "peran": "Berlaku 23 Oktober 2025: format dokumen, standar biaya per provinsi, PKAR, pihak ketiga.",
-  "sorotan": "Kepmen 344 mengatur reklamasi & pascatambang (bukan format RKAB): jaminan wajib deposito berjangka dan menjadi syarat RKAB.",
+  "status": "Dicabut",
+  "peran": "Dicabut oleh Kepmen ESDM 442.K/2026 (Diktum KEDELAPAN) sejak 26 November 2026.",
+  "sorotan": "",
   "url": "https://meridianhukum.com/peraturan/kepmen-esdm-no-344-tahun-2025",
-  "urut": 21
+  "urut": 21.5
  },
  {
   "id": "R22",
@@ -236,7 +236,7 @@
   "nomor": "Kepmen ESDM 1827 K/30/MEM/2018",
   "tentang": "Pedoman Pelaksanaan Kaidah Teknik Pertambangan yang Baik",
   "status": "Berlaku",
-  "peran": "Pedoman KTT, SMKP, pengelolaan teknis & lingkungan.",
+  "peran": "Pedoman KTT, SMKP, pengelolaan teknis & lingkungan. Lampiran VI (reklamasi) dicabut oleh Kepmen ESDM 442.K/2026.",
   "sorotan": "",
   "url": "",
   "urut": 22
@@ -284,5 +284,16 @@
   "sorotan": "",
   "url": "",
   "urut": 26
+ },
+ {
+  "id": "R27",
+  "jenis": "Kepmen",
+  "nomor": "Kepmen ESDM 442.K/MB.01/MEM.B/2026",
+  "tentang": "Pedoman Teknis Pelaksanaan Reklamasi dan Pascatambang",
+  "status": "Berlaku",
+  "peran": "Berlaku 26 November 2026, menggantikan Kepmen 344.K/2025: format dokumen, standar biaya reklamasi (SBR) per provinsi 2025–2035, PKAR, pihak ketiga pelaksana dan penilai.",
+  "sorotan": "Jaminan reklamasi & pascatambang wajib Rekening Giro di bank BUMN anggota Himbara; tenggat dihitung dalam hari kalender; batas perubahan rencana reklamasi 30 September; pencairan hanya bila keberhasilan 100%.",
+  "url": "",
+  "urut": 21
  }
 ]

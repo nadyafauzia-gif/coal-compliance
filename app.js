@@ -1421,7 +1421,7 @@
   const PAGE_EYEBROW = {
     ringkasan: 'Kesimpulan untuk profil kegiatan Anda', 'profil-kegiatan': 'Tahap, karakteristik, dan tanggal mulai',
     checklist: 'Izin & dokumen sesuai tahap', timeline: 'Jadwal pengurusan dari tanggal mulai', peta: 'Hubungan antar izin',
-    rkab: 'Kepmen ESDM 341.K/2025 & Permen ESDM 17/2025', pelabuhan: 'Permenhub PM 52/2021', kalender: 'Tenggat & laporan',
+    rkab: 'Kepmen ESDM 341.K/2025 & Permen ESDM 17/2025', pelabuhan: 'Permenhub PM 52/2021', reklamasi: 'Jaminan & standar biaya reklamasi · Kepmen ESDM 442.K/2026', kalender: 'Tenggat & laporan',
     permen17: 'Matriks kepatuhan RKAB & pelaporan', regulasi: 'Status regulasi yang dirujuk',
   };
   const SUBMAP = { 'card-tl': 'Jadwal', 'card-rec': 'Kewajiban setelah siap', 'card-graph': 'Peta keterkaitan', 'card-impact': 'Peta keterkaitan', 'card-bind': 'Saling mengikat',
@@ -1438,7 +1438,7 @@
     Array.from(pg.children).forEach((c) => c.dataset && c.dataset.sub && c.classList.remove('cx-subhide'));
     const items = subItems(pg);
     const labels = []; items.forEach((c) => { if (!labels.some((l) => l.key === subKey(c))) labels.push({ key: subKey(c), label: c.dataset.sub }); });
-    if (labels.length < 2) { box.replaceChildren(); return; }
+    if (labels.length < 2 && page !== 'reklamasi') { box.replaceChildren(); return; }
     let cur = state.sub[page];
     if (!labels.some((l) => l.key === cur)) cur = labels[0].key;
     state.sub[page] = cur;
@@ -1571,6 +1571,121 @@
         (/^https?:\/\//.test(r.url || '') ? el('a', { href: r.url, target: '_blank', rel: 'noopener', style: 'font-size:12.5px', text: 'Buka sumber' }) : null)))));
   };
 
+  /* ---------- reklamasi: simulasi jaminan (Kepmen ESDM 442.K/2026 Lampiran II) ---------- */
+  state.rek = window.persistMap('rek');
+  const REK_SAMPLE = { zone: 'darat', prov: 'Kalimantan Utara', start: '2027', method: 'akhir', a0: '20', a1: '25', a2: '30', a3: '25', a4: '20', dijamin: '60', nilai: '9000', belum: '15', sisa: '8' };
+  const REK_IN = ['a0', 'a1', 'a2', 'a3', 'a4', 'dijamin', 'nilai', 'belum', 'sisa'];
+  const rekGet = (k) => (state.rek.has(k) ? state.rek.get(k) : REK_SAMPLE[k]);
+  const rekNum = (v) => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : 0; };
+  const idf = (d) => (n) => Number(n).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const rf0 = idf(0), rf1 = idf(1), rf2 = idf(2);
+  const rpJuta = (j) => (j >= 1000 ? `Rp ${rf2(j / 1000)} miliar` : `Rp ${rf0(j)} juta`);
+  const rekRow = () => {
+    const s = rows('sbr');
+    if (rekGet('zone') === 'laut') return s.find((r) => r.wilayah === 'laut');
+    return s.find((r) => r.wilayah === 'darat' && r.provinsi === rekGet('prov')) || s.find((r) => r.wilayah === 'darat');
+  };
+  const rekCalc = (method) => {
+    const row = rekRow(); const st = Number(rekGet('start')) || 2027;
+    const yrs = [0, 1, 2, 3, 4].map((i) => st + i); const end = yrs[4];
+    const v = (y) => { const x = row ? row['y' + y] : null; return x == null ? null : Number(x); };
+    const items = yrs.map((y, i) => { const ha = rekNum(rekGet('a' + i)); const r = v(method === 'akhir' ? end : y); return { y, ha, r, j: r == null ? 0 : ha * r }; });
+    return { row, yrs, end, v, items, tot: items.reduce((a, x) => a + x.j, 0), ha: items.reduce((a, x) => a + x.ha, 0) };
+  };
+  let rekInit = false;
+  const rekSync = (force) => {
+    const laut = rekGet('zone') === 'laut';
+    $$('#rek-form [data-zone]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.zone === rekGet('zone'))));
+    $$('#rek-form [data-method]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.method === rekGet('method'))));
+    const pv = $('#rek-prov'); pv.value = rekGet('prov'); pv.disabled = laut;
+    $('#rek-start').value = String(rekGet('start'));
+    REK_IN.forEach((k) => { const i = $('#rek-' + k); if (force || i !== document.activeElement) i.value = rekGet(k); });
+    const st = Number(rekGet('start')) || 2027;
+    [0, 1, 2, 3, 4].forEach((i) => { $('#rek-y' + i).textContent = String(st + i); });
+    $('#rek-area-l').textContent = laut ? 'Luas rencana area kerja per tahun (ha)' : 'Luas rencana bukaan lahan per tahun (ha)';
+    $('#rek-col-area').textContent = laut ? 'Area kerja (ha)' : 'Bukaan (ha)';
+    $('#rek-m-akhir').textContent = `SBR tahun terakhir periode (${st + 4})`;
+  };
+  const drawRekOut = () => {
+    const laut = rekGet('zone') === 'laut'; const method = rekGet('method');
+    const cur = rekCalc(method), alt = rekCalc(method === 'akhir' ? 'tahunan' : 'akhir');
+    const st = cur.yrs[0], end = cur.end;
+    const miss = cur.items.some((x) => x.r == null);
+    $('#rek-hero').replaceChildren(
+      el('span', { class: 'k', text: `Jaminan reklamasi periode ${st}–${end}` }),
+      el('span', { class: 'v', text: rpJuta(cur.tot) }),
+      el('span', { class: 's' }, el('span', { 'data-source': 'sbr', 'data-field': 'sumber', 'data-where': `id=${cur.row ? cur.row.id : ''}`, text: laut ? 'Matriks 2 · wilayah laut' : `Matriks 1 · ${cur.row ? cur.row.provinsi : ''}` }),
+        ` · ${method === 'akhir' ? `SBR ${end} untuk semua tahun` : 'SBR per tahun bukaan'}${miss ? ' · sebagian tahun di luar Matriks' : ''}`));
+    const diff = alt.tot ? ((cur.tot - alt.tot) / alt.tot) * 100 : 0;
+    $('#rek-kpi').replaceChildren(
+      el('div', { class: 'cx-rek-kpi g' }, el('span', { class: 'k', text: 'Rata-rata per hektare' }), el('span', { class: 'v', text: cur.ha ? rpJuta(cur.tot / cur.ha) : '–' }),
+        el('span', { class: 's', text: `${rf1(cur.ha)} ha ${laut ? 'area kerja' : 'bukaan'} dijaminkan` })),
+      el('div', { class: 'cx-rek-kpi a' }, el('span', { class: 'k', text: 'Bila memakai metode lain' }), el('span', { class: 'v', text: rpJuta(alt.tot) }),
+        el('span', { class: 's', text: !alt.tot ? '–' : diff >= 0 ? `Pilihan ini ${rf1(diff)}% lebih tinggi` : `Pilihan ini ${rf1(-diff)}% lebih rendah` })));
+    const mx = Math.max(1, ...cur.items.map((x) => x.j));
+    $('#rek-bars').setAttribute('aria-label', 'Jaminan per tahun: ' + cur.items.map((x) => `${x.y} Rp ${rf0(x.j)} juta`).join(', '));
+    $('#rek-bars').replaceChildren(...cur.items.map((x) => el('div', { class: `cx-rek-bar${laut ? ' laut' : ''}` },
+      el('b', { text: x.j ? rf0(x.j) : '–' }), el('i', { style: `height:${Math.max(4, (x.j / mx) * 96)}px` }), el('span', { text: String(x.y) }))));
+    $('#tb-rek').replaceChildren(...cur.items.map((x) => el('tr', null,
+      el('td', { style: 'font-weight:600', text: String(x.y) }), el('td', { class: 'num', text: rf1(x.ha) }),
+      el('td', { class: 'num', text: x.r == null ? '–' : rf1(x.r) }),
+      el('td', { class: 'num', style: 'font-weight:600', text: rf0(x.j) }))));
+    $('#tf-rek').replaceChildren(el('tr', null, el('td', { text: 'Total' }), el('td', { class: 'num', text: rf1(cur.ha) }),
+      el('td', { class: 'num', text: cur.ha ? rf1(cur.tot / cur.ha) : '–' }), el('td', { class: 'num', text: rf0(cur.tot) })));
+    const steps = [
+      ['Hari 0', 'Rencana reklamasi disetujui, besaran jaminan ditetapkan', 'Lampiran I C.2.b angka 9', 'first'],
+      ['≤ 30 hari kalender', `Tempatkan jaminan tahun ${st}`, 'Lampiran I C.7.b angka 7', ''],
+      ['≤ 31 Maret tiap tahun', `Jaminan ${st + 1}–${end}, atau sekaligus satu periode`, 'Lampiran I C.7.b angka 8', ''],
+    ];
+    $('#rek-steps').replaceChildren(...steps.map(([w, t, ref, c], i) => el('div', { class: 'cx-chain-step' },
+      el('div', { class: 'cx-chain-card' }, el('span', { class: `cx-chain-when ${c}`, text: w }), el('b', { text: t }), el('small', { text: ref })),
+      i < steps.length - 1 ? el('span', { class: 'cx-chain-arrow', 'aria-hidden': 'true' }, icon('M5 12h14M13 6l6 6-6 6', 18)) : null)));
+    const sAdj = cur.v(method === 'akhir' ? end : st) || 0;
+    const luas = rekNum(rekGet('dijamin')) + rekNum(rekGet('belum'));
+    const need = luas * sAdj; const gap = Math.max(0, need - rekNum(rekGet('nilai')));
+    const n = Math.max(1, Math.min(5, Math.floor(rekNum(rekGet('sisa'))) || 1));
+    $('#rek-gap').replaceChildren(
+      el('div', null, el('b', { text: `Kekurangan jaminan lama: ${luas ? (gap > 0 ? rpJuta(gap) : 'tidak ada') : '–'}` }),
+        el('small', { text: luas ? `Kebutuhan ${rpJuta(need)} (${rf1(luas)} ha × SBR ${rf1(sAdj)}) dikurangi nilai yang sudah ditempatkan. Diktum KEENAM huruf c–d.` : 'Isi data jaminan lama bila ada jaminan yang disetujui sebelum Kepmen 442.' })),
+      el('span', { class: 'r', text: !luas ? '' : gap > 0 ? `Sekaligus, atau ${n}× ${rpJuta(gap / n)} per tahun` : 'Sudah sesuai SBR' }));
+    $('#rek-asumsi').replaceChildren(...rows('reklamasi_info').filter((r) => r.jenis === 'asumsi').map((r) => el('div', { class: 'cx-rek-card' },
+      el('b', { 'data-source': 'reklamasi_info', 'data-field': 'judul', 'data-where': `id=${r.id}`, text: r.judul }), el('span', { text: r.isi }), el('small', { text: r.ref }))));
+  };
+  const drawRek = () => {
+    const hero = $('#rek-hero');
+    if (!hero || !prep(hero, ['sbr', 'reklamasi_info'])) return;
+    if (!rekInit) {
+      rekInit = true;
+      $('#rek-prov').replaceChildren(...rows('sbr').filter((r) => r.wilayah === 'darat').map((r) => el('option', { value: r.provinsi, text: r.provinsi })));
+      $('#rek-start').replaceChildren(...[2026, 2027, 2028, 2029, 2030, 2031].map((y) => el('option', { value: String(y), text: String(y) })));
+      $$('#rek-form [data-zone]').forEach((b) => b.addEventListener('click', () => { state.rek.set('zone', b.dataset.zone); drawRek(); }));
+      $$('#rek-form [data-method]').forEach((b) => b.addEventListener('click', () => { state.rek.set('method', b.dataset.method); drawRek(); }));
+      $('#rek-prov').addEventListener('change', (e) => { state.rek.set('prov', e.target.value); drawRek(); });
+      $('#rek-start').addEventListener('change', (e) => { state.rek.set('start', e.target.value); drawRek(); });
+      REK_IN.forEach((k) => $('#rek-' + k).addEventListener('input', (e) => { state.rek.set(k, e.target.value); drawRekOut(); }));
+      $('#rek-clear').addEventListener('click', () => { REK_IN.forEach((k) => state.rek.set(k, '')); rekSync(true); drawRekOut(); });
+      $('#rek-sample').addEventListener('click', () => { Object.keys(REK_SAMPLE).forEach((k) => state.rek.delete(k)); rekSync(true); drawRekOut(); });
+    }
+    rekSync(false);
+    drawRekOut();
+  };
+  const drawReg442 = () => {
+    const tb = $('#tb-chg');
+    if (!tb || !prep($('#reg-new'), ['reklamasi_info'])) return;
+    const info = rows('reklamasi_info');
+    const ubah = info.filter((r) => r.jenis === 'ubah'), baru = info.filter((r) => r.jenis === 'baru');
+    $('#reg442-n').replaceChildren(el('div', null, el('b', { text: String(ubah.length) }), el('span', { text: 'isi dashboard berubah' })),
+      el('div', null, el('b', { text: String(baru.length) }), el('span', { text: 'ketentuan baru ditambahkan' })));
+    tb.replaceChildren(...ubah.map((r) => el('tr', { 'data-key': r.id },
+      el('td', { style: 'font-weight:600', text: r.judul }),
+      el('td', { class: 'old', text: r.lama }),
+      el('td', { class: 'new' }, el('span', { 'data-source': 'reklamasi_info', 'data-field': 'isi', 'data-where': `id=${r.id}`, text: r.isi })),
+      el('td', { class: 'col-masa', text: r.lokasi }), el('td', { class: 'col-masa', text: r.ref }))));
+    $('#reg-new').replaceChildren(...baru.map((r) => el('div', { class: 'cx-rek-card' },
+      el('span', { class: `tag ${/^Kalender/.test(r.lokasi) ? '' : /^Checklist/.test(r.lokasi) ? 'c' : 'r'}`, text: r.lokasi }),
+      el('b', { text: r.judul }), el('span', { text: r.isi }), el('small', { text: r.ref }))));
+  };
+
   const addMonths = (t, m) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m, d.getUTCDate()); };
   const tersusTerbit = () => { const v = (dash.params() || {}).tersus_terbit; return /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? parseDay(v) : null; };
   const drawYear = () => {
@@ -1685,14 +1800,14 @@
     drawRkDocs(); drawSyarat(); drawEval(); drawSkenarioSel(); drawLapIsi(); drawP17(); drawP17Sum(); drawGates('#after', true);
     drawDeadlines();
     drawRegStatus(); drawRegTable();
-    drawPort(); applySub(state.page); drawTop();
+    drawPort(); drawRek(); drawReg442(); applySub(state.page); drawTop();
     drawVisible();
   };
 
   let first = true;
   dash.onData(() => {
     renderAll();
-    if (first && allOk('izin', 'relasi', 'sanksi', 'regulasi', 'kalender', 'eskalasi', 'syarat_rkab', 'tahap', 'kondisi', 'dokumen_rkab', 'aspek_rkab', 'permen17', 'skenario_rkab', 'dokumen_pelabuhan', 'pelabuhan_info')) {
+    if (first && allOk('izin', 'relasi', 'sanksi', 'regulasi', 'kalender', 'eskalasi', 'syarat_rkab', 'tahap', 'kondisi', 'dokumen_rkab', 'aspek_rkab', 'permen17', 'skenario_rkab', 'dokumen_pelabuhan', 'pelabuhan_info', 'sbr', 'reklamasi_info')) {
       first = false;
       const h = location.hash.slice(1);
       if (h && $$('.cx-page').some((p) => p.id === h)) showPage(h);

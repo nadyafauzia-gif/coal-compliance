@@ -7,6 +7,7 @@ Dashboard edukatif dan alat bantu kontrol internal untuk kepatuhan perizinan usa
 - timeline pengurusan dari tanggal mulai pengajuan, berdasarkan batas waktu layanan (SLA) dalam regulasi, termasuk jalur kritis dan jendela pengajuan RKAB;
 - peta keterkaitan antar izin dan simulasi dampak bila satu izin belum terpenuhi;
 - kalender kepatuhan tahunan (tenggat, jendela pengajuan, laporan berkala & khusus, jangka waktu sanksi) dan peta status regulasi;
+- **menu Reklamasi**: simulasi jaminan reklamasi dari standar biaya reklamasi (SBR) per provinsi 2025–2035 dan wilayah laut, termasuk penyesuaian jaminan lama dan jadwal penempatan (Kepmen ESDM 442.K/2026 Lampiran II);
 - **modul Pelabuhan**: kebutuhan dokumen persetujuan Tersus untuk sementara melayani kepentingan umum (Permenhub PM 52/2021), aktif bila pelabuhan perusahaan berstatus demikian atau perusahaan memakai Tersus pihak lain;
 - **matriks kepatuhan Permen ESDM 17/2025**: 43 ketentuan Pasal 2–35 dipetakan ke aspek kelengkapan, timeline, checklist izin, kalender, dan sanksi, dengan penilaian mandiri per ketentuan.
 
@@ -36,7 +37,9 @@ Dashboard edukatif dan alat bantu kontrol internal untuk kepatuhan perizinan usa
 │   ├── permen17.json       # Matriks ketentuan Permen ESDM 17/2025 (pasal, aspek, izin, tenggat, sanksi)
 │   ├── skenario_rkab.json  # Skenario lama evaluasi RKAB (Pasal 6, 7, 13)
 │   ├── dokumen_pelabuhan.json # Dokumen Tersus untuk kepentingan umum (Permenhub PM 52/2021)
-│   └── pelabuhan_info.json    # Alur persetujuan & risiko Tersus untuk kepentingan umum
+│   ├── pelabuhan_info.json    # Alur persetujuan & risiko Tersus untuk kepentingan umum
+│   ├── sbr.json               # Standar biaya reklamasi per provinsi & laut (Kepmen 442.K/2026 Lampiran II)
+│   └── reklamasi_info.json    # Perubahan 344 → 442, ketentuan baru, asumsi simulasi
 ├── tools/gen_data.py   # Skrip sumber yang menghasilkan file data/*.json
 └── .nojekyll           # Agar GitHub Pages menyajikan file apa adanya
 ```
@@ -81,12 +84,12 @@ Lalu buka `http://localhost:8000`.
 Tampilan memakai gaya **Soft & Friendly**: menu ikon di kiri, pilihan teks di bagian atas tiap halaman, kartu dan tombol berbayangan lembut, serta tombol tema terang/gelap di bawah menu.
 
 1. Buka **Profil kegiatan** (ikon orang, atau tombol *Ubah profil* di kanan atas). Pilih **tahap kegiatan** pada jalur 7 tahap, jawab **karakteristik kegiatan** (hanya pertanyaan yang relevan dengan tahap yang tampil), lalu isi **tanggal mulai pengajuan**. Panel kanan langsung menunjukkan perkiraan tanggal siap dan izin yang dipicu.
-2. Menu ikon di kiri: Ringkasan, Profil kegiatan, Checklist izin, Timeline, Keterkaitan, Dokumen RKAB, Pelabuhan, Kalender, Permen 17, Regulasi. Arahkan kursor ke ikon untuk melihat namanya.
+2. Menu ikon di kiri: Ringkasan, Profil kegiatan, Checklist izin, Timeline, Keterkaitan, Dokumen RKAB, Pelabuhan, Reklamasi, Kalender, Permen 17, Regulasi. Arahkan kursor ke ikon untuk melihat namanya.
 3. Di atas tiap halaman ada pilihan bagian, misalnya Ringkasan: Ikhtisar · Yang harus dilengkapi · Risiko & gerbang · Permen 17/2025 · Sorotan regulasi.
 4. Tandai **status** tiap izin di Checklist, centang **dokumen RKAB** yang siap, dan ubah status dokumen di menu **Pelabuhan**. Ringkasan, timeline, dan risiko hukum ikut diperbarui.
 5. Tombol bulat di kanan atas: kaca pembesar membuka pencarian izin, lonceng membuka Kalender (titik merah bila tenggat laporan triwulanan tinggal 30 hari atau kurang).
 
-Pilihan profil, status izin, centang dokumen dan butir laporan, penilaian Permen 17, status dokumen pelabuhan, pilihan tema, dan durasi yang diubah **tersimpan di localStorage browser** pengguna masing-masing. Data ini tidak dibagikan antar pengguna atau antar perangkat. Tombol **Hapus data tersimpan** ada di bagian bawah halaman.
+Pilihan profil, status izin, centang dokumen dan butir laporan, penilaian Permen 17, status dokumen pelabuhan, isian simulasi jaminan reklamasi, pilihan tema, dan durasi yang diubah **tersimpan di localStorage browser** pengguna masing-masing. Data ini tidak dibagikan antar pengguna atau antar perangkat. Tombol **Hapus data tersimpan** ada di bagian bawah halaman.
 
 ---
 
@@ -134,7 +137,7 @@ Perintah ini menulis ulang **semua** file di `data/`, jadi pilih salah satu cara
 - UU 17/2008 tentang Pelayaran beserta perubahannya; PP 31/2021; Permenhub PM 52/2021 (Terminal Khusus & TUKS, termasuk Tersus untuk kepentingan umum)
 - Permen ESDM 17/2025 jo Permen ESDM 6/2026 (RKAB & pelaporan)
 - Kepmen ESDM 341.K/MB.01/MEM.B/2025 (pedoman teknis RKAB), menggantikan acuan Kepmen 373.K/2023
-- Kepmen ESDM 344.K/MB.01/MEM.B/2025 (reklamasi & pascatambang)
+- Kepmen ESDM 442.K/MB.01/MEM.B/2026 (reklamasi & pascatambang; mencabut Kepmen 344.K/2025 sejak 26 November 2026)
 - Kepmen ESDM 365.K/MB.01/MEM.B/2026 (kontraktor afiliasi & jasa pertambangan lokal)
 - Permen ESDM 26/2018 dan Kepmen ESDM 1827 K/30/MEM/2018 (kaidah pertambangan yang baik)
 - UU 32/2009, UU 41/1999, UU 18/2013 (masing-masing jo UU 6/2023); PP 22/2021, PP 23/2021, PP 24/2021 jo PP 45/2025, PP 21/2021
