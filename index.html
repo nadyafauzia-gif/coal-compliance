@@ -47,7 +47,8 @@ div.dash-skeleton::after,section.dash-skeleton::after{width:100%;height:100%;top
 </head>
 <body>
 <div id="dash-root">
-<style>@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");</style>
+<style>@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
+</style>
 
 <style>
 .cx{font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1280px;margin-inline:auto;}
@@ -803,6 +804,62 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
 .cx-chain-arrow{flex:none;width:30px;display:grid;place-items:center;color:var(--color-fg-muted);}
 .cx-rm-out{position:absolute;height:26px;display:flex;align-items:center;font-size:11.5px;font-weight:600;white-space:nowrap;color:var(--color-fg);}
 .cx-pdate{display:grid;gap:4px;margin-top:6px;font-size:12.5px;}.cx-pdate .cx-input{padding:7px 10px;font-size:13.5px;}.cx-pdate small{font-size:12px;}
+/* v9: panel data & laporan */
+.cx-io-opts{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px 12px;margin:12px 0 2px}
+.cx-io-opts label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--color-fg-muted);min-width:0}
+.cx-io-opts{align-items:start}
+.cx-io-opts .cx-select,.cx-io-opts .cx-input{width:100%;box-sizing:border-box;height:auto;flex:none}
+@media (max-width:720px){.cx-io-opts{grid-template-columns:1fr}}
+.cx-io-diff{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.cx-io-diff th,.cx-io-diff td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.cx-io-diff th{font-weight:600;color:var(--color-fg-muted);font-size:12px}
+.cx-io-diff td.ch{font-weight:600}
+.cx-io-diff tr.same td{color:var(--color-fg-muted)}
+.cx-io-diff tr.chg td.ch{color:var(--color-warn)}
+/* v8: bahasa */
+.cx-lang{display:inline-flex;align-items:center;min-height:48px;padding:5px;border-radius:999px;background:var(--sf-card);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);gap:2px;box-sizing:border-box}
+.cx-lang button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:650;letter-spacing:.03em;color:var(--color-fg-muted);height:36px;padding:0 12px;border-radius:999px;cursor:pointer;min-width:40px}
+.cx-lang button[aria-pressed="true"]{background:var(--sf-dark);color:var(--sf-on-dark)}
+.cx-lang button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+/* v7: status baru */
+.cx-st[data-st="Disiapkan"],.cx-chip-btn[data-st="Disiapkan"]{color:var(--color-warn);border-color:color-mix(in srgb,var(--color-warn) 50%,transparent);background:color-mix(in srgb,var(--color-warn) 10%,transparent);}
+.cx-st[data-st="Diajukan"],.cx-chip-btn[data-st="Diajukan"]{color:#2563A8;border-color:color-mix(in srgb,#3B82C4 50%,transparent);background:color-mix(in srgb,#3B82C4 10%,transparent);}
+.cx-st[data-st="Kedaluwarsa"],.cx-chip-btn[data-st="Kedaluwarsa"]{color:var(--color-bad);border-color:color-mix(in srgb,var(--color-bad) 50%,transparent);background:color-mix(in srgb,var(--color-bad) 10%,transparent);}
+.cx-soft .cx-st[data-st="Disiapkan"],.cx-soft .cx-chip-btn[data-st="Disiapkan"]{background-color:var(--cx-warn-bg);color:var(--color-warn);border-color:transparent;}
+.cx-soft .cx-st[data-st="Diajukan"],.cx-soft .cx-chip-btn[data-st="Diajukan"]{background-color:color-mix(in srgb,#3B82C4 14%,var(--color-panel));color:#2563A8;border-color:transparent;}
+.cx-soft .cx-st[data-st="Kedaluwarsa"],.cx-soft .cx-chip-btn[data-st="Kedaluwarsa"]{background-color:var(--cx-bad-bg);color:var(--color-bad);border-color:transparent;}
+.cx-chip-btn[data-st="Disiapkan"] .cx-stdot{background:var(--color-warn);box-shadow:none;}.cx-chip-btn[data-st="Diajukan"] .cx-stdot{background:#3B82C4;box-shadow:none;}.cx-chip-btn[data-st="Kedaluwarsa"] .cx-stdot{background:var(--color-bad);box-shadow:none;}
+.cx-pt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.cx-pt-grid label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--color-fg-muted);}
+.cx-pt-grid .cx-input{min-height:40px;border-radius:10px;font-size:14px;color:var(--color-fg);}
+.cx-pt-note{margin:6px 0 0;color:var(--color-fg-muted);}.cx-pt-note.late{color:var(--color-bad);font-weight:600;}
+/* v6: impor/ekspor */
+.cx-iobtn{min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;background:var(--sf-card);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);color:var(--color-fg);font:inherit;font-size:14px;font-weight:600;cursor:pointer;}
+.cx-iobtn[aria-expanded="true"]{background:var(--sf-dark);color:var(--sf-on-dark);border-color:var(--sf-dark);}
+.cx-io{display:grid;gap:14px;margin:0 0 18px;padding:22px 24px;border-radius:24px;background:var(--sf-card);border:1px solid var(--sf-edge);box-shadow:var(--sf-shadow);}
+.cx-io[hidden]{display:none;}
+.cx-io-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.cx-io-x{width:40px;height:40px;flex:none;}
+.cx-io-name{display:grid;gap:6px;max-width:30rem;font-size:13px;font-weight:600;color:var(--color-fg-muted);}
+.cx-io-name .cx-input{min-height:44px;border-radius:12px;font-size:15px;font-weight:500;color:var(--color-fg);}
+.cx-io-name small{font-weight:400;font-size:12px;}
+.cx-io-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px;}
+.cx-io-act{display:grid;gap:5px;align-content:start;justify-items:start;text-align:left;padding:16px;border-radius:18px;background:var(--sf-solid);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);color:var(--color-fg);font:inherit;cursor:pointer;}
+.cx-io-act:hover{border-color:color-mix(in srgb,var(--color-fg) 30%,transparent);}
+.cx-io-act:disabled{opacity:.55;cursor:progress;}
+.cx-io-act b{font-size:15px;font-weight:600;}.cx-io-act small{font-size:12.5px;color:var(--color-fg-muted);line-height:1.45;}
+.cx-io-act .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:4px;}
+.cx-io-act .ic.x{background:color-mix(in srgb,#2E9D62 15%,var(--color-panel));color:#1E6B42;}
+.cx-io-act .ic.i{background:color-mix(in srgb,#3B82C4 15%,var(--color-panel));color:#2563A8;}
+.cx-io-act .ic.w{background:color-mix(in srgb,#7C6FE0 16%,var(--color-panel));color:#4B47C9;}
+.cx-io-where{margin:0;font-size:12.5px;line-height:1.5;}
+.cx-io-msg{margin:0;font-size:13.5px;font-weight:600;min-height:1em;}
+.cx-io-msg[data-kind="ok"]{color:var(--color-ok);}.cx-io-msg[data-kind="bad"]{color:#C0392B;}.cx-io-msg[data-kind="busy"]{color:var(--color-fg-muted);}
+.cx-io-prev{display:grid;gap:8px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,#3B82C4 10%,var(--color-panel));}
+.cx-io-prev[hidden]{display:none;}
+.cx-io-prev ul{margin:0;padding-left:20px;font-size:13.5px;line-height:1.6;}.cx-io-prev p{margin:0;font-size:12.5px;}
+.cx-io-note{color:#8A5A00;}
+.cx-io-prev .cx-btn-primary{flex:0 0 auto;}
 /* v5: reklamasi & Kepmen 442 */
 .cx-rek-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start;}
 @media (max-width:1180px){.cx-rek-grid{grid-template-columns:1fr;}}
@@ -890,10 +947,31 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
       </div>
       <div class="cx-top-r">
         <button class="cx-profpill" type="button" id="prof-pill" data-source="tahap"></button>
+        <div class="cx-lang" role="group" aria-label="Bahasa tampilan"><button type="button" data-lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button></div>
+        <button class="cx-iobtn" type="button" id="btn-io" aria-expanded="false" aria-controls="io-panel"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM12 10v6M9.5 13.5 12 16l2.5-2.5"/></svg><span>Data &amp; laporan</span></button>
         <button class="cx-roundbtn" type="button" id="btn-search" title="Cari izin" aria-label="Cari izin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></button>
         <button class="cx-roundbtn" type="button" id="btn-notif" title="Tenggat & kalender" aria-label="Tenggat dan kalender"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span class="cx-notif-dot" id="notif-dot" hidden></span></button>
       </div>
     </header>
+    <section class="cx-io" id="io-panel" role="dialog" aria-labelledby="io-title" hidden>
+      <div class="cx-io-head"><div><h2 class="cx-sec-title" id="io-title">Data &amp; laporan</h2><p class="cx-sec-note">Simpan isian ke Excel, muat kembali dari Excel, atau buat laporan manajemen dalam Word.</p></div>
+        <button class="cx-roundbtn cx-io-x" type="button" id="io-close" aria-label="Tutup panel data &amp; laporan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <label class="cx-io-name"><span>Nama file</span><input class="cx-input" type="text" id="io-name" spellcheck="false" autocomplete="off" placeholder="compliance-2026-12-21"><small class="cx-muted">Ekstensi .xlsx atau .docx ditambahkan otomatis.</small></label>
+      <div class="cx-io-grid">
+        <button class="cx-io-act" type="button" id="io-xlsx"><span class="ic x"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12l4 5M14 12l-4 5"/></svg></span><b>Ekspor ke Excel</b><small>Status izin, centang dokumen, PIC &amp; target, penilaian Permen 17, pelabuhan, dan isian simulasi jaminan.</small></button>
+        <button class="cx-io-act" type="button" id="io-import"><span class="ic i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg></span><b>Impor dari Excel</b><small>Muat file hasil ekspor; Anda melihat perbandingannya dulu sebelum diterapkan.</small></button>
+        <button class="cx-io-act" type="button" id="io-docx"><span class="ic w"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 12l1 5 1.5-3.5 1.5 3.5 1-5"/></svg></span><b>Laporan Word</b><small>Laporan manajemen untuk direksi, dengan lampiran teknis.</small></button>
+      </div>
+      <div class="cx-io-opts" id="io-opts">
+        <label><span>Bahasa laporan</span><select class="cx-select" id="io-lang"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></label>
+        <label><span>Isi laporan</span><select class="cx-select" id="io-apx"><option value="1">Laporan + lampiran</option><option value="0">Laporan manajemen saja</option></select></label>
+        <label class="wide"><span>Nama proyek di sampul</span><input class="cx-input" type="text" id="io-project" autocomplete="off" placeholder="mis. Tambang Batubara Blok A"></label>
+      </div>
+      <input type="file" id="io-file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      <p class="cx-io-where cx-muted" id="io-where"></p>
+      <p class="cx-io-msg" id="io-msg" role="status" aria-live="polite"></p>
+      <div class="cx-io-prev" id="io-preview" hidden></div>
+    </section>
     <div class="cx-subbar">
       <div class="cx-subtabs" id="subtabs" role="tablist" aria-label="Bagian halaman"></div>
       <div class="cx-statusbar" id="statusbar" data-source="izin tahap"></div>
@@ -972,7 +1050,7 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
   <section class="cx-page" id="checklist" role="tabpanel" aria-labelledby="tab-checklist" hidden>
     <div class="cx-split">
       <article class="cx-card" id="card-checklist">
-        <header><h2 class="cx-sec-title">Checklist kelengkapan izin</h2><p class="cx-sec-note">Klik status untuk menandai (Belum dicek → Lengkap → Proses → Belum ada → Tidak berlaku). Status dipakai juga oleh Ringkasan dan Timeline, dan tersimpan di browser ini.</p></header>
+        <header><h2 class="cx-sec-title">Checklist kelengkapan izin</h2><p class="cx-sec-note">Klik status untuk menandai (Belum dicek → Belum ada → Disiapkan → Diajukan → Lengkap → Kedaluwarsa → Tidak berlaku). Status dipakai juga oleh Ringkasan dan Timeline, dan tersimpan di browser ini.</p></header>
         <div class="cx-prog" id="prog"></div>
         <div class="cx-tools">
           <input class="cx-input" id="q" type="search" placeholder="Cari izin, instansi, atau dasar hukum…" aria-label="Cari">

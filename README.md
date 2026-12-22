@@ -7,6 +7,9 @@ Dashboard edukatif dan alat bantu kontrol internal untuk kepatuhan perizinan usa
 - timeline pengurusan dari tanggal mulai pengajuan, berdasarkan batas waktu layanan (SLA) dalam regulasi, termasuk jalur kritis dan jendela pengajuan RKAB;
 - peta keterkaitan antar izin dan simulasi dampak bila satu izin belum terpenuhi;
 - kalender kepatuhan tahunan (tenggat, jendela pengajuan, laporan berkala & khusus, jangka waktu sanksi) dan peta status regulasi;
+- **Data & laporan** (tombol di kanan atas): ekspor isian ke Excel (.xlsx), muat kembali dari Excel dengan tabel perbandingan dan tombol "Ekspor cadangan dulu" sebelum diterapkan, serta **laporan manajemen Word (.docx)** dalam bahasa Indonesia atau Inggris: ringkasan eksekutif, kesiapan perizinan, jalur kritis & Gantt, kesiapan RKAB, paparan hukum dengan saran pengendalian, gerbang & kewajiban finansial, rencana aksi (PIC & target), dan lampiran A–E. Di Chrome/Edge muncul jendela untuk memilih folder dan nama file; browser lain menyimpan ke folder unduhan;
+- **Dua bahasa (ID | EN)**: tombol di kanan atas. Menu, status, nama izin, dan isi laporan diterjemahkan; teks pasal, dasar hukum, dan judul regulasi tetap dalam bahasa Indonesia;
+- **Status izin 7 tingkat** (Belum dicek, Belum ada, Disiapkan, Diajukan, Lengkap, Kedaluwarsa, Tidak berlaku) serta **PIC & target** per izin di detail Checklist, yang dibandingkan dengan jadwal model;
 - **menu Reklamasi**: simulasi jaminan reklamasi dari standar biaya reklamasi (SBR) per provinsi 2025–2035 dan wilayah laut, termasuk penyesuaian jaminan lama dan jadwal penempatan (Kepmen ESDM 442.K/2026 Lampiran II);
 - **modul Pelabuhan**: kebutuhan dokumen persetujuan Tersus untuk sementara melayani kepentingan umum (Permenhub PM 52/2021), aktif bila pelabuhan perusahaan berstatus demikian atau perusahaan memakai Tersus pihak lain;
 - **matriks kepatuhan Permen ESDM 17/2025**: 43 ketentuan Pasal 2–35 dipetakan ke aspek kelengkapan, timeline, checklist izin, kalender, dan sanksi, dengan penilaian mandiri per ketentuan.
@@ -39,8 +42,10 @@ Dashboard edukatif dan alat bantu kontrol internal untuk kepatuhan perizinan usa
 │   ├── dokumen_pelabuhan.json # Dokumen Tersus untuk kepentingan umum (Permenhub PM 52/2021)
 │   ├── pelabuhan_info.json    # Alur persetujuan & risiko Tersus untuk kepentingan umum
 │   ├── sbr.json               # Standar biaya reklamasi per provinsi & laut (Kepmen 442.K/2026 Lampiran II)
-│   └── reklamasi_info.json    # Perubahan 344 → 442, ketentuan baru, asumsi simulasi
+│   ├── reklamasi_info.json    # Perubahan 344 → 442, ketentuan baru, asumsi simulasi
+│   └── i18n_en.json           # Kamus tampilan Indonesia → Inggris (dibuat oleh tools/i18n_en.py)
 ├── tools/gen_data.py   # Skrip sumber yang menghasilkan file data/*.json
+├── tools/i18n_en.py    # Kamus terjemahan; jalankan: python tools/i18n_en.py data/i18n_en.json
 └── .nojekyll           # Agar GitHub Pages menyajikan file apa adanya
 ```
 
@@ -89,7 +94,7 @@ Tampilan memakai gaya **Soft & Friendly**: menu ikon di kiri, pilihan teks di ba
 4. Tandai **status** tiap izin di Checklist, centang **dokumen RKAB** yang siap, dan ubah status dokumen di menu **Pelabuhan**. Ringkasan, timeline, dan risiko hukum ikut diperbarui.
 5. Tombol bulat di kanan atas: kaca pembesar membuka pencarian izin, lonceng membuka Kalender (titik merah bila tenggat laporan triwulanan tinggal 30 hari atau kurang).
 
-Pilihan profil, status izin, centang dokumen dan butir laporan, penilaian Permen 17, status dokumen pelabuhan, isian simulasi jaminan reklamasi, pilihan tema, dan durasi yang diubah **tersimpan di localStorage browser** pengguna masing-masing. Data ini tidak dibagikan antar pengguna atau antar perangkat. Tombol **Hapus data tersimpan** ada di bagian bawah halaman.
+Pilihan profil, bahasa tampilan, status izin, PIC & target, centang dokumen dan butir laporan, penilaian Permen 17, status dokumen pelabuhan, isian simulasi jaminan reklamasi, pilihan tema, dan durasi yang diubah **tersimpan di localStorage browser** pengguna masing-masing. Data ini tidak dibagikan antar pengguna atau antar perangkat. Tombol **Hapus data tersimpan** ada di bagian bawah halaman.
 
 ---
 

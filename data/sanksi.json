@@ -9,7 +9,9 @@
   "penjara_maks_tahun": 5,
   "denda_maks_miliar": 100,
   "tingkat": "Kritis",
-  "catatan": "Pasal yang paling sering dikenakan pada tambang ilegal."
+  "catatan": "Pasal yang paling sering dikenakan pada tambang ilegal.",
+  "saran": "Tidak ada kegiatan fisik sebelum IUP OP dan RKAB OP terbit; kunci akses lokasi dan kontrak alat.",
+  "saran_en": "No physical activity before the IUP OP and RKAB OP are issued; lock site access and equipment contracts."
  },
  {
   "id": "S02",
@@ -21,7 +23,9 @@
   "penjara_maks_tahun": 5,
   "denda_maks_miliar": 100,
   "tingkat": "Kritis",
-  "catatan": "Pemegang izin bertanggung jawab secara hukum atas kebenaran data RKAB (Permen 17/2025 Pasal 14)."
+  "catatan": "Pemegang izin bertanggung jawab secara hukum atas kebenaran data RKAB (Permen 17/2025 Pasal 14).",
+  "saran": "Verifikasi data laporan dan RKAB oleh dua orang (pembuat dan pemeriksa) sebelum diunggah; simpan jejak sumber data.",
+  "saran_en": "Two-person check (preparer and reviewer) of report and RKAB data before upload; keep a trail of data sources."
  },
  {
   "id": "S03",
@@ -33,7 +37,9 @@
   "penjara_maks_tahun": 5,
   "denda_maks_miliar": 100,
   "tingkat": "Kritis",
-  "catatan": ""
+  "catatan": "",
+  "saran": "Pastikan pengangkutan dan penjualan hanya setelah IUP OP; sampel eksplorasi dicatat dan dibatasi volumenya.",
+  "saran_en": "Haul and sell only after the IUP OP; record exploration samples and cap their volume."
  },
  {
   "id": "S04",
@@ -45,7 +51,9 @@
   "penjara_maks_tahun": 5,
   "denda_maks_miliar": 100,
   "tingkat": "Kritis",
-  "catatan": "Berlaku juga bagi pelabuhan, trader, dan pembeli."
+  "catatan": "Berlaku juga bagi pelabuhan, trader, dan pembeli.",
+  "saran": "Uji tuntas asal batubara pemasok (IUP, RKAB, dokumen angkut) sebelum menampung atau membeli.",
+  "saran_en": "Due diligence on suppliers' coal origin (IUP, RKAB, transport documents) before stockpiling or buying."
  },
  {
   "id": "S05",
@@ -57,7 +65,9 @@
   "penjara_maks_tahun": 2,
   "denda_maks_miliar": 5,
   "tingkat": "Tinggi",
-  "catatan": ""
+  "catatan": "",
+  "saran": "Setiap perubahan pemegang saham, direksi, atau kerja sama operasi dikaji legal dan dimintakan persetujuan lebih dulu.",
+  "saran_en": "Legal review and prior approval for any change of shareholders, directors or operating partnerships."
  },
  {
   "id": "S06",
@@ -69,7 +79,9 @@
   "penjara_maks_tahun": 5,
   "denda_maks_miliar": 100,
   "tingkat": "Kritis",
-  "catatan": "Kewajiban tetap melekat setelah izin berakhir."
+  "catatan": "Kewajiban tetap melekat setelah izin berakhir.",
+  "saran": "Anggarkan jaminan reklamasi dan pascatambang sebelum IUP OP terbit; pantau realisasi reklamasi per tahun.",
+  "saran_en": "Budget reclamation and closure bonds before the IUP OP is issued; track reclamation progress each year."
  },
  {
   "id": "S07",
@@ -81,7 +93,9 @@
   "penjara_maks_tahun": 1,
   "denda_maks_miliar": 0.1,
   "tingkat": "Sedang",
-  "catatan": "Melindungi pemegang izin yang lahannya sudah diselesaikan."
+  "catatan": "Melindungi pemegang izin yang lahannya sudah diselesaikan.",
+  "saran": "Koordinasi dengan pemegang hak dan aparat setempat sebelum kegiatan; catat setiap gangguan secara tertulis.",
+  "saran_en": "Coordinate with right holders and local authorities before work; record any interference in writing."
  },
  {
   "id": "S08",
@@ -93,7 +107,9 @@
   "penjara_maks_tahun": null,
   "denda_maks_miliar": null,
   "tingkat": "Kritis",
-  "catatan": "Pengurus dapat dipidana bersama korporasi."
+  "catatan": "Pengurus dapat dipidana bersama korporasi.",
+  "saran": "Tetapkan pemilik risiko kepatuhan di tingkat direksi dan laporan kepatuhan berkala ke direksi.",
+  "saran_en": "Assign a compliance risk owner at board level and give the board periodic compliance reports."
  },
  {
   "id": "S09",
@@ -105,7 +121,9 @@
   "penjara_maks_tahun": null,
   "denda_maks_miliar": null,
   "tingkat": "Kritis",
-  "catatan": ""
+  "catatan": "",
+  "saran": "Kunci tanggal pengajuan RKAB pada jendela yang berlaku; jangan memulai kegiatan sebelum RKAB disetujui.",
+  "saran_en": "Lock the RKAB submission date within the applicable window; do not start work before RKAB approval."
  },
  {
   "id": "S10",
@@ -117,7 +135,9 @@
   "penjara_maks_tahun": null,
   "denda_maks_miliar": null,
   "tingkat": "Kritis",
-  "catatan": ""
+  "catatan": "",
+  "saran": "Pantau produksi bulanan terhadap kuota RKAB; ajukan perubahan RKAB sebelum batas 31 Juli bila perlu.",
+  "saran_en": "Track monthly production against the RKAB quota; submit an RKAB change before the 31 July deadline if needed."
  },
  {
   "id": "S11",
@@ -129,7 +149,9 @@
   "penjara_maks_tahun": null,
   "denda_maks_miliar": null,
   "tingkat": "Tinggi",
-  "catatan": "Jalur bertingkat; lihat tangga eskalasi."
+  "catatan": "Jalur bertingkat; lihat tangga eskalasi.",
+  "saran": "Kalender pelaporan dengan PIC per laporan; tindak lanjuti tanggapan pemerintah dalam 5 hari kerja.",
+  "saran_en": "Reporting calendar with an owner per report; follow up government responses within 5 working days."
  },
  {
   "id": "S12",
@@ -141,7 +163,9 @@
   "penjara_maks_tahun": 15,
   "denda_maks_miliar": 10,
   "tingkat": "Kritis",
-  "catatan": "Satgas Penertiban Kawasan Hutan aktif menjatuhkan denda administratif sepanjang 2025–2026."
+  "catatan": "Satgas Penertiban Kawasan Hutan aktif menjatuhkan denda administratif sepanjang 2025–2026.",
+  "saran": "Overlay batas WIUP dengan peta kawasan hutan terbaru; tidak membuka lahan di kawasan hutan sebelum PPKH terbit.",
+  "saran_en": "Overlay WIUP boundaries with the latest forest map; no clearing in forest areas before the PPKH is issued."
  },
  {
   "id": "S13",
@@ -153,7 +177,9 @@
   "penjara_maks_tahun": 3,
   "denda_maks_miliar": 3,
   "tingkat": "Tinggi",
-  "catatan": ""
+  "catatan": "",
+  "saran": "Prioritaskan KKPR; susun dokumen lingkungan paralel dan pastikan kapasitas serta lokasi sama dengan studi kelayakan.",
+  "saran_en": "Prioritise the KKPR; prepare environmental documents in parallel and keep capacity and location identical to the feasibility study."
  },
  {
   "id": "S14",
@@ -165,7 +191,9 @@
   "penjara_maks_tahun": 3,
   "denda_maks_miliar": 3,
   "tingkat": "Tinggi",
-  "catatan": ""
+  "catatan": "",
+  "saran": "Jangan membuang air tambang sebelum pertek dan SLO; siapkan TPS limbah B3 dan pencatatan manifest.",
+  "saran_en": "Do not discharge mine water before the technical approval and SLO; set up hazardous waste storage and manifest records."
  },
  {
   "id": "S15",
@@ -177,7 +205,9 @@
   "penjara_maks_tahun": null,
   "denda_maks_miliar": null,
   "tingkat": "Tinggi",
-  "catatan": ""
+  "catatan": "",
+  "saran": "Tempatkan jaminan di Rekening Giro bank Himbara tepat waktu (≤ 30 hari kalender; tahun berikutnya ≤ 31 Maret).",
+  "saran_en": "Place bonds in a Himbara bank current account on time (≤ 30 calendar days; following years by 31 March)."
  },
  {
   "id": "S16",
@@ -189,7 +219,9 @@
   "penjara_maks_tahun": null,
   "denda_maks_miliar": null,
   "tingkat": "Tinggi",
-  "catatan": ""
+  "catatan": "",
+  "saran": "Ajukan pengesahan KTT sejak awal dan siapkan pengganti (KTT Sementara/PjS) agar tidak ada kekosongan.",
+  "saran_en": "Seek KTT endorsement early and prepare a deputy (interim KTT) so there is never a gap."
  },
  {
   "id": "S17",
@@ -201,7 +233,9 @@
   "penjara_maks_tahun": null,
   "denda_maks_miliar": null,
   "tingkat": "Sedang",
-  "catatan": ""
+  "catatan": "",
+  "saran": "Tidak melakukan pencampuran tanpa persetujuan tertulis Menteri; catat kualitas dan volume per batch.",
+  "saran_en": "No blending without the Minister's written approval; record quality and volume per batch."
  },
  {
   "id": "S18",
@@ -213,7 +247,9 @@
   "penjara_maks_tahun": null,
   "denda_maks_miliar": null,
   "tingkat": "Sedang",
-  "catatan": ""
+  "catatan": "",
+  "saran": "Prosedur pelaporan darurat dengan kontak dan format siap pakai; latihan berkala.",
+  "saran_en": "Emergency reporting procedure with ready contacts and templates; regular drills."
  },
  {
   "id": "S19",
@@ -225,6 +261,8 @@
   "penjara_maks_tahun": null,
   "denda_maks_miliar": null,
   "tingkat": "Tinggi",
-  "catatan": "Pengguna kehilangan akses pelabuhan muat bila izin Tersus dibekukan atau dicabut."
+  "catatan": "Pengguna kehilangan akses pelabuhan muat bila izin Tersus dibekukan atau dicabut.",
+  "saran": "Pihak lain hanya memakai Tersus setelah persetujuan kepentingan umum terbit; pantau masa berlaku dan perpanjangan.",
+  "saran_en": "Others use the Tersus only after public-interest approval; track validity and renewals."
  }
 ]

@@ -1265,6 +1265,31 @@ for _k,(_t,_old,_new,_lok,_ref) in enumerate([
 ]):
     reklamasi_info.append(dict(id=f"C{_k+1:02d}", urut=_k+1, jenis="ubah", lokasi=_lok, judul=_t, lama=_old, isi=_new, ref=_ref))
 
+
+# ---- Saran pengendalian per sanksi (saran dashboard, bukan ketentuan regulasi) ----
+SARAN = {
+ "S01": ("Tidak ada kegiatan fisik sebelum IUP OP dan RKAB OP terbit; kunci akses lokasi dan kontrak alat.", "No physical activity before the IUP OP and RKAB OP are issued; lock site access and equipment contracts."),
+ "S02": ("Verifikasi data laporan dan RKAB oleh dua orang (pembuat dan pemeriksa) sebelum diunggah; simpan jejak sumber data.", "Two-person check (preparer and reviewer) of report and RKAB data before upload; keep a trail of data sources."),
+ "S03": ("Pastikan pengangkutan dan penjualan hanya setelah IUP OP; sampel eksplorasi dicatat dan dibatasi volumenya.", "Haul and sell only after the IUP OP; record exploration samples and cap their volume."),
+ "S04": ("Uji tuntas asal batubara pemasok (IUP, RKAB, dokumen angkut) sebelum menampung atau membeli.", "Due diligence on suppliers' coal origin (IUP, RKAB, transport documents) before stockpiling or buying."),
+ "S05": ("Setiap perubahan pemegang saham, direksi, atau kerja sama operasi dikaji legal dan dimintakan persetujuan lebih dulu.", "Legal review and prior approval for any change of shareholders, directors or operating partnerships."),
+ "S06": ("Anggarkan jaminan reklamasi dan pascatambang sebelum IUP OP terbit; pantau realisasi reklamasi per tahun.", "Budget reclamation and closure bonds before the IUP OP is issued; track reclamation progress each year."),
+ "S07": ("Koordinasi dengan pemegang hak dan aparat setempat sebelum kegiatan; catat setiap gangguan secara tertulis.", "Coordinate with right holders and local authorities before work; record any interference in writing."),
+ "S08": ("Tetapkan pemilik risiko kepatuhan di tingkat direksi dan laporan kepatuhan berkala ke direksi.", "Assign a compliance risk owner at board level and give the board periodic compliance reports."),
+ "S09": ("Kunci tanggal pengajuan RKAB pada jendela yang berlaku; jangan memulai kegiatan sebelum RKAB disetujui.", "Lock the RKAB submission date within the applicable window; do not start work before RKAB approval."),
+ "S10": ("Pantau produksi bulanan terhadap kuota RKAB; ajukan perubahan RKAB sebelum batas 31 Juli bila perlu.", "Track monthly production against the RKAB quota; submit an RKAB change before the 31 July deadline if needed."),
+ "S11": ("Kalender pelaporan dengan PIC per laporan; tindak lanjuti tanggapan pemerintah dalam 5 hari kerja.", "Reporting calendar with an owner per report; follow up government responses within 5 working days."),
+ "S12": ("Overlay batas WIUP dengan peta kawasan hutan terbaru; tidak membuka lahan di kawasan hutan sebelum PPKH terbit.", "Overlay WIUP boundaries with the latest forest map; no clearing in forest areas before the PPKH is issued."),
+ "S13": ("Prioritaskan KKPR; susun dokumen lingkungan paralel dan pastikan kapasitas serta lokasi sama dengan studi kelayakan.", "Prioritise the KKPR; prepare environmental documents in parallel and keep capacity and location identical to the feasibility study."),
+ "S14": ("Jangan membuang air tambang sebelum pertek dan SLO; siapkan TPS limbah B3 dan pencatatan manifest.", "Do not discharge mine water before the technical approval and SLO; set up hazardous waste storage and manifest records."),
+ "S15": ("Tempatkan jaminan di Rekening Giro bank Himbara tepat waktu (≤ 30 hari kalender; tahun berikutnya ≤ 31 Maret).", "Place bonds in a Himbara bank current account on time (≤ 30 calendar days; following years by 31 March)."),
+ "S16": ("Ajukan pengesahan KTT sejak awal dan siapkan pengganti (KTT Sementara/PjS) agar tidak ada kekosongan.", "Seek KTT endorsement early and prepare a deputy (interim KTT) so there is never a gap."),
+ "S17": ("Tidak melakukan pencampuran tanpa persetujuan tertulis Menteri; catat kualitas dan volume per batch.", "No blending without the Minister's written approval; record quality and volume per batch."),
+ "S18": ("Prosedur pelaporan darurat dengan kontak dan format siap pakai; latihan berkala.", "Emergency reporting procedure with ready contacts and templates; regular drills."),
+ "S19": ("Pihak lain hanya memakai Tersus setelah persetujuan kepentingan umum terbit; pantau masa berlaku dan perpanjangan.", "Others use the Tersus only after public-interest approval; track validity and renewals."),
+}
+for _s in sanksi:
+    _s["saran"], _s["saran_en"] = SARAN[_s["id"]]
 for _r in kalender:
     _r["tema"] = TEMA.get(_r["id"], "")
     _c = RANTAI.get(_r["id"])
