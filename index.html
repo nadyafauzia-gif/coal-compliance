@@ -804,6 +804,97 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
 .cx-chain-arrow{flex:none;width:30px;display:grid;place-items:center;color:var(--color-fg-muted);}
 .cx-rm-out{position:absolute;height:26px;display:flex;align-items:center;font-size:11.5px;font-weight:600;white-space:nowrap;color:var(--color-fg);}
 .cx-pdate{display:grid;gap:4px;margin-top:6px;font-size:12.5px;}.cx-pdate .cx-input{padding:7px 10px;font-size:13.5px;}.cx-pdate small{font-size:12px;}
+/* v10: perpanjangan IUP */
+.cx-tabdot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#E8A23A;border:2px solid var(--color-panel);}
+.cx-tab{position:relative;}
+.cx-iup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:10px;}
+.cx-iup-ban{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:16px;font-size:13.5px;line-height:1.45;}
+.cx-iup-ban b{display:block;font-size:14.5px;}
+.cx-iup-ban.info{background:color-mix(in srgb,#3B82C4 12%,var(--color-panel));}
+.cx-iup-ban.warn{background:color-mix(in srgb,#E8A23A 20%,var(--color-panel));border:1px solid color-mix(in srgb,#E8A23A 55%,transparent);}
+.cx-iup-ban.red{background:color-mix(in srgb,var(--color-bad) 14%,var(--color-panel));border:1px solid color-mix(in srgb,var(--color-bad) 45%,transparent);}
+.cx-iup-ban.ok{background:color-mix(in srgb,var(--color-ok) 13%,var(--color-panel));}
+.cx-iup-ban .ic{flex:none;font-size:18px;line-height:1.2;}
+.cx-iup-ban button{margin-top:6px;}
+#iup-alert:empty{display:none;}
+#iup-alert{margin-bottom:14px;}
+#iup-alert .cx-iup-ban{margin-top:0;}
+.cx-pp-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:16px;}
+@media (max-width:900px){.cx-pp-top{grid-template-columns:1fr;}}
+.cx-pp-hero{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border-radius:22px;background:#1F2A44;color:#FFFFFF;box-shadow:var(--sf-shadow);}
+.cx-pp-hero .e{font-size:13px;font-weight:600;color:#B9C7E3;}
+.cx-pp-hero .t{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:30px;font-weight:700;line-height:1.1;}
+.cx-pp-hero p{margin:0;font-size:14px;line-height:1.5;color:#DCE3EE;}
+.cx-pp-hero small{font-size:12px;color:#B9C7E3;}
+.cx-pp-pill{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;}
+.cx-pp-pill.warn{background:#FFD66B;color:#4A3B00;}.cx-pp-pill.red{background:#F8C4C0;color:#7A1A12;}.cx-pp-pill.info{background:#CFE3F7;color:#1D4F86;}.cx-pp-pill.ok{background:#CDEFD9;color:#1E6B42;}.cx-pp-pill.mute{background:rgba(255,255,255,.16);color:#FFFFFF;}
+.cx-pp-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.cx-pp-kpi{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;background:var(--sf-solid);border:1px solid var(--sf-edge);}
+.cx-pp-kpi span{font-size:12.5px;font-weight:600;color:var(--color-fg-muted);}.cx-pp-kpi b{font-size:24px;font-weight:700;}.cx-pp-kpi small{font-size:12px;color:var(--color-fg-muted);}
+.cx-pp-kpi.warn{background:color-mix(in srgb,#E8A23A 16%,var(--color-panel));}.cx-pp-kpi.red{background:color-mix(in srgb,var(--color-bad) 11%,var(--color-panel));}.cx-pp-kpi.ok{background:color-mix(in srgb,var(--color-ok) 11%,var(--color-panel));}
+.cx-pp-line{position:relative;height:150px;margin:8px 30px 0 12px;}
+.cx-pp-line .trk{position:absolute;left:0;right:0;top:56px;height:22px;border-radius:999px;overflow:hidden;display:flex;}
+.cx-pp-line .trk span{height:100%;}
+.cx-pp-line .past{position:absolute;left:0;top:56px;height:22px;border-radius:999px 0 0 999px;background:repeating-linear-gradient(135deg,rgba(37,99,168,.28) 0 6px,transparent 6px 12px);}
+.cx-pp-line .mk{position:absolute;border-left:2px solid;}
+.cx-pp-line .lb{position:absolute;white-space:nowrap;font-size:12px;line-height:1.35;}
+.cx-pp-line .lb b{display:block;font-size:12.5px;}
+.cx-pp-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--color-fg-muted);margin-top:4px;}
+.cx-pp-legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+.cx-pp-set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:12px;}
+.cx-pp-set .ro{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;border-radius:12px;border:1px dashed var(--color-border-line);font-size:14.5px;font-weight:600;}
+.cx-pp-set .ro small{font-size:11.5px;color:var(--color-fg-muted);font-weight:500;}
+.cx-pp-g{position:relative;border-radius:16px;border:1px solid var(--color-border-line);overflow:hidden;}
+.cx-pp-gr{display:grid;grid-template-columns:20rem 1fr;min-height:44px;border-bottom:1px solid var(--color-border-line);}
+.cx-pp-gr:last-child{border-bottom:0;}
+.cx-pp-gr.grp{min-height:28px;background:color-mix(in srgb,var(--color-fg) 4%,var(--color-panel));font-size:12px;font-weight:700;color:var(--color-fg-muted);align-items:center;}
+.cx-pp-gr.grp > span{padding-left:14px;}
+.cx-pp-gr.head{min-height:46px;}
+.cx-pp-gl{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 12px 4px 14px;font-size:13px;font-weight:600;line-height:1.25;}
+.cx-pp-gl small{font-size:11.5px;color:var(--color-fg-muted);font-weight:500;}
+.cx-pp-gl .id{color:var(--color-fg-muted);margin-right:4px;}
+.cx-pp-gt{position:relative;margin-right:14px;}
+.cx-pp-bar{position:absolute;top:10px;bottom:10px;border-radius:6px;box-sizing:border-box;min-width:4px;}
+.cx-pp-bar.crit{border:2px solid #C0392B;}
+.cx-pp-bar.est{background:repeating-linear-gradient(135deg,rgba(31,42,68,.55) 0 6px,rgba(31,42,68,.2) 6px 12px)!important;}
+.cx-pp-bar.cond{background:repeating-linear-gradient(135deg,rgba(192,57,43,.35) 0 6px,rgba(192,57,43,.1) 6px 12px)!important;border:1.5px dashed #C0392B;}
+.cx-pp-bar.done{background:var(--color-ok)!important;opacity:.55;}
+.cx-pp-ms{position:absolute;top:50%;width:15px;height:15px;transform:translate(-50%,-50%) rotate(45deg);border:2px solid var(--color-panel);}
+.cx-pp-ms.crit{border-color:#C0392B;}
+.cx-pp-vl{position:absolute;top:0;bottom:0;border-left:2px solid;z-index:2;pointer-events:none;}
+.cx-pp-vl.dash{border-left-style:dashed;}
+.cx-pp-vlab{position:absolute;top:24px;font-size:11.5px;font-weight:700;white-space:nowrap;padding:0 4px;border-radius:6px;background:var(--color-panel);}
+.cx-pp-mo{position:absolute;top:5px;font-size:11.5px;color:var(--color-fg-muted);white-space:nowrap;padding-left:4px;}
+.cx-pp-mo.y{font-weight:700;color:var(--color-fg);}
+.cx-pp-grid{position:absolute;top:0;bottom:0;border-left:1px solid color-mix(in srgb,var(--color-fg) 6%,transparent);}
+.cx-pp-grid.y{border-left-color:color-mix(in srgb,var(--color-fg) 22%,transparent);}
+.cx-pp-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;}
+.cx-pp-tag.crit{background:color-mix(in srgb,var(--color-bad) 14%,var(--color-panel));color:var(--color-bad);}
+.cx-pp-tag.est{background:color-mix(in srgb,var(--color-fg) 9%,var(--color-panel));}
+.cx-pp-tag.cond{background:color-mix(in srgb,#E8A23A 20%,var(--color-panel));color:#8A5A00;}
+.cx-pp-doc td{vertical-align:middle;}
+#perpanjangan .cx-tablebox{max-height:none;}
+.cx-pp-doc td:nth-child(2){min-width:16rem;}
+.cx-pp-doc td:nth-child(4){min-width:9rem;}
+#pp-gtools .cx-rek-seg button{white-space:nowrap;}
+.cx-pp-doc input.cx-input{min-height:36px;font-size:13.5px;}
+.cx-pp-doc input[type=number]{max-width:5.5rem;}
+.cx-pp-doc .g td{background:color-mix(in srgb,var(--color-fg) 4%,var(--color-panel));font-size:12.5px;font-weight:700;color:var(--color-fg-muted);}
+.cx-pp-docbar{display:flex;height:24px;border-radius:999px;overflow:hidden;margin:4px 0 6px;background:color-mix(in srgb,var(--color-fg) 8%,var(--color-panel));}
+.cx-pp-docbar span{display:grid;place-items:center;color:#FFF;font-size:12px;font-weight:700;}
+.cx-pp-kin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:14px;}
+.cx-pp-kc{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:18px;background:var(--sf-solid);border:1px solid var(--sf-edge);box-shadow:var(--sf-btn-shadow);border-top:5px solid var(--color-fg-muted);}
+.cx-pp-kc[data-st="Lengkap"]{border-top-color:var(--color-ok);}.cx-pp-kc[data-st="Disiapkan"],.cx-pp-kc[data-st="Diajukan"]{border-top-color:#D9A23A;}.cx-pp-kc[data-st="Belum ada"],.cx-pp-kc[data-st="Kedaluwarsa"]{border-top-color:var(--color-bad);}
+.cx-pp-kc .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-size:15px;font-weight:600;line-height:1.3;}
+.cx-pp-kc .d{font-size:12.5px;color:var(--color-fg-muted);}
+.cx-pp-kc .n{font-size:13px;font-weight:600;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--color-fg) 5%,var(--color-panel));}
+.cx-pp-kc .s{font-size:12px;}
+.cx-pp-risk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--sf-solid);margin-bottom:8px;font-size:14px;line-height:1.5;}
+.cx-pp-risk b.n{color:var(--color-bad);min-width:26px;}
+.cx-rm .l4.ic{background:color-mix(in srgb,#E8A23A 20%,var(--color-panel));color:#8A5A00;}
+.cx-rm-bar.l4{background:#F2C94C;color:#3D2E00;}
+.cx-rm-pin.l4 i{background:#B7791F;}
+.cx-rm-li .d.l4{background:color-mix(in srgb,#E8A23A 22%,var(--color-panel));color:#7A4E00;}
 /* v9: panel data & laporan */
 .cx-io-opts{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px 12px;margin:12px 0 2px}
 .cx-io-opts label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--color-fg-muted);min-width:0}
@@ -930,6 +1021,7 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
       <button class="cx-tab" role="tab" id="tab-rkab" data-page="rkab" title="Dokumen RKAB" aria-label="Dokumen RKAB" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>Dokumen RKAB</span></button>
       <button class="cx-tab" role="tab" id="tab-pelabuhan" data-page="pelabuhan" aria-selected="false" title="Pelabuhan" aria-label="Pelabuhan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M12 3v10M8 8h8"/></svg><span>Pelabuhan</span></button>
       <button class="cx-tab" role="tab" id="tab-reklamasi" data-page="reklamasi" aria-selected="false" title="Reklamasi" aria-label="Reklamasi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 11 11 5 20 5c0 9-6 15-14 15M5 19l7-7"/></svg><span>Reklamasi</span></button>
+      <button class="cx-tab" role="tab" id="tab-perpanjangan" data-page="perpanjangan" aria-selected="false" title="Perpanjangan IUP" aria-label="Perpanjangan IUP"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg><span>Perpanjangan IUP</span><i class="cx-tabdot" id="perp-dot" hidden></i></button>
       <button class="cx-tab" role="tab" id="tab-kalender" data-page="kalender" title="Kalender" aria-label="Kalender" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Kalender</span></button>
       <button class="cx-tab" role="tab" id="tab-permen17" data-page="permen17" title="Permen 17" aria-label="Permen 17" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Permen 17</span></button>
       <button class="cx-tab" role="tab" id="tab-regulasi" data-page="regulasi" title="Regulasi" aria-label="Regulasi" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14M5 8l-2.5 6a3 3 0 005 0zM19 8l-2.5 6a3 3 0 005 0zM8 21h8"/></svg><span>Regulasi</span></button>
@@ -1000,6 +1092,18 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
         </div>
         <p class="cx-muted cx-small" style="margin:10px 0 0">Dasar perhitungan timeline. Hari kerja Senin–Jumat; jendela RKAB tahunan 1 Okt–15 Nov.</p>
       </div>
+      <div class="cx-setup-step" id="iup-step" hidden>
+        <p class="cx-step-lbl"><span class="k">4</span>Masa berlaku IUP Operasi Produksi</p>
+        <p class="cx-muted cx-small" style="margin:0 0 8px">Diisi sekali. Dipakai oleh menu Perpanjangan IUP, Kalender, Reklamasi, Ringkasan, dan laporan.</p>
+        <div class="cx-iup-grid">
+          <label class="cx-rek-f"><span class="cx-rek-l">Nomor SK IUP OP (opsional)</span><input class="cx-input" id="iup-sk" type="text" autocomplete="off"></label>
+          <label class="cx-rek-f"><span class="cx-rek-l">Tanggal terbit</span><input class="cx-input" id="iup-terbit" type="date" min="1990-01-01" max="2060-12-31"></label>
+          <label class="cx-rek-f"><span class="cx-rek-l">Tanggal berakhir</span><input class="cx-input" id="iup-akhir" type="date" min="1990-01-01" max="2080-12-31"></label>
+          <label class="cx-rek-f"><span class="cx-rek-l">Sudah diperpanjang</span><select class="cx-select" id="iup-perp"><option value="0">Belum pernah</option><option value="1">1 kali</option><option value="2">2 kali</option></select></label>
+          <label class="cx-rek-f"><span class="cx-rek-l">Peringatan bila sisa umur (tahun)</span><input class="cx-input" id="iup-warn" type="number" min="1" max="5" step="0.5" inputmode="decimal"></label>
+        </div>
+        <div id="iup-banner" aria-live="polite"></div>
+      </div>
     </div>
     <aside class="cx-live" id="live-sum" aria-live="polite" aria-label="Ringkasan profil" data-source="izin relasi tahap kondisi skenario_rkab"></aside>
   </section>
@@ -1008,6 +1112,7 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
   <!-- RINGKASAN -->
   <section class="cx-page" id="ringkasan" role="tabpanel" aria-labelledby="tab-ringkasan">
     <div class="cx-subgrp" data-sub="Ikhtisar">
+    <div id="iup-alert" aria-live="polite"></div>
     <div class="cx-hero" id="kpis" data-source="izin sanksi"></div>
     <p class="cx-lede cx-sum-lede" id="sum-lede" data-source="izin tahap"></p>
     <article class="cx-card" id="card-next">
@@ -1225,7 +1330,7 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
                 <label class="cx-rek-f"><span class="cx-rek-l">Luas sudah dijaminkan (ha)</span><input class="cx-input" type="number" min="0" step="0.1" inputmode="decimal" id="rek-dijamin"></label>
                 <label class="cx-rek-f"><span class="cx-rek-l">Nilai jaminan ditempatkan (Rp juta)</span><input class="cx-input" type="number" min="0" step="1" inputmode="decimal" id="rek-nilai"></label>
                 <label class="cx-rek-f"><span class="cx-rek-l">Bukaan disetujui belum dijaminkan (ha)</span><input class="cx-input" type="number" min="0" step="0.1" inputmode="decimal" id="rek-belum"></label>
-                <label class="cx-rek-f"><span class="cx-rek-l">Sisa masa berlaku izin (tahun)</span><input class="cx-input" type="number" min="0" step="1" inputmode="numeric" id="rek-sisa"></label>
+                <label class="cx-rek-f"><span class="cx-rek-l">Sisa masa berlaku izin (tahun)</span><input class="cx-input" type="number" min="0" step="0.1" inputmode="decimal" id="rek-sisa"><small class="cx-muted" id="rek-sisa-note"></small></label>
               </div>
             </div>
             <div class="cx-tools"><button type="button" class="cx-btn" id="rek-clear">Kosongkan</button><button type="button" class="cx-btn" id="rek-sample">Isi contoh</button></div>
@@ -1256,6 +1361,41 @@ select.cx-st option{color:var(--color-fg);background:var(--color-panel);}
         <header><h2 class="cx-sec-title">Asumsi &amp; batasan simulasi</h2></header>
         <div class="cx-rek-cards" id="rek-asumsi" data-source="reklamasi_info"></div>
       </article>
+    </div>
+  </section>
+
+  <!-- PERPANJANGAN IUP -->
+  <section class="cx-page" id="perpanjangan" role="tabpanel" aria-labelledby="tab-perpanjangan" hidden>
+    <div class="cx-subgrp" data-sub="Status jendela">
+      <div class="cx-pp-top" id="pp-top" data-source="perpanjangan_info"></div>
+      <article class="cx-card"><header><h2 class="cx-sec-title">Garis waktu jendela pengajuan</h2><p class="cx-sec-note">Dihitung mundur dari tanggal berakhir IUP OP di Profil kegiatan (PP 96/2021 Pasal 59 ayat (1)).</p></header><div id="pp-line" data-source="perpanjangan_info"></div></article>
+      <article class="cx-card"><header><h2 class="cx-sec-title">Pengaturan perpanjangan</h2><p class="cx-sec-note">Tanggal berakhir dan ambang peringatan dibaca dari Profil kegiatan; menu Reklamasi dan Kalender memakai tanggal yang sama.</p></header><div class="cx-pp-set" id="pp-set"></div></article>
+    </div>
+    <div class="cx-subgrp" data-sub="Timeline">
+      <article class="cx-card"><header><h2 class="cx-sec-title">Timeline perpanjangan IUP OP</h2><p class="cx-sec-note">Gantt khusus perpanjangan, terpisah dari Timeline perizinan awal. Tugas dijadwalkan dari tanggal mulai persiapan; durasi penyiapan dokumen dan evaluasi adalah estimasi yang bisa diubah.</p></header>
+        <div class="cx-tools" id="pp-gtools"></div>
+        <div id="pp-gantt" data-source="perpanjangan_info"></div>
+        <div class="cx-rek-cards" id="pp-gnotes" style="margin-top:14px"></div>
+      </article>
+    </div>
+    <div class="cx-subgrp" data-sub="Dokumen permohonan">
+      <article class="cx-card"><header><h2 class="cx-sec-title">Kelengkapan dokumen permohonan</h2><p class="cx-sec-note">Status, PIC, dan target per dokumen. Kolom "Terkait" menunjukkan status izin yang menjadi bahan dokumen di Checklist.</p></header>
+        <div id="pp-docbar"></div>
+        <div class="cx-tablebox"><table class="cx-table cx-pp-doc" aria-label="Dokumen permohonan perpanjangan" data-source="perpanjangan_info"><thead><tr><th>No</th><th>Dokumen</th><th>Status</th><th>PIC</th><th>Target</th><th>Estimasi (hari)</th><th>Terkait di Checklist</th></tr></thead><tbody id="pp-doc"></tbody></table></div>
+        <p class="cx-muted cx-small" id="pp-docnote"></p>
+      </article>
+    </div>
+    <div class="cx-subgrp" data-sub="Kesiapan kinerja">
+      <article class="cx-card"><header><h2 class="cx-sec-title">Kesiapan kinerja Operasi Produksi</h2><p class="cx-sec-note">Menteri menilai permohonan dan kinerja Operasi Produksi (PP 96/2021 Pasal 59 ayat (5)). Indikator diambil dari menu lain; dua indikator diisi langsung di sini.</p></header>
+        <div class="cx-pp-kin" id="pp-kin" data-source="perpanjangan_info"></div>
+      </article>
+      <article class="cx-card"><header><h2 class="cx-sec-title">Yang paling berisiko menghambat persetujuan</h2></header><div id="pp-risk"></div></article>
+    </div>
+    <div class="cx-subgrp" data-sub="Setelah perpanjangan">
+      <article class="cx-card"><header><h2 class="cx-sec-title">Kewajiban setelah perpanjangan disetujui</h2><p class="cx-sec-note" id="pp-after-note"></p></header>
+        <div class="cx-chain-row" id="pp-after" data-source="perpanjangan_info"></div>
+      </article>
+      <article class="cx-card"><header><h2 class="cx-sec-title">Bila permohonan ditolak atau tidak diajukan tepat waktu</h2></header><div class="cx-rek-cards" id="pp-fail"></div></article>
     </div>
   </section>
 

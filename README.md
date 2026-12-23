@@ -8,6 +8,7 @@ Dashboard edukatif dan alat bantu kontrol internal untuk kepatuhan perizinan usa
 - peta keterkaitan antar izin dan simulasi dampak bila satu izin belum terpenuhi;
 - kalender kepatuhan tahunan (tenggat, jendela pengajuan, laporan berkala & khusus, jangka waktu sanksi) dan peta status regulasi;
 - **Data & laporan** (tombol di kanan atas): ekspor isian ke Excel (.xlsx), muat kembali dari Excel dengan tabel perbandingan dan tombol "Ekspor cadangan dulu" sebelum diterapkan, serta **laporan manajemen Word (.docx)** dalam bahasa Indonesia atau Inggris: ringkasan eksekutif, kesiapan perizinan, jalur kritis & Gantt, kesiapan RKAB, paparan hukum dengan saran pengendalian, gerbang & kewajiban finansial, rencana aksi (PIC & target), dan lampiran A–E. Di Chrome/Edge muncul jendela untuk memilih folder dan nama file; browser lain menyimpan ke folder unduhan;
+- **Perpanjangan IUP** (menu baru): tanggal terbit/berakhir IUP OP diisi sekali di Profil kegiatan (langkah 4), peringatan bila sisa umur IUP OP di bawah ambang (bawaan 3 tahun), status jendela pengajuan (PP 96/2021 Pasal 59: paling cepat 5 tahun, paling lambat 1 tahun sebelum berakhir), Timeline Gantt khusus perpanjangan, dokumen permohonan dengan PIC & target, kesiapan kinerja, dan kewajiban setelah SK. Jendela perpanjangan juga tampil di Kalender; sisa masa izin di Reklamasi terisi otomatis;
 - **Dua bahasa (ID | EN)**: tombol di kanan atas. Menu, status, nama izin, dan isi laporan diterjemahkan; teks pasal, dasar hukum, dan judul regulasi tetap dalam bahasa Indonesia;
 - **Status izin 7 tingkat** (Belum dicek, Belum ada, Disiapkan, Diajukan, Lengkap, Kedaluwarsa, Tidak berlaku) serta **PIC & target** per izin di detail Checklist, yang dibandingkan dengan jadwal model;
 - **menu Reklamasi**: simulasi jaminan reklamasi dari standar biaya reklamasi (SBR) per provinsi 2025–2035 dan wilayah laut, termasuk penyesuaian jaminan lama dan jadwal penempatan (Kepmen ESDM 442.K/2026 Lampiran II);
@@ -43,6 +44,7 @@ Dashboard edukatif dan alat bantu kontrol internal untuk kepatuhan perizinan usa
 │   ├── pelabuhan_info.json    # Alur persetujuan & risiko Tersus untuk kepentingan umum
 │   ├── sbr.json               # Standar biaya reklamasi per provinsi & laut (Kepmen 442.K/2026 Lampiran II)
 │   ├── reklamasi_info.json    # Perubahan 344 → 442, ketentuan baru, asumsi simulasi
+│   ├── perpanjangan_info.json # Ketentuan, dokumen, indikator kinerja, dan kewajiban perpanjangan IUP OP
 │   └── i18n_en.json           # Kamus tampilan Indonesia → Inggris (dibuat oleh tools/i18n_en.py)
 ├── tools/gen_data.py   # Skrip sumber yang menghasilkan file data/*.json
 ├── tools/i18n_en.py    # Kamus terjemahan; jalankan: python tools/i18n_en.py data/i18n_en.json

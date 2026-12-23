@@ -1290,6 +1290,48 @@ SARAN = {
 }
 for _s in sanksi:
     _s["saran"], _s["saran_en"] = SARAN[_s["id"]]
+
+# ---- Perpanjangan IUP OP (PP 96/2021 Pasal 59) ----
+P59 = "PP 96/2021 Pasal 59"
+perpanjangan_info = []
+def _pi(**kw): perpanjangan_info.append(kw)
+# ketentuan dasar (angka dipakai oleh dashboard)
+_pi(id="W1", jenis="ketentuan", nama="Jendela pengajuan dibuka", nilai=5, satuan="tahun sebelum berakhir", dasar=f"{P59} ayat (1)", catatan="Permohonan perpanjangan OP batubara diajukan paling cepat 5 tahun sebelum jangka waktu OP berakhir.")
+_pi(id="W2", jenis="ketentuan", nama="Batas akhir pengajuan", nilai=1, satuan="tahun sebelum berakhir", dasar=f"{P59} ayat (1)", catatan="Paling lambat 1 tahun sebelum jangka waktu OP berakhir.")
+_pi(id="W3", jenis="ketentuan", nama="Persetujuan Menteri", nilai=None, satuan="", dasar=f"{P59} ayat (5)", catatan="Berdasarkan evaluasi permohonan dan kinerja Operasi Produksi; diberikan paling lambat sebelum OP berakhir. Menteri dapat menolak dengan alasan.")
+_pi(id="W4", jenis="ketentuan", nama="Jangka waktu IUP OP batubara", nilai=20, satuan="tahun + 2 × 10 tahun", dasar="UU 3/2020 Pasal 47", catatan="Diberikan 20 tahun dan dijamin diperpanjang 2 kali masing-masing 10 tahun setelah memenuhi persyaratan.")
+# dokumen permohonan (durasi = estimasi penyiapan, hari kalender; bisa diubah)
+for i,(grup,nama,dasar,_iz,dur,setelah,ver) in enumerate([
+  ("Administrasi (OSS)","Permohonan terintegrasi melalui OSS RBA","Checklist Ditjen Minerba","",0,"",False),
+  ("Administrasi (OSS)","Salinan SK IUP OP, susunan pengurus & pemegang saham","Checklist Ditjen Minerba","I01",14,"",False),
+  ("Dokumen Pasal 59 ayat (4)","Peta dan batas koordinat wilayah",f"{P59} ayat (4)","I02",21,"",False),
+  ("Dokumen Pasal 59 ayat (4)","Bukti pelunasan iuran tetap & iuran produksi / pajak daerah 3 tahun terakhir",f"{P59} ayat (4)","I24",60,"",False),
+  ("Dokumen Pasal 59 ayat (4)","Laporan akhir kegiatan Operasi Produksi",f"{P59} ayat (4)","I38",90,"",False),
+  ("Dokumen Pasal 59 ayat (4)","Laporan pelaksanaan pengelolaan lingkungan",f"{P59} ayat (4)","I16",90,"",False),
+  ("Dokumen Pasal 59 ayat (4)","Rencana kerja selama masa perpanjangan",f"{P59} ayat (4)","I06",45,"P6",False),
+  ("Dokumen Pasal 59 ayat (4)","Neraca sumber daya & cadangan",f"{P59} ayat (4) — perlu verifikasi","I05",120,"",True),
+  ("Dokumen Pasal 59 ayat (4)","Surat keterangan fiskal",f"{P59} ayat (4)","",60,"",False),
+  ("Pendukung yang biasa diminta evaluator","Bukti penempatan jaminan reklamasi & pascatambang terkini","Kepmen ESDM 442.K/2026","I25",30,"",False)]):
+    pid = ["A1","A2","P1","P2","P3","P4","P5","P6","P7","S1"][i]
+    _pi(id=pid, jenis="dokumen", grup=grup, nama=nama, dasar=dasar, izin=_iz, durasi=dur, setelah=setelah, verifikasi=ver, urut=i+1)
+# indikator kinerja (sumber: izin = status Checklist; manual = diisi di tab ini; khusus = dihitung)
+for i,(kid,nama,desk,sumber,ref) in enumerate([
+  ("K1","PNBP 3 tahun terakhir lunas","Iuran tetap & royalti; syarat dokumen P2","izin","I24"),
+  ("K2","Laporan berkala tepat waktu","Laporan triwulanan dan tahunan 3 tahun terakhir","manual",""),
+  ("K3","Persetujuan lingkungan sesuai kapasitas","Kapasitas di AMDAL tidak lebih kecil dari rencana masa perpanjangan","amdal","I16"),
+  ("K4","Jaminan reklamasi ditempatkan","Sesuai rencana reklamasi berjalan","izin","I25"),
+  ("K5","Jaminan pascatambang menuju 100%","Wajib 100% pada tahun terakhir masa IUP OP","izin","I26"),
+  ("K6","RKAB tahun berjalan disetujui","Tanpa produksi melebihi RKAB","izin","I28"),
+  ("K7","Kepatuhan Permen 17/2025","Skor dari ketentuan yang sudah dinilai","p17",""),
+  ("K8","Tidak ada sanksi administratif aktif","Peringatan tertulis atau penghentian sementara yang belum ditutup","manual","")]):
+    _pi(id=kid, jenis="kinerja", nama=nama, deskripsi=desk, sumber=sumber, izin=ref, urut=i+1)
+# kewajiban setelah SK perpanjangan (hari kalender sejak SK)
+for i,(kid,nama,hari,satuan,dasar) in enumerate([
+  ("R1","Ajukan penyesuaian RKAB tahun berjalan",30,"hari kalender","Permen ESDM 17/2025 Pasal 4 ayat (1) · kondisi \"IUP OP diperpanjang pada tahun berjalan\""),
+  ("R2","Ajukan perubahan rencana pascatambang",45,"hari kalender","Kepmen ESDM 442.K/2026 Lampiran I C.6 huruf b"),
+  ("R3","Perbarui data OSS, MODI/MinerbaOne & peta digital",None,"segera","Data administratif RKAB ditarik dari OSS (Permen ESDM 17/2025)"),
+  ("R4","Sesuaikan periode rencana reklamasi dengan masa IUP baru",None,"sebelum periode berjalan berakhir","Kepmen ESDM 442.K/2026")]):
+    _pi(id=kid, jenis="setelah", nama=nama, nilai=hari, satuan=satuan, dasar=dasar, urut=i+1)
 for _r in kalender:
     _r["tema"] = TEMA.get(_r["id"], "")
     _c = RANTAI.get(_r["id"])
@@ -1309,7 +1351,7 @@ for x in izin:
     x.setdefault("kondisi_key", "")
 
 for name, data in [("izin",izin),("relasi",relasi),("sanksi",sanksi),("eskalasi",eskalasi),
-                   ("kalender",kalender),("syarat_rkab",syarat),("regulasi",regulasi),("tahap",tahap),("kondisi",kondisi),("dokumen_rkab",dokumen_rkab),("aspek_rkab",aspek_rkab),("permen17",permen17),("skenario_rkab",skenario_rkab),("dokumen_pelabuhan",dokumen_pelabuhan),("pelabuhan_info",pelabuhan_info),("sbr",sbr),("reklamasi_info",reklamasi_info)]:
+                   ("kalender",kalender),("syarat_rkab",syarat),("regulasi",regulasi),("tahap",tahap),("kondisi",kondisi),("dokumen_rkab",dokumen_rkab),("aspek_rkab",aspek_rkab),("permen17",permen17),("skenario_rkab",skenario_rkab),("dokumen_pelabuhan",dokumen_pelabuhan),("pelabuhan_info",pelabuhan_info),("sbr",sbr),("reklamasi_info",reklamasi_info),("perpanjangan_info",perpanjangan_info)]:
     with open(os.path.join(OUT, f"{name}.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     print(name, len(data))

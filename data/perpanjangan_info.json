@@ -1,0 +1,266 @@
+[
+ {
+  "id": "W1",
+  "jenis": "ketentuan",
+  "nama": "Jendela pengajuan dibuka",
+  "nilai": 5,
+  "satuan": "tahun sebelum berakhir",
+  "dasar": "PP 96/2021 Pasal 59 ayat (1)",
+  "catatan": "Permohonan perpanjangan OP batubara diajukan paling cepat 5 tahun sebelum jangka waktu OP berakhir."
+ },
+ {
+  "id": "W2",
+  "jenis": "ketentuan",
+  "nama": "Batas akhir pengajuan",
+  "nilai": 1,
+  "satuan": "tahun sebelum berakhir",
+  "dasar": "PP 96/2021 Pasal 59 ayat (1)",
+  "catatan": "Paling lambat 1 tahun sebelum jangka waktu OP berakhir."
+ },
+ {
+  "id": "W3",
+  "jenis": "ketentuan",
+  "nama": "Persetujuan Menteri",
+  "nilai": null,
+  "satuan": "",
+  "dasar": "PP 96/2021 Pasal 59 ayat (5)",
+  "catatan": "Berdasarkan evaluasi permohonan dan kinerja Operasi Produksi; diberikan paling lambat sebelum OP berakhir. Menteri dapat menolak dengan alasan."
+ },
+ {
+  "id": "W4",
+  "jenis": "ketentuan",
+  "nama": "Jangka waktu IUP OP batubara",
+  "nilai": 20,
+  "satuan": "tahun + 2 × 10 tahun",
+  "dasar": "UU 3/2020 Pasal 47",
+  "catatan": "Diberikan 20 tahun dan dijamin diperpanjang 2 kali masing-masing 10 tahun setelah memenuhi persyaratan."
+ },
+ {
+  "id": "A1",
+  "jenis": "dokumen",
+  "grup": "Administrasi (OSS)",
+  "nama": "Permohonan terintegrasi melalui OSS RBA",
+  "dasar": "Checklist Ditjen Minerba",
+  "izin": "",
+  "durasi": 0,
+  "setelah": "",
+  "verifikasi": false,
+  "urut": 1
+ },
+ {
+  "id": "A2",
+  "jenis": "dokumen",
+  "grup": "Administrasi (OSS)",
+  "nama": "Salinan SK IUP OP, susunan pengurus & pemegang saham",
+  "dasar": "Checklist Ditjen Minerba",
+  "izin": "I01",
+  "durasi": 14,
+  "setelah": "",
+  "verifikasi": false,
+  "urut": 2
+ },
+ {
+  "id": "P1",
+  "jenis": "dokumen",
+  "grup": "Dokumen Pasal 59 ayat (4)",
+  "nama": "Peta dan batas koordinat wilayah",
+  "dasar": "PP 96/2021 Pasal 59 ayat (4)",
+  "izin": "I02",
+  "durasi": 21,
+  "setelah": "",
+  "verifikasi": false,
+  "urut": 3
+ },
+ {
+  "id": "P2",
+  "jenis": "dokumen",
+  "grup": "Dokumen Pasal 59 ayat (4)",
+  "nama": "Bukti pelunasan iuran tetap & iuran produksi / pajak daerah 3 tahun terakhir",
+  "dasar": "PP 96/2021 Pasal 59 ayat (4)",
+  "izin": "I24",
+  "durasi": 60,
+  "setelah": "",
+  "verifikasi": false,
+  "urut": 4
+ },
+ {
+  "id": "P3",
+  "jenis": "dokumen",
+  "grup": "Dokumen Pasal 59 ayat (4)",
+  "nama": "Laporan akhir kegiatan Operasi Produksi",
+  "dasar": "PP 96/2021 Pasal 59 ayat (4)",
+  "izin": "I38",
+  "durasi": 90,
+  "setelah": "",
+  "verifikasi": false,
+  "urut": 5
+ },
+ {
+  "id": "P4",
+  "jenis": "dokumen",
+  "grup": "Dokumen Pasal 59 ayat (4)",
+  "nama": "Laporan pelaksanaan pengelolaan lingkungan",
+  "dasar": "PP 96/2021 Pasal 59 ayat (4)",
+  "izin": "I16",
+  "durasi": 90,
+  "setelah": "",
+  "verifikasi": false,
+  "urut": 6
+ },
+ {
+  "id": "P5",
+  "jenis": "dokumen",
+  "grup": "Dokumen Pasal 59 ayat (4)",
+  "nama": "Rencana kerja selama masa perpanjangan",
+  "dasar": "PP 96/2021 Pasal 59 ayat (4)",
+  "izin": "I06",
+  "durasi": 45,
+  "setelah": "P6",
+  "verifikasi": false,
+  "urut": 7
+ },
+ {
+  "id": "P6",
+  "jenis": "dokumen",
+  "grup": "Dokumen Pasal 59 ayat (4)",
+  "nama": "Neraca sumber daya & cadangan",
+  "dasar": "PP 96/2021 Pasal 59 ayat (4) — perlu verifikasi",
+  "izin": "I05",
+  "durasi": 120,
+  "setelah": "",
+  "verifikasi": true,
+  "urut": 8
+ },
+ {
+  "id": "P7",
+  "jenis": "dokumen",
+  "grup": "Dokumen Pasal 59 ayat (4)",
+  "nama": "Surat keterangan fiskal",
+  "dasar": "PP 96/2021 Pasal 59 ayat (4)",
+  "izin": "",
+  "durasi": 60,
+  "setelah": "",
+  "verifikasi": false,
+  "urut": 9
+ },
+ {
+  "id": "S1",
+  "jenis": "dokumen",
+  "grup": "Pendukung yang biasa diminta evaluator",
+  "nama": "Bukti penempatan jaminan reklamasi & pascatambang terkini",
+  "dasar": "Kepmen ESDM 442.K/2026",
+  "izin": "I25",
+  "durasi": 30,
+  "setelah": "",
+  "verifikasi": false,
+  "urut": 10
+ },
+ {
+  "id": "K1",
+  "jenis": "kinerja",
+  "nama": "PNBP 3 tahun terakhir lunas",
+  "deskripsi": "Iuran tetap & royalti; syarat dokumen P2",
+  "sumber": "izin",
+  "izin": "I24",
+  "urut": 1
+ },
+ {
+  "id": "K2",
+  "jenis": "kinerja",
+  "nama": "Laporan berkala tepat waktu",
+  "deskripsi": "Laporan triwulanan dan tahunan 3 tahun terakhir",
+  "sumber": "manual",
+  "izin": "",
+  "urut": 2
+ },
+ {
+  "id": "K3",
+  "jenis": "kinerja",
+  "nama": "Persetujuan lingkungan sesuai kapasitas",
+  "deskripsi": "Kapasitas di AMDAL tidak lebih kecil dari rencana masa perpanjangan",
+  "sumber": "amdal",
+  "izin": "I16",
+  "urut": 3
+ },
+ {
+  "id": "K4",
+  "jenis": "kinerja",
+  "nama": "Jaminan reklamasi ditempatkan",
+  "deskripsi": "Sesuai rencana reklamasi berjalan",
+  "sumber": "izin",
+  "izin": "I25",
+  "urut": 4
+ },
+ {
+  "id": "K5",
+  "jenis": "kinerja",
+  "nama": "Jaminan pascatambang menuju 100%",
+  "deskripsi": "Wajib 100% pada tahun terakhir masa IUP OP",
+  "sumber": "izin",
+  "izin": "I26",
+  "urut": 5
+ },
+ {
+  "id": "K6",
+  "jenis": "kinerja",
+  "nama": "RKAB tahun berjalan disetujui",
+  "deskripsi": "Tanpa produksi melebihi RKAB",
+  "sumber": "izin",
+  "izin": "I28",
+  "urut": 6
+ },
+ {
+  "id": "K7",
+  "jenis": "kinerja",
+  "nama": "Kepatuhan Permen 17/2025",
+  "deskripsi": "Skor dari ketentuan yang sudah dinilai",
+  "sumber": "p17",
+  "izin": "",
+  "urut": 7
+ },
+ {
+  "id": "K8",
+  "jenis": "kinerja",
+  "nama": "Tidak ada sanksi administratif aktif",
+  "deskripsi": "Peringatan tertulis atau penghentian sementara yang belum ditutup",
+  "sumber": "manual",
+  "izin": "",
+  "urut": 8
+ },
+ {
+  "id": "R1",
+  "jenis": "setelah",
+  "nama": "Ajukan penyesuaian RKAB tahun berjalan",
+  "nilai": 30,
+  "satuan": "hari kalender",
+  "dasar": "Permen ESDM 17/2025 Pasal 4 ayat (1) · kondisi \"IUP OP diperpanjang pada tahun berjalan\"",
+  "urut": 1
+ },
+ {
+  "id": "R2",
+  "jenis": "setelah",
+  "nama": "Ajukan perubahan rencana pascatambang",
+  "nilai": 45,
+  "satuan": "hari kalender",
+  "dasar": "Kepmen ESDM 442.K/2026 Lampiran I C.6 huruf b",
+  "urut": 2
+ },
+ {
+  "id": "R3",
+  "jenis": "setelah",
+  "nama": "Perbarui data OSS, MODI/MinerbaOne & peta digital",
+  "nilai": null,
+  "satuan": "segera",
+  "dasar": "Data administratif RKAB ditarik dari OSS (Permen ESDM 17/2025)",
+  "urut": 3
+ },
+ {
+  "id": "R4",
+  "jenis": "setelah",
+  "nama": "Sesuaikan periode rencana reklamasi dengan masa IUP baru",
+  "nilai": null,
+  "satuan": "sebelum periode berjalan berakhir",
+  "dasar": "Kepmen ESDM 442.K/2026",
+  "urut": 4
+ }
+]

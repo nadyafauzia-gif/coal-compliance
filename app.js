@@ -94,7 +94,7 @@
     let ni = 0; let mi = 0;
     return v.replace(/[#§]/g, (c) => (c === '#' ? (ni < nums.length ? enNum(nums[ni++]) : c) : (mi < mons.length ? enMonth(mons[mi++]) : c)));
   };
-  const PREFIX = [['Status ', 'Status '], ['Durasi ', 'Duration '], ['Penilaian ', 'Assessment '], ['Tenggat: ', 'Deadline: '], ['Bila dilanggar: ', 'If breached: '], ['Jika tidak ada: ', 'If missing: '], ['Jika tidak terpenuhi: ', 'If not met: '], ['Dasar: ', 'Basis: '], ['Berlaku: ', 'Applies: '], ['Saran: ', 'Suggestion: '], ['Yang dicek: ', 'What is checked: '], ['PIC: ', 'Owner: '], ['Target: ', 'Target: ']];
+  const PREFIX = [['Status ', 'Status '], ['Durasi ', 'Duration '], ['Penilaian ', 'Assessment '], ['Tenggat: ', 'Deadline: '], ['Bila dilanggar: ', 'If breached: '], ['Jika tidak ada: ', 'If missing: '], ['Jika tidak terpenuhi: ', 'If not met: '], ['Dasar: ', 'Basis: '], ['Berlaku: ', 'Applies: '], ['Saran: ', 'Suggestion: '], ['Yang dicek: ', 'What is checked: '], ['Sumber: ', 'Source: '], ['Terkait: ', 'Related: '], ['PIC: ', 'Owner: '], ['Target: ', 'Target: ']];
   const trCore = (s, depth) => {
     const hit = lookup(s); if (hit != null) return hit;
     if (depth > 3) return null;
@@ -216,6 +216,12 @@
   const isDone = (r) => ['Lengkap', 'Tidak berlaku'].includes(stOf(r));
   const tahapRow = (id) => rows('tahap').find((t) => t.id === id);
   const physical = (t) => ['T4', 'T5', 'T6'].includes(t);
+  // masa berlaku IUP OP (diisi di Profil kegiatan)
+  const IUP_TAHAP = ['T4', 'T5', 'T6', 'T7'];
+  const isoOk = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
+  const iupProf = () => { const p = dash.params() || {}; const w = Number(String(p.iup_warn == null ? '' : p.iup_warn).replace(',', '.')); return { sk: p.iup_sk || '', terbit: p.iup_terbit || '', akhir: p.iup_akhir || '', perp: Number(p.iup_perp || 0), warn: w > 0 && w <= 10 ? w : 3 }; };
+  const addYears = (t, y) => { const d = new Date(t); const whole = Math.trunc(y); const mo = Math.round((y - whole) * 12); return Date.UTC(d.getUTCFullYear() + whole, d.getUTCMonth() + mo, d.getUTCDate()); };
+  const iupSisa = () => { const I = iupProf(); if (!isoOk(I.akhir) || !IUP_TAHAP.includes(prof().tahap)) return null; return String(Math.max(0, Math.round(((parseDay(I.akhir) - todayUTC()) / (365.25 * 864e5)) * 10) / 10)); };
 
   const DAY = 864e5;
   const parseDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : todayUTC(); };
@@ -890,6 +896,11 @@
         return el('div', { class: 'cx-pt' }, el('h4', { text: 'Penanggung jawab & target' }),
           el('div', { class: 'cx-pt-grid' }, el('label', { for: 'pic-' + r.id }, el('span', { text: 'PIC' }), pi), el('label', { for: 'tgt-' + r.id }, el('span', { text: 'Target selesai' }), ti)), note);
       })(),
+      (r.id === 'I04' && allOk('perpanjangan_info')) ? (() => {
+        const W = ppWin(); if (!W) return null;
+        const b = el('button', { class: 'cx-btn', type: 'button', text: 'Perpanjangan IUP →' }); b.addEventListener('click', () => showPage('perpanjangan', { scroll: true }));
+        return el('div', { class: `cx-iup-ban ${W.lvl === 'none' ? 'info' : W.lvl}` }, el('span', { class: 'ic', text: '⏳' }), el('div', null, el('b', { text: `Berlaku s.d. ${fmtD(W.akhir)}` }), el('span', { text: `${W.label}. Batas pengajuan perpanjangan ${fmtD(W.batas)}.` }), el('div', null, b)));
+      })() : null,
       el('dl', { class: 'cx-kv' },
         el('dt', { text: 'Penerbit' }), el('dd', null, f('instansi')),
         el('dt', { text: 'Dasar hukum' }), el('dd', null, f('dasar_hukum')),
@@ -1561,7 +1572,7 @@
   const PAGE_EYEBROW = {
     ringkasan: 'Kesimpulan untuk profil kegiatan Anda', 'profil-kegiatan': 'Tahap, karakteristik, dan tanggal mulai',
     checklist: 'Izin & dokumen sesuai tahap', timeline: 'Jadwal pengurusan dari tanggal mulai', peta: 'Hubungan antar izin',
-    rkab: 'Kepmen ESDM 341.K/2025 & Permen ESDM 17/2025', pelabuhan: 'Permenhub PM 52/2021', reklamasi: 'Jaminan & standar biaya reklamasi · Kepmen ESDM 442.K/2026', kalender: 'Tenggat & laporan',
+    rkab: 'Kepmen ESDM 341.K/2025 & Permen ESDM 17/2025', pelabuhan: 'Permenhub PM 52/2021', reklamasi: 'Jaminan & standar biaya reklamasi · Kepmen ESDM 442.K/2026', perpanjangan: 'Masa berlaku & perpanjangan IUP Operasi Produksi · PP 96/2021 Pasal 59', kalender: 'Tenggat & laporan',
     permen17: 'Matriks kepatuhan RKAB & pelaporan', regulasi: 'Status regulasi yang dirujuk',
   };
   const SUBMAP = { 'card-tl': 'Jadwal', 'card-rec': 'Kewajiban setelah siap', 'card-graph': 'Peta keterkaitan', 'card-impact': 'Peta keterkaitan', 'card-bind': 'Saling mengikat',
@@ -1731,7 +1742,7 @@
   state.tgt = window.persistMap('tgt');
   const REK_SAMPLE = { zone: 'darat', prov: 'Kalimantan Utara', start: '2027', method: 'akhir', a0: '20', a1: '25', a2: '30', a3: '25', a4: '20', dijamin: '60', nilai: '9000', belum: '15', sisa: '8' };
   const REK_IN = ['a0', 'a1', 'a2', 'a3', 'a4', 'dijamin', 'nilai', 'belum', 'sisa'];
-  const rekGet = (k) => (state.rek.has(k) ? state.rek.get(k) : REK_SAMPLE[k]);
+  const rekGet = (k) => { if (k === 'sisa') { const v = iupSisa(); if (v != null) return v; } return state.rek.has(k) ? state.rek.get(k) : REK_SAMPLE[k]; };
   const rekNum = (v) => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : 0; };
   const idf = (d) => (n) => Number(n).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
   const rf0 = idf(0), rf1 = idf(1), rf2 = idf(2);
@@ -1756,6 +1767,7 @@
     const pv = $('#rek-prov'); pv.value = rekGet('prov'); pv.disabled = laut;
     $('#rek-start').value = String(rekGet('start'));
     REK_IN.forEach((k) => { const i = $('#rek-' + k); if (force || i !== document.activeElement) i.value = rekGet(k); });
+    { const si = $('#rek-sisa'); const auto = iupSisa() != null; si.disabled = auto; const sn = $('#rek-sisa-note'); if (sn) sn.textContent = auto ? 'Otomatis dari tanggal berakhir IUP OP di Profil kegiatan.' : ''; }
     const st = Number(rekGet('start')) || 2027;
     [0, 1, 2, 3, 4].forEach((i) => { $('#rek-y' + i).textContent = String(st + i); });
     $('#rek-area-l').textContent = laut ? 'Luas rencana area kerja per tahun (ha)' : 'Luas rencana bukaan lahan per tahun (ha)';
@@ -1860,11 +1872,19 @@
       { name: 'Reklamasi', icon: 'M5 19C5 11 11 5 20 5c0 9-6 15-14 15M5 19l7-7', tone: 'l2' },
     ];
     if (portOn) LANES.push({ name: 'Pelabuhan', icon: 'M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M12 3v10M8 8h8', tone: 'l3' });
+    const PW = allOk('perpanjangan_info') ? ppWin() : null;
+    if (PW) LANES.push({ name: 'Perpanjangan IUP', icon: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2', tone: 'l4' });
     const terbit = tersusTerbit();
     const listItems = [];
     const lane = (ln) => {
       const items = [];
-      if (ln.name !== 'Pelabuhan') {
+      if (ln.name === 'Perpanjangan IUP') {
+        const dsr = 'PP 96/2021 Pasal 59';
+        if (PW.st === 'Belum diajukan' && PW.open < y1 && PW.batas > y0) items.push({ bar: true, a: Math.max(PW.open, y0), b: Math.min(PW.batas, y1), r: null, label: 'Jendela pengajuan perpanjangan IUP OP', short: 'Jendela pengajuan perpanjangan' });
+        const pins = [[PW.warnT, `Sisa umur IUP OP ${fmtYr(PW.I.warn)} tahun (peringatan)`], [PW.batas, 'Batas akhir pengajuan perpanjangan IUP OP'], [PW.akhir, 'IUP OP berakhir']];
+        if (PW.st === 'Belum diajukan') pins.push([PW.target, 'Target internal pengajuan perpanjangan']);
+        pins.forEach(([t, lb]) => { if (t >= y0 && t < y1) items.push({ bar: false, a: t, r: null, label: lb, dasar: dsr }); });
+      } else if (ln.name !== 'Pelabuhan') {
         kal.filter((r) => r.tema === ln.name).forEach((r) => {
           if (r.kategori === 'Jendela') items.push({ bar: true, a: Date.UTC(yr, r.bulan - 1, r.tanggal), b: Date.UTC(yr, r.bulan_akhir - 1, r.tanggal_akhir) + DAY, r, label: r.kegiatan, short: /perubahan/i.test(r.kegiatan) ? 'Perubahan RKAB' : /setelah 15/i.test(r.kegiatan) ? 'Terbit >15 Nov' : 'Pengajuan RKAB' });
           else items.push({ bar: false, a: Date.UTC(yr, r.bulan - 1, r.tanggal), r, label: r.kegiatan });
@@ -1898,6 +1918,7 @@
         }
         else track.append(el('div', { class: `cx-rm-pin ${ln.tone}`, style: `left:${pct(it.a)}%;top:${top}px`, title: `${it.label} · ${fmtD(it.a)}` }, el('i'), el('span', { text: `${new Date(it.a).getUTCDate()} ${BULAN[new Date(it.a).getUTCMonth()]}` })));
       });
+      if (ln.name === 'Perpanjangan IUP' && !items.length) track.append(el('div', { class: 'cx-rm-hint' }, PW.st === 'Belum diajukan' ? `Jendela pengajuan perpanjangan dibuka ${fmtD(PW.open)}; tidak ada tenggat di tahun ${yr}.` : `Permohonan ${PW.st.toLowerCase()}; tidak ada tenggat di tahun ${yr}.`));
       if (ln.name === 'Pelabuhan' && !items.length) track.append(el('div', { class: 'cx-rm-hint' }, terbit ? `Tidak ada tenggat pelabuhan di tahun ${yr}.` : 'Isi tanggal persetujuan Tersus terbit di menu Pelabuhan untuk menampilkan tenggat perpanjangan.'));
       return el('div', { class: 'cx-rm-lane' },
         el('div', { class: 'cx-rm-name' }, el('span', { class: `ic ${ln.tone}` }, icon(ln.icon, 17)), el('b', { text: ln.name })), track);
@@ -1915,7 +1936,7 @@
     listItems.sort((p, q) => p.a - q.a);
     const list = el('div', { class: 'cx-rm-list' }, ...listItems.map((it) => el('div', { class: 'cx-rm-li' },
       el('span', { class: `d ${it.lane.tone}`, text: `${new Date(it.a).getUTCDate()} ${BULAN[new Date(it.a).getUTCMonth()]}` }),
-      el('div', null, el('b', { text: it.label }), el('small', { text: `${it.lane.name}${it.r ? ' · ' + it.r.dasar : ''}` })))));
+      el('div', null, el('b', { text: it.label }), el('small', { text: `${it.lane.name}${it.r ? ' · ' + it.r.dasar : it.dasar ? ' · ' + it.dasar : ''}` })))));
     box.replaceChildren(head, el('div', { class: 'cx-rm-scroll' }, el('div', { class: 'cx-rm' }, months, ...lanesEl)), list);
   };
   const drawChains = () => {
@@ -2101,6 +2122,11 @@
       { v: ['mulai', P.mulai, 'Tanggal mulai pengajuan (YYYY-MM-DD)'] },
       { v: ['skenario', P.skenario, (skenarioRow() || {}).label || ''] },
       { v: ['tersus_terbit', p.tersus_terbit || '', 'Tanggal persetujuan Tersus untuk kepentingan umum terbit (YYYY-MM-DD)'] },
+      { v: ['iup_sk', p.iup_sk || '', 'Nomor SK IUP Operasi Produksi'] },
+      { v: ['iup_terbit', p.iup_terbit || '', 'Tanggal terbit IUP OP (YYYY-MM-DD)'] },
+      { v: ['iup_akhir', p.iup_akhir || '', 'Tanggal berakhir IUP OP (YYYY-MM-DD)'] },
+      { v: ['iup_perp', p.iup_perp == null ? '' : Number(p.iup_perp), 'Sudah diperpanjang berapa kali (0–2)'] },
+      { v: ['iup_warn', p.iup_warn == null ? '' : Number(p.iup_warn), 'Peringatan bila sisa umur IUP OP kurang dari (tahun); kosong = 3'] },
       ...condChoice().map((c) => ({ v: [`kondisi:${c.grup}`, c.sel.id, `${c.pertanyaan} → ${c.sel.label}`] })),
     ] };
     const izinRows = m.izin.filter((r) => r.sifat !== 'Tujuan');
@@ -2134,7 +2160,11 @@
       { v: ['Total', cur.ha, cur.ha ? Math.round((cur.tot / cur.ha) * 100) / 100 : '', Math.round(cur.tot * 100) / 100], s: 1 },
       { v: [] }, { v: ['', 'Hasil dihitung ulang oleh dashboard; saat impor hanya kolom Isian yang dibaca. SBR dari Kepmen ESDM 442.K/2026 Lampiran II.'], s: 3 },
     ] };
-    return [petunjuk, profil, status, dokumen, rkab, p17, port, lap, rek];
+    const PP_LABEL = { status: `Status permohonan (${PP_STATUS.join(' / ')})`, tgl_ajuan: 'Tanggal pengajuan (YYYY-MM-DD)', tgl_sk: 'Tanggal SK perpanjangan (YYYY-MM-DD)', target_bln: 'Target internal pengajuan (bulan sebelum berakhir)', eval_bln: 'Estimasi evaluasi pemerintah (bulan)', mulai: 'Mulai persiapan (YYYY-MM-DD)', pic: 'PIC perpanjangan', amdal: `Kapasitas AMDAL vs rencana (${PP_AMDAL.join(' / ')})`, K2: `Laporan berkala tepat waktu (${PP_MANUAL.join(' / ')})`, K8: `Tidak ada sanksi administratif aktif (${PP_MANUAL.join(' / ')})` };
+    const perp = { name: 'Perpanjangan', widths: [14, 60, 22], freeze: 1, rows: [H(['Kunci', 'Keterangan', 'Nilai']), ...PP_KEYS.map((k) => ({ v: [k, PP_LABEL[k], numOrText(state.perp.has(k) ? state.perp.get(k) : '')] }))] };
+    const pdocs = { name: 'Dokumen perpanjangan', widths: [8, 70, 16, 22, 13, 14], freeze: 1, rows: [H(['ID', 'Dokumen', 'Status', 'PIC', 'Target', 'Estimasi hari']),
+      ...ppInfo('dokumen').map((d) => ({ v: [d.id, d.nama, ppDocSt(d.id), state.ppic.get(d.id) || '', state.ptgt.get(d.id) || '', state.pdur.has(d.id) ? Number(state.pdur.get(d.id)) : d.durasi] }))] };
+    return [petunjuk, profil, status, dokumen, rkab, p17, port, lap, rek, perp, pdocs];
   };
 
   /* --- impor: baca workbook menjadi rencana perubahan --- */
@@ -2150,6 +2180,10 @@
       const mulai = excelDay(kv.get('mulai')); if (mulai) plan.params.mulai = mulai;
       const skn = kv.get('skenario'); if (skn && rows('skenario_rkab').some((x) => x.id === skn)) plan.params.skenario = skn;
       if (kv.has('tersus_terbit')) plan.params.tersus_terbit = excelDay(kv.get('tersus_terbit')) || null;
+      if (kv.has('iup_sk')) plan.params.iup_sk = kv.get('iup_sk') ? String(kv.get('iup_sk')).slice(0, 80) : null;
+      ['iup_terbit', 'iup_akhir'].forEach((k) => { if (kv.has(k)) plan.params[k] = excelDay(kv.get(k)) || null; });
+      if (kv.has('iup_perp')) { const n = Number(kv.get('iup_perp')); plan.params.iup_perp = [0, 1, 2].includes(n) ? String(n) : null; }
+      if (kv.has('iup_warn')) { const n = Number(String(kv.get('iup_warn') == null ? '' : kv.get('iup_warn')).replace(',', '.')); plan.params.iup_warn = n > 0 && n <= 10 ? n : null; }
       const ops = known(rows('kondisi').map((o) => o.id));
       const kond = prof0.filter((r) => /^kondisi:/.test(r.Kunci || '')).map((r) => r.Nilai).filter((v) => ops.has(v));
       if (kond.length) plan.params.kondisi = kond;
@@ -2196,6 +2230,25 @@
       if (mp.has('start') && !/^20(2[6-9]|3[01])$/.test(mp.get('start'))) { mp.delete('start'); notes.push('Simulasi: tahun pertama harus 2026–2031.'); }
       plan.maps.rek = mp;
     }
+    if (book.has('Perpanjangan')) {
+      found++;
+      const mp = new Map();
+      sheetRows(book.get('Perpanjangan')).forEach((r) => {
+        if (!PP_KEYS.includes(r.Kunci) || r.Nilai == null || r.Nilai === '') return;
+        let v = String(r.Nilai);
+        if (['tgl_ajuan', 'tgl_sk', 'mulai'].includes(r.Kunci)) v = excelDay(r.Nilai) || '';
+        if (r.Kunci === 'status' && !PP_STATUS.includes(v)) { notes.push('Perpanjangan: status permohonan tidak dikenal, dilewati.'); return; }
+        if (r.Kunci === 'amdal' && !PP_AMDAL.includes(v)) return;
+        if (['K2', 'K8'].includes(r.Kunci) && !PP_MANUAL.includes(v)) return;
+        if (v) mp.set(r.Kunci, v);
+      });
+      plan.maps.perp = mp;
+    }
+    const ppIds = known(ppInfo('dokumen').map((d) => d.id));
+    takeMap('Dokumen perpanjangan', 'pdoc', 'ID', 'Status', ppIds, (v) => (!v || normSt(v) === 'Belum dicek' ? null : STATUSES.includes(normSt(v)) ? normSt(v) : undefined), 'Dokumen perpanjangan');
+    takeMap('Dokumen perpanjangan', 'ppic', 'ID', 'PIC', ppIds, (v) => (v ? String(v).slice(0, 80) : null), 'PIC perpanjangan');
+    takeMap('Dokumen perpanjangan', 'ptgt', 'ID', 'Target', ppIds, (v) => (!v ? null : excelDay(v) || undefined), 'Target perpanjangan');
+    takeMap('Dokumen perpanjangan', 'pdur', 'ID', 'Estimasi hari', ppIds, (v, r) => { if (v === '' || v == null) return null; const n = Math.round(Number(v)); const d = ppInfo('dokumen').find((x) => x.id === r.ID); return Number.isFinite(n) && n >= 0 && n <= 720 ? (d && n === d.durasi ? null : n) : undefined; }, 'Estimasi perpanjangan');
     if (!found) throw new Error('Tidak ada sheet yang dikenali. Pakai file hasil "Ekspor Excel" dari dashboard ini.');
     return { plan, notes };
   };
@@ -2401,6 +2454,11 @@
       T(`Rangkaian ${crit.slice(0, 3).map((o) => nm(o.r)).join(' → ')} menentukan tanggal siap; setiap hari keterlambatan di sini menggeser ${D_(sc.ready)} sama banyak.`, `The sequence ${crit.slice(0, 3).map((o) => nm(o.r)).join(' → ')} sets the ready date; every day of delay here moves ${D_(sc.ready)} by the same amount.`)]);
     if (rkWarn) att.push([T(`${rkWarn[1]} berisiko melewati batas 30 hari setelah ${rkWarn[3]} terbit.`, `${TR(rkWarn[1])} risks missing the 30-day limit after the ${TR(rkWarn[3])} is issued.`),
       T(`Pengajuan baru siap ${rkWarn[2]}, sedangkan batasnya ${rkWarn[4]} (Permen 17/2025 Pasal 4).`, `Submission is only ready on ${dateTr(rkWarn[2], lang)}, while the limit is ${dateTr(rkWarn[4], lang)} (Permen 17/2025 Article 4).`)]);
+    const PW = allOk('perpanjangan_info') ? ppWin() : null;
+    const ppDocs = PW ? ppInfo('dokumen') : []; const ppDone = ppDocs.filter((d) => ppDocDone(d.id)).length;
+    if (PW && (['warn', 'red'].includes(PW.lvl) || ['Diajukan', 'Ditolak'].includes(PW.st))) att.push([
+      T(`IUP OP berakhir ${fmtDL(PW.akhir, lang)}; ${PW.st === 'Belum diajukan' ? `batas pengajuan perpanjangan ${fmtDL(PW.batas, lang)}.` : `permohonan perpanjangan ${PW.st.toLowerCase()}.`}`, `The IUP OP expires on ${fmtDL(PW.akhir, lang)}; ${PW.st === 'Belum diajukan' ? `the extension application deadline is ${fmtDL(PW.batas, lang)}.` : `the extension application is ${TR(PW.st).toLowerCase()}.`}`),
+      T(`Sisa umur ${ymTxt(PW.leftM)}. Dokumen permohonan ${ppDone}/${ppDocs.length} lengkap${PW.st === 'Belum diajukan' ? `; target internal ${fmtDL(PW.target, lang)}` : ''} (PP 96/2021 Pasal 59).`, `${PW.leftM} months remaining. Application documents ${ppDone}/${ppDocs.length} complete${PW.st === 'Belum diajukan' ? `; internal target ${fmtDL(PW.target, lang)}` : ''} (PP 96/2021 Article 59).`)]);
     if (unchk) att.push([T(`${unchk} dari ${need.length} izin belum diverifikasi.`, `${unchk} of ${need.length} permits are not yet verified.`), T('Status "belum dicek" belum berarti dokumennya tidak ada; angka kekurangan akan berubah setelah verifikasi.', '"Not yet verified" does not mean the document is missing; the gap figures will change after verification.')]);
     const exp = need.filter((r) => stOf(r) === 'Kedaluwarsa');
     if (exp.length) att.push([T(`${exp.length} izin kedaluwarsa.`, `${exp.length} permits have expired.`), T(`${exp.map(nm).join(', ')} perlu diperpanjang sebelum kegiatan terkait berlanjut.`, `${exp.map(nm).join(', ')} must be renewed before related activities continue.`)]);
@@ -2412,6 +2470,7 @@
     else B.push(pp({ t: T('Tidak ada isu yang memerlukan perhatian khusus.', 'No issues need special attention.'), i: true }));
     // keputusan
     const dec = [];
+    if (PW && PW.st === 'Belum diajukan' && ['warn', 'red'].includes(PW.lvl)) dec.push(T(`Menetapkan PIC dan anggaran penyiapan permohonan perpanjangan IUP OP agar diajukan sebelum ${fmtDL(PW.target, lang)}.`, `Assign an owner and budget to prepare the IUP OP extension application so it is filed before ${fmtDL(PW.target, lang)}.`));
     if (rkWarn) dec.push(T(`Menyetujui penyusunan rencana reklamasi paralel dengan permohonan ${rkWarn[3]} agar ${rkWarn[1]} tidak terlambat.`, `Approve preparing the reclamation plan in parallel with the ${TR(rkWarn[3])} application so the ${TR(rkWarn[1])} is not late.`));
     if (unchk) dec.push(T(`Menetapkan penanggung jawab dan tenggat verifikasi ${unchk} izin yang belum dicek.`, `Assign an owner and a deadline to verify the ${unchk} unverified permits.`));
     if (lateCrit.length) dec.push(T(`Menyetujui prioritas dan sumber daya tambahan untuk ${lateCrit.map((x) => nm(x.r)).join(', ')} agar target kembali sesuai jadwal model.`, `Approve priority and extra resources for ${lateCrit.map((x) => nm(x.r)).join(', ')} to bring targets back in line with the model schedule.`));
@@ -2543,6 +2602,7 @@
         c ? T('Tanggal siap mundur sama banyak', 'Ready date moves by the same amount') : dv > 0 ? T('Periksa apakah keterlambatan menyentuh jalur kritis', 'Check whether the delay reaches the critical path') : T('Tidak di jalur kritis (masih ada kelonggaran)', 'Not on the critical path (slack remains)'),
         c && (dv > 0 || ['Belum ada', 'Kedaluwarsa'].includes(stOf(r))) ? T('Ya · prioritas & sumber daya', 'Yes · priority & resources') : '–'];
     });
+    if (PW && PW.st === 'Belum diajukan' && ['warn', 'red', 'info'].includes(PW.lvl)) { const S = ppSchedule(PW); const dv = dayDiff(S.ajuan, PW.target); rowsA.unshift([T('Siapkan dan ajukan permohonan perpanjangan IUP OP', 'Prepare and file the IUP OP extension application'), ppGet('pic') || '[PIC]', D_(PW.target), [pp(D_(S.ajuan), { sz: 17, after: 0 }), ...(dv > 0 ? [pp({ t: `+${dv} ${T('hari', 'days')}`, b: true }, { sz: 16, color: 'B42318' })] : [])], T(`Lewat ${fmtDL(PW.batas, lang)}: perpanjangan tidak dapat diajukan; OP berhenti ${fmtDL(PW.akhir, lang)}`, `After ${fmtDL(PW.batas, lang)}: no extension can be filed; operations stop on ${fmtDL(PW.akhir, lang)}`), T('Ya · anggaran & PIC', 'Yes · budget & owner')]); }
     if (unchk) rowsA.push([T(`Verifikasi ${unchk} izin "belum dicek"`, `Verify the ${unchk} "not yet verified" permits`), 'Project Control', '[target]', '–', T('Daftar kekurangan tidak dapat diandalkan', 'The gap list cannot be relied on'), T('Ya · tetapkan penanggung jawab', 'Yes · assign an owner')]);
     if (rkWarn) rowsA.splice(Math.min(3, rowsA.length), 0, [T(`Siapkan rencana reklamasi bersama permohonan ${rkWarn[3]}`, `Prepare the reclamation plan with the ${TR(rkWarn[3])} application`), '[PIC]', '[target]', '–', T(`${rkWarn[1]} lewat batas 30 hari setelah ${rkWarn[3]}`, `${TR(rkWarn[1])} misses the 30-day limit after the ${TR(rkWarn[3])}`), T('Ya · persetujuan paralel', 'Yes · parallel approval')]);
     if (rowsA.length) B.push(wSimple(['No', T('Aksi', 'Action'), 'PIC', T('Target PIC', 'Owner target'), T('Jadwal model', 'Model schedule'), T('Dampak bila terlambat', 'Impact if late'), T('Perlu keputusan', 'Decision needed')],
@@ -2583,6 +2643,7 @@
         T(`Skor Permen 17: Patuh = 1, Sebagian = 0,5, Belum patuh = 0, dihitung dari ketentuan yang sudah dinilai (${ps.nilai} dari ${ps.n}).`, `Permen 17 score: Compliant = 1, Partial = 0.5, Not compliant = 0, over provisions assessed (${ps.nilai} of ${ps.n}).`),
         T('Laporan ini bahan kontrol internal, bukan nasihat hukum; verifikasi ketentuan ke JDIH dan instansi penerbit.', 'This report is an internal control aid, not legal advice; verify provisions with JDIH and the issuing agencies.'),
       ];
+      if (PW) asm.push(T(`Perpanjangan IUP OP: berakhir ${fmtDL(PW.akhir, lang)}, jendela pengajuan ${fmtDL(PW.open, lang)} s.d. ${fmtDL(PW.batas, lang)} (PP 96/2021 Pasal 59 ayat (1)); peringatan dini ${fmtYr(PW.I.warn)} tahun dan target internal ${ppGet('target_bln')} bulan adalah pengaturan perusahaan; estimasi evaluasi ${ppGet('eval_bln')} bulan.`, `IUP OP extension: expires ${fmtDL(PW.akhir, lang)}, application window ${fmtDL(PW.open, lang)} to ${fmtDL(PW.batas, lang)} (PP 96/2021 Article 59(1)); the ${PW.I.warn}-year early warning and ${ppGet('target_bln')}-month internal target are company settings; government evaluation estimated at ${ppGet('eval_bln')} months.`));
       asm.forEach((a) => B.push(wBullet(a)));
       const kar = condChoice().filter((c) => c.sel.flags);
       if (kar.length) { B.push(wP(T('Karakteristik kegiatan', 'Activity characteristics'), { style: 'Heading2' })); kar.forEach((c) => B.push(wBullet([{ t: `${TR(c.pertanyaan)}: ` }, { t: TR(c.sel.label), b: true }]))); }
@@ -2687,6 +2748,8 @@
       ['lap', L('Laporan berkala', 'Periodic reports'), (mp) => String(mp.size)],
       ['dur', L('Durasi yang diubah', 'Edited durations'), (mp) => String(mp.size)],
       ['rek', L('Simulasi jaminan reklamasi', 'Reclamation bond simulation'), (mp) => (mp.size ? L(`${mp.size} isian`, `${mp.size} entries`) : '–')],
+      ['perp', L('Pengaturan perpanjangan IUP', 'IUP extension settings'), (mp) => (mp.size ? L(`${mp.size} isian`, `${mp.size} entries`) : '–')],
+      ['pdoc', L('Dokumen perpanjangan', 'Extension documents'), (mp) => String(mp.size)],
     ];
     sec.forEach(([k, label, fmt]) => {
       if (!M[k]) return;
@@ -2742,6 +2805,362 @@
   window.cxIO = { buildXlsx, readXlsx, planImport, applyImport, exportSheets, buildReport, unzip, tr, setLang: (l) => setLang(l, false),
     model: () => ({ schedule, prof, getModel, sanksiOf, stOf, isDone, inProfile, rkDocStats, p17Rows, p17St, p17Score, gateItems, condChoice, tahapRow, docSources, rekCalc, rekGet, fmtD, state }) };
 
+  /* ---------- perpanjangan IUP OP (PP 96/2021 Pasal 59) ---------- */
+  state.perp = window.persistMap('perp');
+  state.pdoc = window.persistMap('pdoc');
+  state.ppic = window.persistMap('ppic');
+  state.ptgt = window.persistMap('ptgt');
+  state.pdur = window.persistMap('pdur');
+  state.ppG = 'semua';
+  const PP_STATUS = ['Belum diajukan', 'Diajukan', 'Disetujui', 'Ditolak'];
+  const PP_AMDAL = ['Belum dicek', 'Sesuai', 'Perlu adendum'];
+  const PP_MANUAL = ['Belum dicek', 'Lengkap', 'Belum ada'];
+  const PP_DEF = { status: 'Belum diajukan', tgl_ajuan: '', tgl_sk: '', target_bln: '24', eval_bln: '12', mulai: '', pic: '', amdal: 'Belum dicek', K2: 'Belum dicek', K8: 'Belum dicek' };
+  const PP_KEYS = Object.keys(PP_DEF);
+  const ppGet = (k) => (state.perp.has(k) && state.perp.get(k) !== '' ? state.perp.get(k) : PP_DEF[k]);
+  const ppSet = (k, v) => { if (v === '' || v == null) state.perp.delete(k); else state.perp.set(k, v); renderAll(); };
+  const ppInfo = (jenis) => rows('perpanjangan_info').filter((r) => r.jenis === jenis).sort((a, b) => (a.urut || 0) - (b.urut || 0));
+  const ppKet = (id, d) => { const r = rows('perpanjangan_info').find((x) => x.id === id); return r && r.nilai != null ? r.nilai : d; };
+  const fmtYr = (y) => String(y).replace('.', ',');
+  const monthsBetween = (a, b) => { const A = new Date(a), B = new Date(b); let m = (B.getUTCFullYear() - A.getUTCFullYear()) * 12 + B.getUTCMonth() - A.getUTCMonth(); if (B.getUTCDate() < A.getUTCDate()) m -= 1; return m; };
+  const ymTxt = (m) => { const a = Math.abs(m); const y = Math.floor(a / 12), r = a % 12; return [y ? `${y} tahun` : '', r ? `${r} bulan` : ''].filter(Boolean).join(' ') || '0 bulan'; };
+  const dayDiff = (a, b) => Math.round((a - b) / DAY);
+
+  // status jendela perpanjangan; null bila tahap belum memegang IUP OP atau tanggal berakhir belum diisi
+  const ppWin = () => {
+    if (!allOk('tahap')) return null;
+    const I = iupProf(); const P = prof();
+    if (!IUP_TAHAP.includes(P.tahap) || !isoOk(I.akhir)) return null;
+    const akhir = parseDay(I.akhir); const now = todayUTC();
+    const open = addYears(akhir, -ppKet('W1', 5)), batas = addYears(akhir, -ppKet('W2', 1)), warnT = addYears(akhir, -I.warn);
+    const target = addMonths(akhir, -(Number(ppGet('target_bln')) || 24));
+    const st = ppGet('status');
+    let lvl, label;
+    if (st === 'Disetujui') { lvl = 'ok'; label = 'Perpanjangan disetujui'; }
+    else if (st === 'Ditolak') { lvl = 'red'; label = 'Permohonan perpanjangan ditolak'; }
+    else if (st === 'Diajukan') { lvl = 'info'; label = 'Permohonan dalam evaluasi'; }
+    else if (now > akhir) { lvl = 'red'; label = 'IUP OP sudah berakhir'; }
+    else if (now > batas) { lvl = 'red'; label = 'Lewat batas pengajuan perpanjangan'; }
+    else if (now >= warnT && batas - now < 183 * DAY) { lvl = 'red'; label = 'Zona merah: kurang dari 6 bulan menuju batas pengajuan'; }
+    else if (now >= warnT) { lvl = 'warn'; label = `Peringatan: sisa umur IUP OP kurang dari ${fmtYr(I.warn)} tahun`; }
+    else if (now >= open) { lvl = 'info'; label = 'Jendela pengajuan terbuka'; }
+    else { lvl = 'none'; label = 'Belum masuk jendela pengajuan'; }
+    return { I, akhir, open, batas, warnT, target, now, st, lvl, label, leftM: monthsBetween(now, akhir) };
+  };
+  const ppDocSt = (id) => normSt(state.pdoc.get(id)) || 'Belum dicek';
+  const ppDocDone = (id) => ['Lengkap', 'Tidak berlaku'].includes(ppDocSt(id));
+  const ppKinSt = (r) => {
+    if (r.sumber === 'manual') return { st: ppGet(r.id), note: { Lengkap: 'Terpenuhi (diisi di sini)', 'Belum ada': 'Belum terpenuhi (diisi di sini)' }[ppGet(r.id)] || 'Belum dicek; pilih status di kartu ini', src: 'Isian di tab ini' };
+    if (r.sumber === 'p17') {
+      const pr = p17Rows(); const as = pr.filter((x) => !['Belum dinilai', 'Tidak berlaku'].includes(p17St(x)));
+      if (!as.length) return { st: 'Belum dicek', note: 'Belum ada ketentuan yang dinilai', src: 'Permen 17' };
+      const pct = as.reduce((a, x) => a + (p17St(x) === 'Patuh' ? 1 : p17St(x) === 'Sebagian' ? 0.5 : 0), 0) / as.length;
+      return { st: pct >= 0.8 ? 'Lengkap' : pct >= 0.5 ? 'Disiapkan' : 'Belum ada', note: `Skor ${Math.round(pct * 100)}% · ${as.length}/${pr.length} dinilai`, src: 'Permen 17' };
+    }
+    const iz = rows('izin').find((x) => x.id === r.izin);
+    const s0 = iz ? stOf(iz) : 'Belum dicek';
+    if (r.sumber === 'amdal') {
+      const a = ppGet('amdal');
+      if (!isDone(iz || {})) return { st: s0, note: `Persetujuan lingkungan: ${s0.toLowerCase()} di Checklist`, src: `Checklist · ${r.izin} & tab Status jendela` };
+      return { st: a === 'Sesuai' ? 'Lengkap' : a === 'Perlu adendum' ? 'Belum ada' : 'Belum dicek', note: a === 'Sesuai' ? 'Kapasitas AMDAL mencukupi' : a === 'Perlu adendum' ? 'Perlu adendum sebelum pengajuan' : 'Kapasitas belum dibandingkan dengan rencana kerja', src: `Checklist · ${r.izin} & tab Status jendela` };
+    }
+    return { st: s0, note: `Status di Checklist: ${s0}`, src: `Checklist · ${iz ? iz.singkat : r.izin} (${r.izin})` };
+  };
+
+  // jadwal perpanjangan: maju dari tanggal mulai persiapan
+  const ppSchedule = (W) => {
+    const t0 = isoOk(ppGet('mulai')) ? parseDay(ppGet('mulai')) : W.now;
+    const T = new Map(); const list = [];
+    const add = (o) => { o.pre = o.pre || []; const ps = o.pre.map((id) => T.get(id)).filter(Boolean); o.start = Math.max(t0, ...ps.map((x) => x.end)); o.end = o.start + (o.dur || 0) * DAY; T.set(o.id, o); list.push(o); return o; };
+    const k8 = ppGet('K8');
+    if (k8 !== 'Lengkap') add({ id: 'K1', grp: 'Persiapan', nama: 'Tutup sanksi administratif aktif', dur: 60, kind: 'bar', st: k8 === 'Belum ada' ? 'Belum ada' : 'Belum dicek' });
+    const amdal = ppGet('amdal');
+    if (amdal === 'Belum dicek') add({ id: 'K2', grp: 'Persiapan', nama: 'Cek kapasitas AMDAL terhadap rencana masa perpanjangan', dur: 30, kind: 'bar', st: 'Belum dicek' });
+    if (amdal !== 'Sesuai') add({ id: 'K3', grp: 'Persiapan', nama: 'Adendum persetujuan lingkungan (bila kapasitas naik)', dur: 270, pre: amdal === 'Belum dicek' ? ['K2'] : [], kind: amdal === 'Perlu adendum' ? 'bar' : 'cond', st: amdal === 'Perlu adendum' ? 'Belum ada' : 'Belum dicek' });
+    const docs = ppInfo('dokumen');
+    const docIds = new Set(docs.map((d) => d.id));
+    const order = []; const pend = docs.filter((d) => d.id !== 'A1');
+    for (let guard = 0; pend.length && guard < 50; guard++) {
+      const i = pend.findIndex((d) => String(d.setelah || '').split(',').filter(Boolean).every((x) => !docIds.has(x) || order.some((o) => o.id === x)));
+      order.push(pend.splice(i < 0 ? 0 : i, 1)[0]);
+    }
+    order.forEach((d) => {
+      const done = ppDocDone(d.id);
+      const dur = state.pdur.has(d.id) ? Number(state.pdur.get(d.id)) : d.durasi;
+      add({ id: d.id, grp: 'Dokumen permohonan', nama: d.nama, dur: done ? 0 : dur, pre: String(d.setelah || '').split(',').filter(Boolean), kind: done ? 'done' : 'bar', st: ppDocSt(d.id), pic: state.ppic.get(d.id) || '' });
+    });
+    const preA = docs.filter((d) => d.id !== 'A1').map((d) => d.id).concat(T.has('K1') ? ['K1'] : []).concat(amdal === 'Perlu adendum' ? ['K3'] : []);
+    const st = ppGet('status');
+    const a1 = add({ id: 'A1', grp: 'Pengajuan & evaluasi', nama: 'Ajukan permohonan melalui OSS', dur: 0, pre: preA, kind: 'ms', st: ['Diajukan', 'Disetujui', 'Ditolak'].includes(st) ? 'Diajukan' : ppDocSt('A1'), pic: state.ppic.get('A1') || ppGet('pic') });
+    if (['Diajukan', 'Disetujui', 'Ditolak'].includes(st) && isoOk(ppGet('tgl_ajuan'))) { a1.start = a1.end = parseDay(ppGet('tgl_ajuan')); a1.fixed = true; }
+    const ev = { id: 'E1', grp: 'Pengajuan & evaluasi', nama: 'Evaluasi Kementerian ESDM (estimasi)', kind: 'est', st: st === 'Disetujui' ? 'Lengkap' : '', start: a1.end, end: addMonths(a1.end, Number(ppGet('eval_bln')) || 12), pre: ['A1'] };
+    if (st === 'Disetujui' && isoOk(ppGet('tgl_sk'))) ev.end = parseDay(ppGet('tgl_sk'));
+    T.set('E1', ev); list.push(ev);
+    const sk = { id: 'SK', grp: 'Pengajuan & evaluasi', nama: 'SK perpanjangan terbit (paling lambat sebelum IUP berakhir)', kind: 'ms', st: st === 'Disetujui' ? 'Lengkap' : '', start: ev.end, end: ev.end, pre: ['E1'] };
+    T.set('SK', sk); list.push(sk);
+    const i26 = rows('izin').find((x) => x.id === 'I26');
+    const jEnd = Date.UTC(new Date(W.akhir).getUTCFullYear(), 2, 31);
+    if (jEnd > t0) list.push({ id: 'J1', grp: 'Jaminan', nama: 'Tambah jaminan pascatambang hingga 100% (tiap 31 Maret)', kind: 'bar', st: i26 ? stOf(i26) : 'Belum dicek', start: t0, end: jEnd, pre: [] });
+    ppInfo('setelah').filter((r) => r.nilai != null).forEach((r) => list.push({ id: r.id, grp: 'Setelah SK', nama: `${r.nama} (≤ ${r.nilai} ${r.satuan})`, kind: 'bar', st: '', start: sk.end, end: sk.end + r.nilai * DAY, pre: ['SK'] }));
+    // jalur kritis: telusuri prasyarat yang selesai paling akhir
+    const crit = new Set(['SK', 'E1', 'A1']);
+    let cur = a1;
+    while (cur && !cur.fixed && cur.pre.length) {
+      const ps = cur.pre.map((id) => T.get(id)).filter(Boolean).sort((x, y) => y.end - x.end);
+      if (!ps.length || ps[0].end <= t0) break;
+      cur = ps[0]; crit.add(cur.id);
+    }
+    return { list, crit, t0, ajuan: a1.end, sk: sk.end, T };
+  };
+
+  const ppBanner = (W, opts = {}) => {
+    if (!W) return null;
+    const ic = { warn: '⚠', red: '⚠', info: 'ℹ', ok: '✓', none: 'ℹ' }[W.lvl];
+    const docs = ppInfo('dokumen'); const nd = docs.filter((d) => ppDocDone(d.id)).length;
+    const lines = [];
+    if (W.st === 'Disetujui') lines.push(`Perbarui tanggal berakhir di Profil kegiatan sesuai SK perpanjangan, lalu ubah jumlah perpanjangan.`);
+    else if (W.lvl === 'none') lines.push(`IUP OP berakhir ${fmtD(W.akhir)}. Peringatan muncul mulai ${fmtD(W.warnT)}; jendela pengajuan dibuka ${fmtD(W.open)}.`);
+    else lines.push(`IUP OP berakhir ${fmtD(W.akhir)} (sisa ${ymTxt(W.leftM)}). Batas pengajuan perpanjangan ${fmtD(W.batas)} (PP 96/2021 Pasal 59). Dokumen permohonan ${nd}/${docs.length} lengkap.`);
+    const go = opts.go ? (() => { const b = el('button', { class: 'cx-btn', type: 'button', text: 'Buka Perpanjangan IUP →' }); b.addEventListener('click', () => showPage('perpanjangan', { scroll: true })); return b; })() : null;
+    return el('div', { class: `cx-iup-ban ${W.lvl === 'none' ? 'info' : W.lvl}` }, el('span', { class: 'ic', 'aria-hidden': 'true', text: ic }),
+      el('div', null, el('b', { text: W.label }), el('span', { text: lines.join(' ') }), go ? el('div', null, go) : null));
+  };
+
+  // Profil: isian masa berlaku IUP OP
+  const iupInputs = { sk: $('#iup-sk'), terbit: $('#iup-terbit'), akhir: $('#iup-akhir'), perp: $('#iup-perp'), warn: $('#iup-warn') };
+  if (iupInputs.akhir) {
+    iupInputs.sk.addEventListener('change', () => dash.setParams({ iup_sk: iupInputs.sk.value.trim() || null }));
+    iupInputs.terbit.addEventListener('change', () => {
+      const v = iupInputs.terbit.value; const ch = { iup_terbit: v || null };
+      if (v && iupInputs.terbit.validity.valid && !iupProf().akhir) ch.iup_akhir = isoDay(new Date(addYears(parseDay(v), 20 + 10 * (Number(iupInputs.perp.value) || 0))));
+      dash.setParams(ch);
+    });
+    iupInputs.akhir.addEventListener('change', () => { if (!iupInputs.akhir.value || iupInputs.akhir.validity.valid) dash.setParams({ iup_akhir: iupInputs.akhir.value || null }); });
+    iupInputs.perp.addEventListener('change', () => dash.setParams({ iup_perp: iupInputs.perp.value }));
+    iupInputs.warn.addEventListener('change', () => { const n = Number(String(iupInputs.warn.value).replace(',', '.')); dash.setParams({ iup_warn: n > 0 && n <= 10 ? n : null }); });
+  }
+  const drawIupProfil = () => {
+    const step = $('#iup-step'); if (!step) return;
+    const P = prof(); const on = IUP_TAHAP.includes(P.tahap); step.hidden = !on; if (!on) return;
+    const I = iupProf();
+    [['sk', I.sk], ['terbit', I.terbit], ['akhir', I.akhir], ['perp', String(I.perp)], ['warn', String(I.warn)]].forEach(([k, v]) => { const i = iupInputs[k]; if (i !== document.activeElement) i.value = v; });
+    const W = ppWin();
+    const box = $('#iup-banner');
+    box.replaceChildren(W ? ppBanner(W, { go: true }) : el('div', { class: 'cx-iup-ban info' }, el('span', { class: 'ic', text: 'ℹ' }), el('div', null, el('b', { text: 'Isi tanggal berakhir IUP OP' }), el('span', { text: 'Dashboard memberi peringatan bila sisa umur IUP OP di bawah ambang, menampilkan jendela perpanjangan di Kalender, dan mengisi sisa masa berlaku di menu Reklamasi.' }))));
+  };
+  const drawIupAlert = () => {
+    const box = $('#iup-alert'); if (!box) return;
+    const W = ppWin();
+    const dot = $('#perp-dot'); if (dot) dot.hidden = !(W && ['warn', 'red'].includes(W.lvl));
+    if (!W || !(['warn', 'red'].includes(W.lvl) || ['Diajukan', 'Ditolak'].includes(W.st))) { box.replaceChildren(); return; }
+    box.replaceChildren(ppBanner(W, { go: true }));
+  };
+
+  // tab Status jendela
+  const ppNeedProfil = (box) => {
+    const P = prof();
+    const b = el('button', { class: 'cx-btn', type: 'button', text: 'Buka Profil kegiatan →' }); b.addEventListener('click', () => showPage('profil-kegiatan', { scroll: true }));
+    box.replaceChildren(el('div', { class: 'cx-iup-ban info', style: 'grid-column:1/-1' }, el('span', { class: 'ic', text: 'ℹ' }), el('div', null,
+      el('b', { text: IUP_TAHAP.includes(P.tahap) ? 'Tanggal berakhir IUP OP belum diisi' : 'Belum berlaku untuk tahap ini' }),
+      el('span', { text: IUP_TAHAP.includes(P.tahap) ? 'Isi tanggal terbit dan berakhir IUP OP di Profil kegiatan (langkah 4) untuk memantau perpanjangan.' : 'Pemantauan perpanjangan berlaku setelah perusahaan memegang IUP Operasi Produksi (tahap konstruksi sampai penutupan).' }),
+      IUP_TAHAP.includes(P.tahap) ? el('div', null, b) : null)));
+  };
+  const drawPPTop = () => {
+    const box = $('#pp-top'); if (!box || !prep(box, ['perpanjangan_info', 'tahap', 'izin'])) return;
+    const W = ppWin();
+    ['#pp-line', '#pp-set'].forEach((s) => { const e = $(s); if (e) e.closest('.cx-card').hidden = !W; });
+    if (!W) { ppNeedProfil(box); return; }
+    const docs = ppInfo('dokumen'); const nd = docs.filter((d) => ppDocDone(d.id)).length; const nb = docs.filter((d) => ['Belum ada', 'Kedaluwarsa'].includes(ppDocSt(d.id))).length;
+    const kin = ppInfo('kinerja').map((r) => ppKinSt(r)); const nk = kin.filter((k) => k.st === 'Lengkap').length;
+    const pillCls = { warn: 'warn', red: 'red', info: 'info', ok: 'ok', none: 'info' }[W.lvl];
+    const daysLeft = dayDiff(W.akhir, W.now), toBatas = dayDiff(W.batas, W.now), toTarget = dayDiff(W.target, W.now);
+    const ppl = [];
+    if (W.st !== 'Disetujui') ppl.push(`IUP OP berakhir ${fmtD(W.akhir)} (${daysLeft >= 0 ? daysLeft + ' hari lagi' : 'sudah lewat'}).`);
+    if (W.st === 'Belum diajukan') ppl.push(`Jendela pengajuan ${W.now >= W.open ? 'terbuka sejak' : 'dibuka'} ${fmtD(W.open)} dan ditutup ${fmtD(W.batas)}.`, toTarget >= 0 ? `Target internal pengajuan ${fmtD(W.target)} (${toTarget} hari lagi).` : `Target internal pengajuan (${fmtD(W.target)}) sudah lewat ${-toTarget} hari.`);
+    if (W.st === 'Diajukan') ppl.push(`Diajukan ${isoOk(ppGet('tgl_ajuan')) ? fmtD(parseDay(ppGet('tgl_ajuan'))) : '(tanggal belum diisi)'}; persetujuan diberikan paling lambat sebelum OP berakhir.`);
+    if (W.st === 'Disetujui') ppl.push(`SK perpanjangan ${isoOk(ppGet('tgl_sk')) ? fmtD(parseDay(ppGet('tgl_sk'))) : '(tanggal belum diisi)'}. Perbarui tanggal berakhir di Profil kegiatan.`);
+    if (W.st === 'Ditolak') ppl.push('Menteri dapat menolak permohonan berdasarkan hasil evaluasi; tanpa perpanjangan, kegiatan OP berhenti saat IUP berakhir.');
+    const hero = el('div', { class: 'cx-pp-hero' }, el('span', { class: 'e', text: 'Status masa berlaku IUP OP' }),
+      el('div', { class: 't' }, el('span', { text: W.leftM >= 0 ? `Sisa ${ymTxt(W.leftM)}` : 'IUP OP sudah berakhir' }), el('span', { class: `cx-pp-pill ${pillCls}`, text: W.label }), el('span', { class: 'cx-pp-pill mute', text: W.st })),
+      el('p', null, ...ppl.flatMap((t, i) => [i ? ' ' : null, el('span', { text: t })])),
+      el('small', { text: `Dasar: PP 96/2021 Pasal 59 ayat (1) · jangka waktu IUP OP batubara 20 tahun + 2 × 10 tahun (UU 3/2020 Pasal 47) · sudah diperpanjang ${W.I.perp} kali` }));
+    const kpi = (t, v, sub, cls) => el('div', { class: `cx-pp-kpi ${cls || ''}` }, el('span', { text: t }), el('b', { text: v }), el('small', { text: sub }));
+    box.replaceChildren(hero, el('div', { class: 'cx-pp-kpis' },
+      kpi('Sisa masa IUP OP', W.leftM >= 0 ? `${W.leftM} bulan` : '–', `${Math.max(0, daysLeft)} hari · berakhir ${fmtD(W.akhir)}`, W.lvl === 'warn' ? 'warn' : W.lvl === 'red' ? 'red' : ''),
+      kpi('Menuju batas pengajuan', toBatas >= 0 ? `${monthsBetween(W.now, W.batas)} bulan` : 'Lewat', `${Math.max(0, toBatas)} hari · ${fmtD(W.batas)}`, toBatas < 365 ? 'red' : ''),
+      kpi('Dokumen permohonan', `${nd} / ${docs.length}`, `${docs.length - nd - nb} belum selesai · ${nb} belum ada`, nd === docs.length ? 'ok' : 'warn'),
+      kpi('Kesiapan kinerja', `${nk} / ${kin.length}`, `${kin.filter((k) => ['Belum ada', 'Kedaluwarsa'].includes(k.st)).length} perlu perhatian · ${kin.filter((k) => k.st === 'Belum dicek').length} belum dicek`, nk === kin.length ? 'ok' : '')));
+    // garis waktu
+    const line = $('#pp-line');
+    const x0 = Math.min(W.open, W.warnT), x1 = W.akhir;
+    const X = (t) => Math.max(0, Math.min(100, ((t - x0) / (x1 - x0)) * 100));
+    const trk = el('div', { class: 'trk' },
+      el('span', { style: `width:${X(Math.max(W.warnT, W.open))}%;background:linear-gradient(90deg,#CFE3F7,#B9D6F2)` }),
+      el('span', { style: `width:${Math.max(0, X(W.batas) - X(Math.max(W.warnT, W.open)))}%;background:#FFE3A8` }),
+      el('span', { style: `width:${X(W.akhir) - X(W.batas)}%;background:#F8C4C0` }));
+    const mks = [[W.open, 'Jendela dibuka', '#2563A8', false], [W.warnT, `Peringatan ${fmtYr(W.I.warn)} tahun`, '#B7791F', false], [W.target, 'Target internal', '#8A5A00', false], [W.batas, 'Batas akhir pengajuan', '#B42318', false], [W.akhir, 'IUP OP berakhir', 'var(--color-fg)', false]];
+    if (W.now > x0 && W.now < x1) mks.push([W.now, 'Hari ini', '#E5484D', true]);
+    mks.sort((a, b) => a[0] - b[0]);
+    const parts = [trk];
+    if (W.now > x0) parts.push(el('div', { class: 'past', style: `width:${X(W.now)}%` }));
+    mks.forEach(([t, lab, c, dash0], i) => {
+      const up = i % 2 === 1; const x = X(t);
+      parts.push(el('div', { class: 'mk', style: `left:calc(${x}% - 1px);top:${up ? 40 : 18}px;height:${up ? 44 : 66}px;border-left-color:${c};${dash0 ? 'border-left-style:dashed;' : ''}` }));
+      const tx = x < 6 ? '0' : x > 94 ? '-100%' : '-50%';
+      parts.push(el('div', { class: 'lb', style: `left:${x}%;top:${up ? 0 : 88}px;transform:translateX(${tx});text-align:${x < 6 ? 'left' : x > 94 ? 'right' : 'center'}` }, el('b', { style: `color:${c}`, text: lab }), el('span', { text: fmtD(t) })));
+    });
+    line.replaceChildren(el('div', { class: 'cx-pp-line' }, ...parts), el('div', { class: 'cx-pp-legend' },
+      el('span', null, el('i', { style: 'background:#B9D6F2' }), 'Jendela terbuka'), el('span', null, el('i', { style: 'background:#FFE3A8' }), `Peringatan: sisa < ${fmtYr(W.I.warn)} tahun`), el('span', null, el('i', { style: 'background:#F8C4C0' }), 'Lewat batas pengajuan')));
+    // pengaturan
+    const set = $('#pp-set');
+    const ro = (lab, v, n) => el('label', { class: 'cx-rek-f' }, el('span', { class: 'cx-rek-l', text: lab }), el('span', { class: 'ro' }, v, el('small', { text: n })));
+    const sel = (lab, k, opts) => { const s = el('select', { class: 'cx-select' }, ...opts.map((o) => el('option', { value: o, text: o }))); s.value = ppGet(k); s.addEventListener('change', () => ppSet(k, s.value)); return el('label', { class: 'cx-rek-f' }, el('span', { class: 'cx-rek-l', text: lab }), s); };
+    const inp = (lab, k, type, attrs = {}) => { const i = el('input', { class: 'cx-input', type, value: state.perp.get(k) || (type === 'number' ? PP_DEF[k] : ''), ...attrs }); i.addEventListener('change', () => ppSet(k, i.value.trim())); return el('label', { class: 'cx-rek-f' }, el('span', { class: 'cx-rek-l', text: lab }), i); };
+    const items = [ro('Tanggal berakhir IUP OP', fmtD(W.akhir), 'dari Profil'), ro('Peringatan dini', `${fmtYr(W.I.warn)} tahun`, 'dari Profil'),
+      sel('Status permohonan', 'status', PP_STATUS)];
+    if (['Diajukan', 'Disetujui', 'Ditolak'].includes(W.st)) items.push(inp('Tanggal pengajuan', 'tgl_ajuan', 'date'));
+    if (W.st === 'Disetujui') items.push(inp('Tanggal SK perpanjangan', 'tgl_sk', 'date'));
+    items.push(inp('Target internal (bulan sebelum berakhir)', 'target_bln', 'number', { min: 12, max: 60, step: 1 }),
+      inp('Estimasi evaluasi pemerintah (bulan)', 'eval_bln', 'number', { min: 1, max: 36, step: 1 }),
+      inp('Mulai persiapan', 'mulai', 'date'), inp('PIC perpanjangan', 'pic', 'text', { placeholder: 'mis. Tim Perizinan', autocomplete: 'off' }),
+      sel('Kapasitas AMDAL vs rencana masa perpanjangan', 'amdal', PP_AMDAL));
+    set.replaceChildren(...items);
+  };
+
+  // tab Timeline (Gantt)
+  const drawPPGantt = () => {
+    const box = $('#pp-gantt'); if (!box || !prep(box, ['perpanjangan_info', 'tahap', 'izin'])) return;
+    const W = ppWin(); const tools = $('#pp-gtools'), notes = $('#pp-gnotes');
+    if (!W) { ppNeedProfil(box); tools.replaceChildren(); notes.replaceChildren(); return; }
+    const S = ppSchedule(W);
+    const seg = el('div', { class: 'cx-rek-seg', role: 'radiogroup', 'aria-label': 'Tampilkan' }, ...[['semua', 'Semua tugas'], ['kritis', 'Jalur kritis saja']].map(([v, l]) => {
+      const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(state.ppG === v), text: l }); b.addEventListener('click', () => { state.ppG = v; drawPPGantt(); }); return b; }));
+    tools.replaceChildren(seg);
+    let list = S.list.slice();
+    if (state.ppG === 'kritis') list = list.filter((o) => S.crit.has(o.id));
+    const a = Math.min(S.t0, W.now) - 20 * DAY;
+    const b = Math.max(W.akhir, ...list.map((o) => o.end)) + 35 * DAY;
+    const X = (t) => Math.max(0, Math.min(100, ((t - a) / (b - a)) * 100));
+    const months = []; let d = new Date(a); let mt = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1);
+    while (mt < b) { months.push(mt); d = new Date(mt); mt = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); }
+    const step = months.length > 30 ? 6 : 3;
+    const grid = months.map((m) => el('div', { class: `cx-pp-grid ${new Date(m).getUTCMonth() === 0 ? 'y' : ''}`, style: `left:${X(m)}%` }));
+    const heads = months.filter((m) => new Date(m).getUTCMonth() % step === 0).map((m) => { const dd = new Date(m); return el('span', { class: `cx-pp-mo ${dd.getUTCMonth() === 0 ? 'y' : ''}`, style: `left:${X(m)}%`, text: `${BULAN[dd.getUTCMonth()]}${dd.getUTCMonth() === 0 ? ' ' + dd.getUTCFullYear() : ''}` }); });
+    const VL = [[W.now, 'Hari ini', '#E5484D', true]];
+    if (W.st === 'Belum diajukan') VL.push([W.target, 'Target internal', '#8A5A00', false]);
+    VL.push([W.batas, 'Batas pengajuan', '#B42318', false], [W.akhir, 'IUP OP berakhir', 'var(--color-fg)', false]);
+    const vl = VL.map(([t, , c, dsh]) => el('div', { class: `cx-pp-vl ${dsh ? 'dash' : ''}`, style: `left:${X(t)}%;border-left-color:${c}` }));
+    const vlab = VL.map(([t, l, c], i) => { const x = X(t); return el('span', { class: 'cx-pp-vlab', style: `left:${x}%;color:${c};transform:translateX(${x < 8 ? '0' : x > 92 ? '-100%' : '-50%'});top:${24 + (i % 2) * 0}px`, text: l }); });
+    const COL = { Lengkap: 'var(--color-ok)', 'Tidak berlaku': 'var(--color-ok)', Disiapkan: '#D9A23A', Diajukan: '#3B82C4', 'Belum ada': '#C0392B', Kedaluwarsa: '#8E2A20', 'Belum dicek': '#98A2B3' };
+    const rowsEl = []; let lastG = null;
+    list.forEach((o) => {
+      if (o.grp !== lastG) { rowsEl.push(el('div', { class: 'cx-pp-gr grp' }, el('span', { text: o.grp }), el('span'))); lastG = o.grp; }
+      const c = S.crit.has(o.id);
+      const tag = c ? el('span', { class: 'cx-pp-tag crit', text: 'kritis' }) : o.kind === 'cond' ? el('span', { class: 'cx-pp-tag cond', text: 'bila perlu' }) : o.kind === 'est' ? el('span', { class: 'cx-pp-tag est', text: 'estimasi' }) : null;
+      const sub = [o.pic, o.st, o.kind === 'ms' ? fmtD(o.end) : `${fmtD(o.start)} – ${fmtD(o.end)}`].filter(Boolean).join(' · ');
+      let mark;
+      if (o.kind === 'ms') mark = el('span', { class: `cx-pp-ms ${c ? 'crit' : ''}`, style: `left:${X(o.end)}%;background:${c ? '#1F2A44' : COL[o.st] || '#98A2B3'}`, title: `${o.nama} · ${fmtD(o.end)}` });
+      else mark = el('span', { class: `cx-pp-bar ${c && o.kind === 'bar' ? 'crit' : ''} ${o.kind}`, style: `left:${X(o.start)}%;width:${Math.max(0.5, X(o.end) - X(o.start))}%;background:${c ? '#1F2A44' : COL[o.st] || '#98A2B3'}`, title: `${o.nama} · ${fmtD(o.start)} – ${fmtD(o.end)}` });
+      rowsEl.push(el('div', { class: 'cx-pp-gr' }, el('div', { class: 'cx-pp-gl' }, el('span', null, el('span', { class: 'id', text: o.id }), o.nama, tag), el('small', { text: sub })), el('div', { class: 'cx-pp-gt' }, mark)));
+    });
+    const overlay = el('div', { style: 'position:absolute;top:0;bottom:0;left:20rem;right:14px;pointer-events:none' }, ...grid, ...vl);
+    const head = el('div', { class: 'cx-pp-gr head' }, el('span', { class: 'cx-pp-gl', text: 'Tugas · PIC · status' }), el('div', { class: 'cx-pp-gt' }, ...heads, ...vlab));
+    const g = el('div', { class: 'cx-pp-g', role: 'img', 'aria-label': `Gantt perpanjangan IUP OP: pengajuan diperkirakan ${fmtD(S.ajuan)}, SK diperkirakan ${fmtD(S.sk)}` }, head, el('div', { style: 'position:relative' }, overlay, ...rowsEl));
+    box.replaceChildren(el('div', { class: 'cx-rm-scroll' }, el('div', { style: 'min-width:760px' }, g)),
+      el('div', { class: 'cx-pp-legend', style: 'margin-top:10px' },
+        el('span', null, el('i', { style: 'background:#1F2A44;outline:2px solid #C0392B' }), 'Jalur kritis'), el('span', null, el('i', { style: 'background:#D9A23A' }), 'Disiapkan'),
+        el('span', null, el('i', { style: 'background:#C0392B' }), 'Belum ada'), el('span', null, el('i', { style: 'background:#98A2B3' }), 'Belum dicek'),
+        el('span', null, el('i', { style: 'background:repeating-linear-gradient(135deg,rgba(31,42,68,.55) 0 4px,rgba(31,42,68,.2) 4px 8px)' }), 'Estimasi evaluasi pemerintah'),
+        el('span', null, el('i', { style: 'background:rgba(192,57,43,.2);outline:1.5px dashed #C0392B' }), 'Kondisional')));
+    // catatan
+    const critNames = S.list.filter((o) => S.crit.has(o.id) && !['E1', 'SK'].includes(o.id)).sort((x, y) => x.end - y.end).map((o) => o.id === 'A1' ? 'pengajuan OSS' : (ppInfo('dokumen').find((d) => d.id === o.id) || o).nama.toLowerCase());
+    const late = dayDiff(S.ajuan, W.target), lateB = dayDiff(S.ajuan, W.batas), skLate = dayDiff(S.sk, W.akhir);
+    let risk;
+    if (W.st !== 'Belum diajukan') risk = `Permohonan berstatus ${W.st.toLowerCase()}. ${skLate > 0 ? `Dengan estimasi evaluasi ${ppGet('eval_bln')} bulan, SK baru terbit ${fmtD(S.sk)}, setelah IUP berakhir; koordinasikan dengan evaluator.` : `SK diperkirakan ${fmtD(S.sk)}, sebelum IUP berakhir.`}`;
+    else if (lateB > 0) risk = `Pengajuan diperkirakan ${fmtD(S.ajuan)}, ${lateB} hari lewat batas pengajuan ${fmtD(W.batas)}. Percepat tugas di jalur kritis atau kerjakan paralel.`;
+    else if (late > 0) risk = `Pengajuan diperkirakan ${fmtD(S.ajuan)}, ${late} hari lewat target internal tetapi masih sebelum batas ${fmtD(W.batas)}.`;
+    else risk = `Pengajuan diperkirakan ${fmtD(S.ajuan)}, ${-late} hari sebelum target internal ${fmtD(W.target)}.`;
+    if (ppGet('amdal') === 'Belum dicek' && W.st === 'Belum diajukan') risk += ' Bila kapasitas di rencana kerja melebihi AMDAL, adendum lingkungan (± 9 bulan) harus selesai lebih dulu dan akan menggeser pengajuan.';
+    const card = (h, t, tone) => el('div', { class: 'cx-pp-kc', 'data-st': tone }, el('div', { class: 'h' }, el('span', { text: h })), el('span', { class: 'd', style: 'color:var(--color-fg);line-height:1.45', text: t }));
+    notes.replaceChildren(
+      card('Jalur kritis', critNames.length ? `${critNames.join(' → ').replace(/^./, (c) => c.toUpperCase())} → evaluasi → SK. Mempercepat tugas di jalur ini memajukan tanggal pengajuan.` : 'Semua dokumen sudah lengkap; pengajuan bisa dilakukan sekarang.', 'Belum dicek'),
+      card('Risiko jadwal', risk, lateB > 0 || skLate > 0 ? 'Belum ada' : late > 0 ? 'Disiapkan' : 'Lengkap'),
+      card('Asumsi', `Durasi penyiapan dokumen adalah estimasi (ubah di tab Dokumen permohonan). Regulasi tidak menetapkan lama evaluasi; persetujuan diberikan paling lambat sebelum OP berakhir. Estimasi evaluasi ${ppGet('eval_bln')} bulan bisa diubah di tab Status jendela.`, 'Belum dicek'));
+  };
+
+  // tab Dokumen permohonan
+  const drawPPDocs = () => {
+    const tb = $('#pp-doc'); if (!tb || !prep($('#pp-docbar'), ['perpanjangan_info', 'izin'])) return;
+    const docs = ppInfo('dokumen');
+    const cnt = (ss) => docs.filter((d) => ss.includes(ppDocSt(d.id))).length;
+    const parts = [['Lengkap', ['Lengkap', 'Tidak berlaku'], '#2E9D62'], ['Diajukan / disiapkan', ['Diajukan', 'Disiapkan'], '#D9A23A'], ['Belum ada', ['Belum ada', 'Kedaluwarsa'], '#C0392B'], ['Belum dicek', ['Belum dicek'], '#98A2B3']].map(([l, ss, c]) => [l, cnt(ss), c]).filter((x) => x[1]);
+    const W = ppWin();
+    $('#pp-docbar').replaceChildren(el('div', { class: 'cx-pp-docbar', role: 'img', 'aria-label': parts.map(([l, n]) => `${l} ${n}`).join(', ') }, ...parts.map(([, n, c]) => el('span', { style: `flex:${n};background:${c}`, text: String(n) }))),
+      el('div', { class: 'cx-pp-legend' }, ...parts.map(([l, n, c]) => el('span', null, el('i', { style: `background:${c}` }), `${l} ${n}`)), W && W.st === 'Belum diajukan' ? el('span', { style: 'margin-left:auto;font-weight:600;color:var(--color-fg)', text: `Target internal pengajuan: ${fmtD(W.target)}` }) : null));
+    const trs = []; let lastG = null;
+    docs.forEach((d, i) => {
+      if (d.grup !== lastG) { trs.push(el('tr', { class: 'g' }, el('td', { colspan: 7, text: d.grup }))); lastG = d.grup; }
+      const s = el('select', { class: 'cx-st', 'data-st': ppDocSt(d.id), 'aria-label': 'Status ' + d.nama }, ...STATUSES.map((x) => el('option', { value: x, text: x })));
+      s.value = ppDocSt(d.id); s.addEventListener('change', () => { if (s.value === 'Belum dicek') state.pdoc.delete(d.id); else state.pdoc.set(d.id, s.value); renderAll(); });
+      const pi = el('input', { class: 'cx-input', type: 'text', value: state.ppic.get(d.id) || '', 'aria-label': 'PIC ' + d.nama, autocomplete: 'off' });
+      pi.addEventListener('change', () => { const v = pi.value.trim(); if (v) state.ppic.set(d.id, v); else state.ppic.delete(d.id); });
+      const ti = el('input', { class: 'cx-input', type: 'date', value: state.ptgt.get(d.id) || '', 'aria-label': 'Target ' + d.nama });
+      ti.addEventListener('change', () => { if (ti.value) state.ptgt.set(d.id, ti.value); else state.ptgt.delete(d.id); renderAll(); });
+      const du = el('input', { class: 'cx-input', type: 'number', min: 0, max: 720, step: 1, value: state.pdur.has(d.id) ? state.pdur.get(d.id) : d.durasi, 'aria-label': 'Estimasi hari ' + d.nama, disabled: d.id === 'A1' });
+      du.addEventListener('change', () => { const n = Math.round(Number(du.value)); if (Number.isFinite(n) && n >= 0 && n !== d.durasi) state.pdur.set(d.id, n); else state.pdur.delete(d.id); renderAll(); });
+      const iz = d.izin ? rows('izin').find((x) => x.id === d.izin) : null;
+      const tv = state.ptgt.get(d.id); const lateT = W && W.st === 'Belum diajukan' && tv && parseDay(tv) > W.target && !ppDocDone(d.id);
+      trs.push(el('tr', null, el('td', { class: 'cx-muted', text: d.id }),
+        el('td', null, el('b', { text: d.nama }), el('div', { class: 'cx-small cx-muted', text: d.dasar + (d.verifikasi ? ' · cek ulang ke teks regulasi' : '') })),
+        el('td', null, s), el('td', null, pi), el('td', null, ti, lateT ? el('div', { class: 'cx-small', style: 'color:var(--color-bad);font-weight:600', text: 'Lewat target internal' }) : null), el('td', null, du),
+        el('td', null, iz ? [el('span', { text: `${iz.singkat} (${iz.id})` }), el('div', { class: 'cx-small cx-muted', text: stOf(iz) })] : el('span', { class: 'cx-muted', text: '–' }))));
+    });
+    tb.replaceChildren(...trs);
+    $('#pp-docnote').textContent = 'Daftar disusun dari PP 96/2021 Pasal 59 ayat (4) dan checklist Ditjen Minerba. PP 96/2021 telah diubah oleh PP 25/2024 dan PP 39/2025; cocokkan dengan teks terbaru di JDIH sebelum pengajuan.';
+  };
+
+  // tab Kesiapan kinerja
+  const drawPPKin = () => {
+    const box = $('#pp-kin'); if (!box || !prep(box, ['perpanjangan_info', 'izin', 'permen17'])) return;
+    const ks = ppInfo('kinerja').map((r) => ({ r, ...ppKinSt(r) }));
+    box.replaceChildren(...ks.map(({ r, st, note, src }) => {
+      let ctl = null;
+      if (r.sumber === 'manual') { const s = el('select', { class: 'cx-st', 'data-st': st, 'aria-label': r.nama }, ...PP_MANUAL.map((x) => el('option', { value: x, text: { 'Belum dicek': 'Belum dicek', Lengkap: 'Terpenuhi', 'Belum ada': 'Belum terpenuhi' }[x] }))); s.value = st; s.addEventListener('change', () => ppSet(r.id, s.value)); ctl = s; }
+      return el('div', { class: 'cx-pp-kc', 'data-st': st }, el('div', { class: 'h' }, el('span', { text: r.nama }), ctl || el('span', { class: 'cx-st', 'data-st': st, style: 'font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap', text: st })),
+        el('span', { class: 'd', text: r.deskripsi }), el('span', { class: 'n', text: note }), el('span', { class: 's cx-muted', text: `Sumber: ${src}` }));
+    }));
+    const risks = [];
+    const W = ppWin();
+    const k = (id) => ks.find((x) => x.r.id === id) || {};
+    if (k('K8').st !== 'Lengkap') risks.push(['Sanksi administratif aktif belum dipastikan.', k('K8').st === 'Belum ada' ? 'Tutup peringatan atau penghentian sementara yang masih aktif dan simpan bukti penutupannya sebelum pengajuan.' : 'Pastikan tidak ada peringatan tertulis atau penghentian sementara yang belum ditutup.']);
+    if (k('K3').st !== 'Lengkap') risks.push(['Kapasitas di persetujuan lingkungan belum dipastikan.', 'Bila rencana masa perpanjangan melebihi kapasitas AMDAL, adendum lingkungan harus selesai sebelum pengajuan.']);
+    if (k('K5').st !== 'Lengkap') risks.push(['Jaminan pascatambang belum lengkap.', W ? `Jaminan harus 100% pada tahun terakhir IUP OP (${new Date(W.akhir).getUTCFullYear()}); masukkan tambahan penempatan ke anggaran.` : 'Jaminan harus 100% pada tahun terakhir IUP OP.']);
+    if (k('K1').st !== 'Lengkap') risks.push(['Bukti pelunasan PNBP 3 tahun belum lengkap.', 'Bukti pelunasan iuran tetap dan iuran produksi 3 tahun terakhir adalah dokumen wajib permohonan.']);
+    if (k('K2').st !== 'Lengkap') risks.push(['Ketepatan laporan berkala belum dicek.', 'Kinerja pelaporan ikut dievaluasi; kumpulkan bukti penyampaian laporan 3 tahun terakhir.']);
+    $('#pp-risk').replaceChildren(...(risks.length ? risks.slice(0, 3).map(([a, b], i) => el('div', { class: 'cx-pp-risk' }, el('b', { class: 'n', text: String(i + 1).padStart(2, '0') }), el('div', null, el('b', { text: a + ' ' }), b)))
+      : [el('p', { class: 'cx-muted', text: 'Semua indikator kinerja terpenuhi.' })]));
+  };
+
+  // tab Setelah perpanjangan
+  const drawPPAfter = () => {
+    const box = $('#pp-after'); if (!box || !prep(box, ['perpanjangan_info', 'tahap', 'izin'])) return;
+    const W = ppWin(); const S = W ? ppSchedule(W) : null;
+    const skKnown = W && W.st === 'Disetujui' && isoOk(ppGet('tgl_sk'));
+    const sk = skKnown ? parseDay(ppGet('tgl_sk')) : S ? S.sk : null;
+    $('#pp-after-note').textContent = skKnown ? `Dihitung dari tanggal SK perpanjangan ${fmtD(sk)}.` : sk ? `Tanggal di bawah memakai perkiraan SK ${fmtD(sk)} dari tab Timeline; isi tanggal SK di tab Status jendela setelah terbit.` : 'Isi tanggal berakhir IUP OP di Profil kegiatan untuk menghitung tanggal.';
+    const steps = [{ when: 'Hari 0', nama: 'SK perpanjangan IUP OP terbit', dasar: 'PP 96/2021 Pasal 59 ayat (5)', d: sk }]
+      .concat(ppInfo('setelah').map((r) => ({ when: r.nilai != null ? `≤ ${r.nilai} ${r.satuan}` : r.satuan.charAt(0).toUpperCase() + r.satuan.slice(1), nama: r.nama, dasar: r.dasar, d: r.nilai != null && sk ? sk + r.nilai * DAY : null })));
+    box.replaceChildren(...steps.map((s, i) => el('div', { class: 'cx-chain-step' },
+      el('div', { class: 'cx-chain-card' }, el('span', { class: `cx-chain-when ${i === 0 ? 'first' : ''}`, text: s.when }), el('b', { text: s.nama }), s.d ? el('span', { class: 'cx-chain-date', text: (skKnown ? '' : '± ') + fmtD(s.d) }) : null, el('small', { text: s.dasar })),
+      i < steps.length - 1 ? el('span', { class: 'cx-chain-arrow', 'aria-hidden': 'true' }, icon('M5 12h14M13 6l6 6-6 6', 18)) : null)));
+    const akhirTxt = W ? fmtD(W.akhir) : 'tanggal berakhir';
+    const fc = (h, t) => el('div', { class: 'cx-pp-kc' }, el('div', { class: 'h' }, el('span', { text: h })), el('span', { class: 'd', style: 'line-height:1.45', text: t }));
+    $('#pp-fail').replaceChildren(fc('Kegiatan OP berhenti saat IUP berakhir', `Tidak ada dasar hukum untuk menambang atau menjual setelah ${akhirTxt}.`),
+      fc('Kewajiban pascatambang tetap berjalan', 'Pascatambang diselesaikan setelah IUP OP berakhir; jaminan pascatambang 100% harus sudah ditempatkan.'),
+      fc('Laporan akhir tahap OP', 'Wajib disampaikan sekali di akhir tahap Operasi Produksi (ada di Checklist izin).'));
+  };
+  const drawPerp = () => { drawPPTop(); drawPPGantt(); drawPPDocs(); drawPPKin(); drawPPAfter(); };
+
   const drawVisible = () => {
     if (state.page === 'peta' && visible('#graphbox')) drawGraph();
     if (state.page === 'kalender' && visible('#year')) drawYear();
@@ -2759,7 +3178,7 @@
     drawRkDocs(); drawSyarat(); drawEval(); drawSkenarioSel(); drawLapIsi(); drawP17(); drawP17Sum(); drawGates('#after', true);
     drawDeadlines();
     drawRegStatus(); drawRegTable();
-    drawPort(); drawRek(); drawReg442(); applySub(state.page); drawTop();
+    drawPort(); drawRek(); drawReg442(); drawIupProfil(); drawIupAlert(); drawPerp(); applySub(state.page); drawTop();
     drawVisible();
   };
 
@@ -2767,7 +3186,7 @@
   dash.onData(() => {
     renderAll();
     if (LANG === 'en') trTree(i18nRoot());
-    if (first && allOk('izin', 'relasi', 'sanksi', 'regulasi', 'kalender', 'eskalasi', 'syarat_rkab', 'tahap', 'kondisi', 'dokumen_rkab', 'aspek_rkab', 'permen17', 'skenario_rkab', 'dokumen_pelabuhan', 'pelabuhan_info', 'sbr', 'reklamasi_info')) {
+    if (first && allOk('izin', 'relasi', 'sanksi', 'regulasi', 'kalender', 'eskalasi', 'syarat_rkab', 'tahap', 'kondisi', 'dokumen_rkab', 'aspek_rkab', 'permen17', 'skenario_rkab', 'dokumen_pelabuhan', 'pelabuhan_info', 'sbr', 'reklamasi_info', 'perpanjangan_info')) {
       first = false;
       const h = location.hash.slice(1);
       if (h && $$('.cx-page').some((p) => p.id === h)) showPage(h);
